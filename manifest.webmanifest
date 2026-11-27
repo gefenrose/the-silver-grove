@@ -7,8 +7,8 @@
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#f7f3e8",
-  "theme_color": "#f7f3e8",
+  "background_color": "#f4f3ed",
+  "theme_color": "#f4f3ed",
   "icons": [
     {"src": "./assets/grove-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
     {"src": "./assets/grove-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},

@@ -99,7 +99,7 @@ function eventIcon(event) {
 function themed() {
   const dark = theme === 'dark' || (!theme && themeQuery.matches);
   document.documentElement.dataset.theme = dark ? 'dark' : 'light';
-  select('meta[name="theme-color"]').content = dark ? '#142720' : '#f7f3e8';
+  select('meta[name="theme-color"]').content = dark ? '#142720' : '#f4f3ed';
   select('#theme').setAttribute('aria-label', translate(dark ? 'light' : 'dark'));
   select('#theme').replaceChildren(make('span', dark ? 'theme-sun' : 'theme-moon'));
 }

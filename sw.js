@@ -1,16 +1,20 @@
 const scope = self.registration.scope;
 const prefix = `silver-grove-${scope}-`;
-const cacheName = `${prefix}v1`;
+const cacheName = `${prefix}v2`;
 const shell = new URL('./', scope).href;
 const appFiles = [
   './', './index.html', './style.css', './app.js', './calendar.js', './copy.js', './journal.js',
-  './manifest.webmanifest', './Silver-Grove-Celtic-Calendar.ics', './assets/woodcut.jpg',
+  './manifest.webmanifest', './Silver-Grove-Celtic-Calendar.ics', './assets/silver-grove-night.webp', './assets/silver-grove-night-mobile.webp',
   './assets/heebo-hebrew.woff2', './assets/heebo-latin.woff2', './assets/cormorant-latin.woff2',
   './assets/grove-180.png', './assets/grove-192.png', './assets/grove-512.png', './assets/grove-maskable-512.png',
 ].map(path => new URL(path, scope).href);
 
 self.addEventListener('install', event => {
-  event.waitUntil(caches.open(cacheName).then(cache => cache.addAll(appFiles.map(url => new Request(url, {cache: 'reload'})))));
+  event.waitUntil((async () => {
+    const cache = await caches.open(cacheName);
+    await cache.addAll(appFiles.map(url => new Request(url, {cache: 'reload'})));
+    await self.skipWaiting();
+  })());
 });
 
 self.addEventListener('activate', event => {
