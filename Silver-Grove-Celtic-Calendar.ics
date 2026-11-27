@@ -1,0 +1,1895 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Silver Grove//Celtic Seasonal Calendar//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:חורשת הכסף · Celtic Wheel of the Year
+X-WR-TIMEZONE:Asia/Jerusalem
+X-APPLE-CALENDAR-COLOR:#58745A
+BEGIN:VEVENT
+UID:721f67d6-28b6-5bc1-b3a9-8771efeb6f51@silver-grove.local
+DTSTAMP:20261125T194500Z
+DTSTART;VALUE=DATE:20261201
+DTEND;VALUE=DATE:20261202
+SUMMARY:🌗 Last Quarter · רבע אחרון
+DESCRIPTION:שחרור והרפיה. / Optional: reflect on what to let go 
+ of.\nAstronomical instant / שעה בישראל: 08:08 (Asia/Jerusalem).\n
+ Lunar observation and personal reflection\, not a historically established
+  Celtic festival. / תרגול אישי מודרני\, לא חג קלטי 
+ היסטורי מתועד.
+CATEGORIES:Lunar phases
+URL:https://www.timeanddate.com/moon/phases/israel/jerusalem
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:81e711a5-cf77-5489-ad8b-efad82bba721@silver-grove.local
+DTSTAMP:20261125T194500Z
+DTSTART;VALUE=DATE:20261209
+DTEND;VALUE=DATE:20261210
+SUMMARY:🌑 New Moon · מולד הירח
+DESCRIPTION:כוונה חדשה\, מנוחה והתחדשות. / Optional: 
+ set a gentle intention.\nAstronomical instant / שעה בישראל: 02:51
+  (Asia/Jerusalem).\nLunar observation and personal reflection\, not a hist
+ orically established Celtic festival. / תרגול אישי מודרני\,
+  לא חג קלטי היסטורי מתועד.
+CATEGORIES:Lunar phases
+URL:https://www.timeanddate.com/moon/phases/israel/jerusalem
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:c7f8e850-bdfb-5ecc-8f54-a4e5e48b6be5@silver-grove.local
+DTSTAMP:20261125T194500Z
+DTSTART;VALUE=DATE:20261217
+DTEND;VALUE=DATE:20261218
+SUMMARY:🌓 First Quarter · רבע ראשון
+DESCRIPTION:התבוננות בצעד קטן שניתן לעשות. / Optio
+ nal: choose one small action.\nAstronomical instant / שעה בישראל:
+  07:42 (Asia/Jerusalem).\nLunar observation and personal reflection\, not 
+ a historically established Celtic festival. / תרגול אישי מודר
+ ני\, לא חג קלטי היסטורי מתועד.
+CATEGORIES:Lunar phases
+URL:https://www.timeanddate.com/moon/phases/israel/jerusalem
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:033823fd-176a-5d7f-a9e2-90a9bbf96650@silver-grove.local
+DTSTAMP:20261125T194500Z
+DTSTART;VALUE=DATE:20261221
+DTEND;VALUE=DATE:20261222
+SUMMARY:Alban Arthan · Yule · היפוך החורף
+DESCRIPTION:היום הקצר בשנה בחצי הכדור הצפוני. ה
+ דליקי נר בבטחה וכתבי על תקווה ומנוחה.\nModer
+ n Druidic/pagan observance. Optional reflection: rest and returning light.
+ \nAstronomical instant / שעה בישראל: 22:50 (Asia/Jerusalem).\nSea
+ sonal practice: https://druidry.org/druid-way/teaching-and-practice/druid-
+ festivals
+CATEGORIES:Modern seasonal observances
+URL:https://www.timeanddate.com/calendar/seasons.html?n=110
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:596c5b94-fe0e-5390-a725-da7443b29645@silver-grove.local
+DTSTAMP:20261125T194500Z
+DTSTART;VALUE=DATE:20261224
+DTEND;VALUE=DATE:20261225
+SUMMARY:🌕 Full Moon · ירח מלא
+DESCRIPTION:התבוננות\, הכרת תודה ותיעוד ביומן. /
+  Optional: observe the sky and journal.\nAstronomical instant / שעה ב
+ ישראל: 03:28 (Asia/Jerusalem).\nLunar observation and personal reflec
+ tion\, not a historically established Celtic festival. / תרגול איש
+ י מודרני\, לא חג קלטי היסטורי מתועד.
+CATEGORIES:Lunar phases
+URL:https://www.timeanddate.com/moon/phases/israel/jerusalem
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:2ef13cb6-d5f2-57c7-aadd-d05e94b8887b@silver-grove.local
+DTSTAMP:20261125T194500Z
+DTSTART;VALUE=DATE:20261230
+DTEND;VALUE=DATE:20261231
+SUMMARY:🌗 Last Quarter · רבע אחרון
+DESCRIPTION:שחרור והרפיה. / Optional: reflect on what to let go 
+ of.\nAstronomical instant / שעה בישראל: 20:59 (Asia/Jerusalem).\n
+ Lunar observation and personal reflection\, not a historically established
+  Celtic festival. / תרגול אישי מודרני\, לא חג קלטי 
+ היסטורי מתועד.
+CATEGORIES:Lunar phases
+URL:https://www.timeanddate.com/moon/phases/israel/jerusalem
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:f6add683-5f7f-55e1-9af4-06aacb2c9517@silver-grove.local
+DTSTAMP:20261125T194500Z
+DTSTART;VALUE=DATE:20270107
+DTEND;VALUE=DATE:20270108
+SUMMARY:🌑 New Moon · מולד הירח
+DESCRIPTION:כוונה חדשה\, מנוחה והתחדשות. / Optional: 
+ set a gentle intention.\nAstronomical instant / שעה בישראל: 22:24
+  (Asia/Jerusalem).\nLunar observation and personal reflection\, not a hist
+ orically established Celtic festival. / תרגול אישי מודרני\,
+  לא חג קלטי היסטורי מתועד.
+CATEGORIES:Lunar phases
+URL:https://aa.usno.navy.mil/calculated/moon/phases?year=2027
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:34e90e1f-c7f9-5279-901b-1f29b8bd729a@silver-grove.local
+DTSTAMP:20261125T194500Z
+DTSTART;VALUE=DATE:20270115
+DTEND;VALUE=DATE:20270116
+SUMMARY:🌓 First Quarter · רבע ראשון
+DESCRIPTION:התבוננות בצעד קטן שניתן לעשות. / Optio
+ nal: choose one small action.\nAstronomical instant / שעה בישראל:
+  22:34 (Asia/Jerusalem).\nLunar observation and personal reflection\, not 
+ a historically established Celtic festival. / תרגול אישי מודר
+ ני\, לא חג קלטי היסטורי מתועד.
+CATEGORIES:Lunar phases
+URL:https://aa.usno.navy.mil/calculated/moon/phases?year=2027
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:2dab3b81-1efb-5051-a3e9-d92c24691572@silver-grove.local
+DTSTAMP:20261125T194500Z
+DTSTART;VALUE=DATE:20270122
+DTEND;VALUE=DATE:20270123
+SUMMARY:🌕 Full Moon · ירח מלא
+DESCRIPTION:התבוננות\, הכרת תודה ותיעוד ביומן. /
+  Optional: observe the sky and journal.\nAstronomical instant / שעה ב
+ ישראל: 14:17 (Asia/Jerusalem).\nLunar observation and personal reflec
+ tion\, not a historically established Celtic festival. / תרגול איש
+ י מודרני\, לא חג קלטי היסטורי מתועד.
+CATEGORIES:Lunar phases
+URL:https://aa.usno.navy.mil/calculated/moon/phases?year=2027
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:2571d08f-6de5-5857-9cae-72cdd19d4b46@silver-grove.local
+DTSTAMP:20261125T194500Z
+DTSTART;VALUE=DATE:20270129
+DTEND;VALUE=DATE:20270130
+SUMMARY:🌗 Last Quarter · רבע אחרון
+DESCRIPTION:שחרור והרפיה. / Optional: reflect on what to let go 
+ of.\nAstronomical instant / שעה בישראל: 12:55 (Asia/Jerusalem).\n
+ Lunar observation and personal reflection\, not a historically established
+  Celtic festival. / תרגול אישי מודרני\, לא חג קלטי 
+ היסטורי מתועד.
+CATEGORIES:Lunar phases
+URL:https://aa.usno.navy.mil/calculated/moon/phases?year=2027
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:7dce167a-27c6-548e-96b6-39e4d6b894a2@silver-grove.local
+DTSTAMP:20261125T194500Z
+DTSTART;VALUE=DATE:20270201
+DTEND;VALUE=DATE:20270202
+SUMMARY:Imbolc · אימבולק
+DESCRIPTION:חג גאלי מסורתי הקשור לתחילת האביב 
+ ולמסורות בריגיד.\nTraditional Gaelic seasonal festival\; als
+ o associated with Brigid in later folklore.\nOptional practice / תרגו
+ ל: הדליקי נר בבטחה\, כתבי כוונה יצירתית וה
+ תבונני בסימני ההתחדשות. The preceding evening is an op
+ tional time to observe.
+CATEGORIES:Gaelic festivals
+URL:https://druidry.org/druid-way/teaching-and-practice/druid-festivals
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+RRULE:FREQ=YEARLY
+END:VEVENT
+BEGIN:VEVENT
+UID:78382fe8-c1d3-5840-a4b6-cb651a51512d@silver-grove.local
+DTSTAMP:20261125T194500Z
+DTSTART;VALUE=DATE:20270206
+DTEND;VALUE=DATE:20270207
+SUMMARY:🌑 New Moon · מולד הירח
+DESCRIPTION:כוונה חדשה\, מנוחה והתחדשות. / Optional: 
+ set a gentle intention.\nAstronomical instant / שעה בישראל: 17:56
+  (Asia/Jerusalem).\nLunar observation and personal reflection\, not a hist
+ orically established Celtic festival. / תרגול אישי מודרני\,
+  לא חג קלטי היסטורי מתועד.
+CATEGORIES:Lunar phases
+URL:https://aa.usno.navy.mil/calculated/moon/phases?year=2027
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:552699b8-9c0c-5363-bd3d-bbcc8432a398@silver-grove.local
+DTSTAMP:20261125T194500Z
+DTSTART;VALUE=DATE:20270214
+DTEND;VALUE=DATE:20270215
+SUMMARY:🌓 First Quarter · רבע ראשון
+DESCRIPTION:התבוננות בצעד קטן שניתן לעשות. / Optio
+ nal: choose one small action.\nAstronomical instant / שעה בישראל:
+  09:58 (Asia/Jerusalem).\nLunar observation and personal reflection\, not 
+ a historically established Celtic festival. / תרגול אישי מודר
+ ני\, לא חג קלטי היסטורי מתועד.
+CATEGORIES:Lunar phases
+URL:https://aa.usno.navy.mil/calculated/moon/phases?year=2027
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:0ad1ab34-e9f3-5d2b-9acf-3baf2fd4ad8e@silver-grove.local
+DTSTAMP:20261125T194500Z
+DTSTART;VALUE=DATE:20270221
+DTEND;VALUE=DATE:20270222
+SUMMARY:🌕 Full Moon · ירח מלא
+DESCRIPTION:התבוננות\, הכרת תודה ותיעוד ביומן. /
+  Optional: observe the sky and journal.\nAstronomical instant / שעה ב
+ ישראל: 01:23 (Asia/Jerusalem).\nLunar observation and personal reflec
+ tion\, not a historically established Celtic festival. / תרגול איש
+ י מודרני\, לא חג קלטי היסטורי מתועד.
+CATEGORIES:Lunar phases
+URL:https://aa.usno.navy.mil/calculated/moon/phases?year=2027
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:2ee3c177-d187-541b-9ad5-d8cd8f37d717@silver-grove.local
+DTSTAMP:20261125T194500Z
+DTSTART;VALUE=DATE:20270228
+DTEND;VALUE=DATE:20270301
+SUMMARY:🌗 Last Quarter · רבע אחרון
+DESCRIPTION:שחרור והרפיה. / Optional: reflect on what to let go 
+ of.\nAstronomical instant / שעה בישראל: 07:16 (Asia/Jerusalem).\n
+ Lunar observation and personal reflection\, not a historically established
+  Celtic festival. / תרגול אישי מודרני\, לא חג קלטי 
+ היסטורי מתועד.
+CATEGORIES:Lunar phases
+URL:https://aa.usno.navy.mil/calculated/moon/phases?year=2027
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:0126d5dc-c6b7-5de0-bdcf-7438a4d1019b@silver-grove.local
+DTSTAMP:20261125T194500Z
+DTSTART;VALUE=DATE:20270308
+DTEND;VALUE=DATE:20270309
+SUMMARY:🌑 New Moon · מולד הירח
+DESCRIPTION:כוונה חדשה\, מנוחה והתחדשות. / Optional: 
+ set a gentle intention.\nAstronomical instant / שעה בישראל: 11:29
+  (Asia/Jerusalem).\nLunar observation and personal reflection\, not a hist
+ orically established Celtic festival. / תרגול אישי מודרני\,
+  לא חג קלטי היסטורי מתועד.
+CATEGORIES:Lunar phases
+URL:https://aa.usno.navy.mil/calculated/moon/phases?year=2027
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:273e1855-dd0d-5a0b-b222-7cf9c925c7b8@silver-grove.local
+DTSTAMP:20261125T194500Z
+DTSTART;VALUE=DATE:20270315
+DTEND;VALUE=DATE:20270316
+SUMMARY:🌓 First Quarter · רבע ראשון
+DESCRIPTION:התבוננות בצעד קטן שניתן לעשות. / Optio
+ nal: choose one small action.\nAstronomical instant / שעה בישראל:
+  18:25 (Asia/Jerusalem).\nLunar observation and personal reflection\, not 
+ a historically established Celtic festival. / תרגול אישי מודר
+ ני\, לא חג קלטי היסטורי מתועד.
+CATEGORIES:Lunar phases
+URL:https://aa.usno.navy.mil/calculated/moon/phases?year=2027
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:82dd19d9-7232-5bf7-b694-f7d521256279@silver-grove.local
+DTSTAMP:20261125T194500Z
+DTSTART;VALUE=DATE:20270320
+DTEND;VALUE=DATE:20270321
+SUMMARY:Alban Eilir · Ostara · שוויון האביב
+DESCRIPTION:איזון והתחדשות. התבונני בפריחה ובש
+ ינויי האור.\nModern Druidic/pagan seasonal observance\; not a doc
+ umented universal ancient Celtic holiday. Optional reflection: balance and
+  new growth.\nAstronomical instant / שעה בישראל: 22:24 (Asia/Jeru
+ salem).\nSeasonal practice: https://druidry.org/druid-way/teaching-and-pra
+ ctice/druid-festivals
+CATEGORIES:Modern seasonal observances
+URL:https://www.timeanddate.com/calendar/seasons.html?n=110
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:3e557c96-8b83-5fdf-b943-5b7d6e27cb71@silver-grove.local
+DTSTAMP:20261125T194500Z
+DTSTART;VALUE=DATE:20270322
+DTEND;VALUE=DATE:20270323
+SUMMARY:🌕 Full Moon · ירח מלא
+DESCRIPTION:התבוננות\, הכרת תודה ותיעוד ביומן. /
+  Optional: observe the sky and journal.\nAstronomical instant / שעה ב
+ ישראל: 12:44 (Asia/Jerusalem).\nLunar observation and personal reflec
+ tion\, not a historically established Celtic festival. / תרגול איש
+ י מודרני\, לא חג קלטי היסטורי מתועד.
+CATEGORIES:Lunar phases
+URL:https://aa.usno.navy.mil/calculated/moon/phases?year=2027
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:f392b660-486a-5ec2-9eb7-334f4ab3f0ce@silver-grove.local
+DTSTAMP:20261125T194500Z
+DTSTART;VALUE=DATE:20270330
+DTEND;VALUE=DATE:20270331
+SUMMARY:🌗 Last Quarter · רבע אחרון
+DESCRIPTION:שחרור והרפיה. / Optional: reflect on what to let go 
+ of.\nAstronomical instant / שעה בישראל: 03:54 (Asia/Jerusalem).\n
+ Lunar observation and personal reflection\, not a historically established
+  Celtic festival. / תרגול אישי מודרני\, לא חג קלטי 
+ היסטורי מתועד.
+CATEGORIES:Lunar phases
+URL:https://aa.usno.navy.mil/calculated/moon/phases?year=2027
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:285794b3-b1a2-5d3a-bffa-184877c17bc5@silver-grove.local
+DTSTAMP:20261125T194500Z
+DTSTART;VALUE=DATE:20270407
+DTEND;VALUE=DATE:20270408
+SUMMARY:🌑 New Moon · מולד הירח
+DESCRIPTION:כוונה חדשה\, מנוחה והתחדשות. / Optional: 
+ set a gentle intention.\nAstronomical instant / שעה בישראל: 02:51
+  (Asia/Jerusalem).\nLunar observation and personal reflection\, not a hist
+ orically established Celtic festival. / תרגול אישי מודרני\,
+  לא חג קלטי היסטורי מתועד.
+CATEGORIES:Lunar phases
+URL:https://aa.usno.navy.mil/calculated/moon/phases?year=2027
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:1abdef07-9749-51d0-b5bb-57c0b28bd551@silver-grove.local
+DTSTAMP:20261125T194500Z
+DTSTART;VALUE=DATE:20270414
+DTEND;VALUE=DATE:20270415
+SUMMARY:🌓 First Quarter · רבע ראשון
+DESCRIPTION:התבוננות בצעד קטן שניתן לעשות. / Optio
+ nal: choose one small action.\nAstronomical instant / שעה בישראל:
+  01:56 (Asia/Jerusalem).\nLunar observation and personal reflection\, not 
+ a historically established Celtic festival. / תרגול אישי מודר
+ ני\, לא חג קלטי היסטורי מתועד.
+CATEGORIES:Lunar phases
+URL:https://aa.usno.navy.mil/calculated/moon/phases?year=2027
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:d76dd12f-0edf-56ec-a8de-3d945a9df163@silver-grove.local
+DTSTAMP:20261125T194500Z
+DTSTART;VALUE=DATE:20270421
+DTEND;VALUE=DATE:20270422
+SUMMARY:🌕 Full Moon · ירח מלא
+DESCRIPTION:התבוננות\, הכרת תודה ותיעוד ביומן. /
+  Optional: observe the sky and journal.\nAstronomical instant / שעה ב
+ ישראל: 01:27 (Asia/Jerusalem).\nLunar observation and personal reflec
+ tion\, not a historically established Celtic festival. / תרגול איש
+ י מודרני\, לא חג קלטי היסטורי מתועד.
+CATEGORIES:Lunar phases
+URL:https://aa.usno.navy.mil/calculated/moon/phases?year=2027
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:944fb9a5-3c1b-5628-9da8-21fffd1a68ba@silver-grove.local
+DTSTAMP:20261125T194500Z
+DTSTART;VALUE=DATE:20270428
+DTEND;VALUE=DATE:20270429
+SUMMARY:🌗 Last Quarter · רבע אחרון
+DESCRIPTION:שחרור והרפיה. / Optional: reflect on what to let go 
+ of.\nAstronomical instant / שעה בישראל: 23:18 (Asia/Jerusalem).\n
+ Lunar observation and personal reflection\, not a historically established
+  Celtic festival. / תרגול אישי מודרני\, לא חג קלטי 
+ היסטורי מתועד.
+CATEGORIES:Lunar phases
+URL:https://aa.usno.navy.mil/calculated/moon/phases?year=2027
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:f84a6be8-c5d7-5720-9816-4d08a12444a1@silver-grove.local
+DTSTAMP:20261125T194500Z
+DTSTART;VALUE=DATE:20270501
+DTEND;VALUE=DATE:20270502
+SUMMARY:Bealtaine · בלטיין
+DESCRIPTION:חג גאלי מסורתי המציין את תחילת הקי
+ ץ.\nTraditional Gaelic festival marking the beginning of summer\; fire an
+ d protective customs appear in folklore.\nOptional practice / תרגול: 
+ צאי לטבע\, צלמי פריחה והביעי תודה על החיו
+ ת שסביבך. The preceding evening may also be observed.
+CATEGORIES:Gaelic festivals
+URL:https://druidry.org/druid-way/teaching-and-practice/druid-festivals
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+RRULE:FREQ=YEARLY
+END:VEVENT
+BEGIN:VEVENT
+UID:62e3a305-e0f6-5fd7-b747-1403a9844240@silver-grove.local
+DTSTAMP:20261125T194500Z
+DTSTART;VALUE=DATE:20270506
+DTEND;VALUE=DATE:20270507
+SUMMARY:🌑 New Moon · מולד הירח
+DESCRIPTION:כוונה חדשה\, מנוחה והתחדשות. / Optional: 
+ set a gentle intention.\nAstronomical instant / שעה בישראל: 13:58
+  (Asia/Jerusalem).\nLunar observation and personal reflection\, not a hist
+ orically established Celtic festival. / תרגול אישי מודרני\,
+  לא חג קלטי היסטורי מתועד.
+CATEGORIES:Lunar phases
+URL:https://aa.usno.navy.mil/calculated/moon/phases?year=2027
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:418ed146-f4ac-5316-9114-124c4da106c3@silver-grove.local
+DTSTAMP:20261125T194500Z
+DTSTART;VALUE=DATE:20270513
+DTEND;VALUE=DATE:20270514
+SUMMARY:🌓 First Quarter · רבע ראשון
+DESCRIPTION:התבוננות בצעד קטן שניתן לעשות. / Optio
+ nal: choose one small action.\nAstronomical instant / שעה בישראל:
+  07:44 (Asia/Jerusalem).\nLunar observation and personal reflection\, not 
+ a historically established Celtic festival. / תרגול אישי מודר
+ ני\, לא חג קלטי היסטורי מתועד.
+CATEGORIES:Lunar phases
+URL:https://aa.usno.navy.mil/calculated/moon/phases?year=2027
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:8e441844-51aa-517d-9e7c-b46d3def8f0a@silver-grove.local
+DTSTAMP:20261125T194500Z
+DTSTART;VALUE=DATE:20270520
+DTEND;VALUE=DATE:20270521
+SUMMARY:🌕 Full Moon · ירח מלא
+DESCRIPTION:התבוננות\, הכרת תודה ותיעוד ביומן. /
+  Optional: observe the sky and journal.\nAstronomical instant / שעה ב
+ ישראל: 13:59 (Asia/Jerusalem).\nLunar observation and personal reflec
+ tion\, not a historically established Celtic festival. / תרגול איש
+ י מודרני\, לא חג קלטי היסטורי מתועד.
+CATEGORIES:Lunar phases
+URL:https://aa.usno.navy.mil/calculated/moon/phases?year=2027
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:7a944945-d14d-536e-a53a-d5d299861b60@silver-grove.local
+DTSTAMP:20261125T194500Z
+DTSTART;VALUE=DATE:20270528
+DTEND;VALUE=DATE:20270529
+SUMMARY:🌗 Last Quarter · רבע אחרון
+DESCRIPTION:שחרור והרפיה. / Optional: reflect on what to let go 
+ of.\nAstronomical instant / שעה בישראל: 16:58 (Asia/Jerusalem).\n
+ Lunar observation and personal reflection\, not a historically established
+  Celtic festival. / תרגול אישי מודרני\, לא חג קלטי 
+ היסטורי מתועד.
+CATEGORIES:Lunar phases
+URL:https://aa.usno.navy.mil/calculated/moon/phases?year=2027
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:6c09c244-d755-504c-a0b5-6f4792814af2@silver-grove.local
+DTSTAMP:20261125T194500Z
+DTSTART;VALUE=DATE:20270604
+DTEND;VALUE=DATE:20270605
+SUMMARY:🌑 New Moon · מולד הירח
+DESCRIPTION:כוונה חדשה\, מנוחה והתחדשות. / Optional: 
+ set a gentle intention.\nAstronomical instant / שעה בישראל: 22:40
+  (Asia/Jerusalem).\nLunar observation and personal reflection\, not a hist
+ orically established Celtic festival. / תרגול אישי מודרני\,
+  לא חג קלטי היסטורי מתועד.
+CATEGORIES:Lunar phases
+URL:https://aa.usno.navy.mil/calculated/moon/phases?year=2027
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:f0142e42-6831-5a07-b47e-18fc0738da30@silver-grove.local
+DTSTAMP:20261125T194500Z
+DTSTART;VALUE=DATE:20270611
+DTEND;VALUE=DATE:20270612
+SUMMARY:🌓 First Quarter · רבע ראשון
+DESCRIPTION:התבוננות בצעד קטן שניתן לעשות. / Optio
+ nal: choose one small action.\nAstronomical instant / שעה בישראל:
+  13:56 (Asia/Jerusalem).\nLunar observation and personal reflection\, not 
+ a historically established Celtic festival. / תרגול אישי מודר
+ ני\, לא חג קלטי היסטורי מתועד.
+CATEGORIES:Lunar phases
+URL:https://aa.usno.navy.mil/calculated/moon/phases?year=2027
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:f0c01543-0f71-5588-99c9-98a67d140364@silver-grove.local
+DTSTAMP:20261125T194500Z
+DTSTART;VALUE=DATE:20270619
+DTEND;VALUE=DATE:20270620
+SUMMARY:🌕 Full Moon · ירח מלא
+DESCRIPTION:התבוננות\, הכרת תודה ותיעוד ביומן. /
+  Optional: observe the sky and journal.\nAstronomical instant / שעה ב
+ ישראל: 03:44 (Asia/Jerusalem).\nLunar observation and personal reflec
+ tion\, not a historically established Celtic festival. / תרגול איש
+ י מודרני\, לא חג קלטי היסטורי מתועד.
+CATEGORIES:Lunar phases
+URL:https://aa.usno.navy.mil/calculated/moon/phases?year=2027
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:dcc84317-fc15-5a1e-8cc0-b0b574fdbfbc@silver-grove.local
+DTSTAMP:20261125T194500Z
+DTSTART;VALUE=DATE:20270621
+DTEND;VALUE=DATE:20270622
+SUMMARY:Alban Hefin · Litha · היפוך הקיץ
+DESCRIPTION:שיא האור בחצי הכדור הצפוני. הקדישי 
+ זמן לטבע ולאור השמש בבטחה.\nModern Druidic/pagan obse
+ rvance. Optional reflection: vitality and abundance.\nAstronomical instant
+  / שעה בישראל: 17:10 (Asia/Jerusalem).\nSeasonal practice: https:
+ //druidry.org/druid-way/teaching-and-practice/druid-festivals
+CATEGORIES:Modern seasonal observances
+URL:https://www.timeanddate.com/calendar/seasons.html?n=110
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:19bd3204-41d6-5577-8930-b5e6d9122fa3@silver-grove.local
+DTSTAMP:20261125T194500Z
+DTSTART;VALUE=DATE:20270627
+DTEND;VALUE=DATE:20270628
+SUMMARY:🌗 Last Quarter · רבע אחרון
+DESCRIPTION:שחרור והרפיה. / Optional: reflect on what to let go 
+ of.\nAstronomical instant / שעה בישראל: 07:54 (Asia/Jerusalem).\n
+ Lunar observation and personal reflection\, not a historically established
+  Celtic festival. / תרגול אישי מודרני\, לא חג קלטי 
+ היסטורי מתועד.
+CATEGORIES:Lunar phases
+URL:https://aa.usno.navy.mil/calculated/moon/phases?year=2027
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:9f7aaad4-2880-5e18-828c-18a080a5c5a9@silver-grove.local
+DTSTAMP:20261125T194500Z
+DTSTART;VALUE=DATE:20270704
+DTEND;VALUE=DATE:20270705
+SUMMARY:🌑 New Moon · מולד הירח
+DESCRIPTION:כוונה חדשה\, מנוחה והתחדשות. / Optional: 
+ set a gentle intention.\nAstronomical instant / שעה בישראל: 06:02
+  (Asia/Jerusalem).\nLunar observation and personal reflection\, not a hist
+ orically established Celtic festival. / תרגול אישי מודרני\,
+  לא חג קלטי היסטורי מתועד.
+CATEGORIES:Lunar phases
+URL:https://aa.usno.navy.mil/calculated/moon/phases?year=2027
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:0217eb3d-d1e6-5370-8736-1417aa1acb80@silver-grove.local
+DTSTAMP:20261125T194500Z
+DTSTART;VALUE=DATE:20270710
+DTEND;VALUE=DATE:20270711
+SUMMARY:🌓 First Quarter · רבע ראשון
+DESCRIPTION:התבוננות בצעד קטן שניתן לעשות. / Optio
+ nal: choose one small action.\nAstronomical instant / שעה בישראל:
+  21:39 (Asia/Jerusalem).\nLunar observation and personal reflection\, not 
+ a historically established Celtic festival. / תרגול אישי מודר
+ ני\, לא חג קלטי היסטורי מתועד.
+CATEGORIES:Lunar phases
+URL:https://aa.usno.navy.mil/calculated/moon/phases?year=2027
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:1c84d3ef-3c80-56b2-b52e-aa754ac6da32@silver-grove.local
+DTSTAMP:20261125T194500Z
+DTSTART;VALUE=DATE:20270718
+DTEND;VALUE=DATE:20270719
+SUMMARY:🌕 Full Moon · ירח מלא
+DESCRIPTION:התבוננות\, הכרת תודה ותיעוד ביומן. /
+  Optional: observe the sky and journal.\nAstronomical instant / שעה ב
+ ישראל: 18:45 (Asia/Jerusalem).\nLunar observation and personal reflec
+ tion\, not a historically established Celtic festival. / תרגול איש
+ י מודרני\, לא חג קלטי היסטורי מתועד.
+CATEGORIES:Lunar phases
+URL:https://aa.usno.navy.mil/calculated/moon/phases?year=2027
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:14ae0f30-c3d1-5396-9b27-1f1a4e85dc9b@silver-grove.local
+DTSTAMP:20261125T194500Z
+DTSTART;VALUE=DATE:20270726
+DTEND;VALUE=DATE:20270727
+SUMMARY:🌗 Last Quarter · רבע אחרון
+DESCRIPTION:שחרור והרפיה. / Optional: reflect on what to let go 
+ of.\nAstronomical instant / שעה בישראל: 19:55 (Asia/Jerusalem).\n
+ Lunar observation and personal reflection\, not a historically established
+  Celtic festival. / תרגול אישי מודרני\, לא חג קלטי 
+ היסטורי מתועד.
+CATEGORIES:Lunar phases
+URL:https://aa.usno.navy.mil/calculated/moon/phases?year=2027
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:3d4e1124-7f2e-5ac9-971a-e52d0744b884@silver-grove.local
+DTSTAMP:20261125T194500Z
+DTSTART;VALUE=DATE:20270801
+DTEND;VALUE=DATE:20270802
+SUMMARY:Lughnasadh · לונאסה
+DESCRIPTION:חג גאלי מסורתי של תחילת האסיף\, הקש
+ ור במיתולוגיה האירית ללוּ ולתלטיו.\nTradition
+ al Gaelic harvest festival associated with Lugh and Tailtiu in Irish lore.
+ \nOptional practice / תרגול: הכיני לחם או ארוחה עונ
+ תית\, וכתבי על פירות עמלך. Local harvest seasons may di
+ ffer.
+CATEGORIES:Gaelic festivals
+URL:https://druidry.org/druid-way/teaching-and-practice/druid-festivals
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+RRULE:FREQ=YEARLY
+END:VEVENT
+BEGIN:VEVENT
+UID:bfc0a867-60fb-5a13-9549-e3dad6e70ada@silver-grove.local
+DTSTAMP:20261125T194500Z
+DTSTART;VALUE=DATE:20270802
+DTEND;VALUE=DATE:20270803
+SUMMARY:🌑 New Moon · מולד הירח
+DESCRIPTION:כוונה חדשה\, מנוחה והתחדשות. / Optional: 
+ set a gentle intention.\nAstronomical instant / שעה בישראל: 13:05
+  (Asia/Jerusalem).\nLunar observation and personal reflection\, not a hist
+ orically established Celtic festival. / תרגול אישי מודרני\,
+  לא חג קלטי היסטורי מתועד.
+CATEGORIES:Lunar phases
+URL:https://aa.usno.navy.mil/calculated/moon/phases?year=2027
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:b355a117-2d28-5588-a9b9-0f5de786b186@silver-grove.local
+DTSTAMP:20261125T194500Z
+DTSTART;VALUE=DATE:20270809
+DTEND;VALUE=DATE:20270810
+SUMMARY:🌓 First Quarter · רבע ראשון
+DESCRIPTION:התבוננות בצעד קטן שניתן לעשות. / Optio
+ nal: choose one small action.\nAstronomical instant / שעה בישראל:
+  07:54 (Asia/Jerusalem).\nLunar observation and personal reflection\, not 
+ a historically established Celtic festival. / תרגול אישי מודר
+ ני\, לא חג קלטי היסטורי מתועד.
+CATEGORIES:Lunar phases
+URL:https://aa.usno.navy.mil/calculated/moon/phases?year=2027
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:0016a545-7630-5602-a317-a6083404ea82@silver-grove.local
+DTSTAMP:20261125T194500Z
+DTSTART;VALUE=DATE:20270817
+DTEND;VALUE=DATE:20270818
+SUMMARY:🌕 Full Moon · ירח מלא
+DESCRIPTION:התבוננות\, הכרת תודה ותיעוד ביומן. /
+  Optional: observe the sky and journal.\nAstronomical instant / שעה ב
+ ישראל: 10:29 (Asia/Jerusalem).\nLunar observation and personal reflec
+ tion\, not a historically established Celtic festival. / תרגול איש
+ י מודרני\, לא חג קלטי היסטורי מתועד.
+CATEGORIES:Lunar phases
+URL:https://aa.usno.navy.mil/calculated/moon/phases?year=2027
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:59a731ea-8487-57fc-85cb-3d577c573c3a@silver-grove.local
+DTSTAMP:20261125T194500Z
+DTSTART;VALUE=DATE:20270825
+DTEND;VALUE=DATE:20270826
+SUMMARY:🌗 Last Quarter · רבע אחרון
+DESCRIPTION:שחרור והרפיה. / Optional: reflect on what to let go 
+ of.\nAstronomical instant / שעה בישראל: 05:27 (Asia/Jerusalem).\n
+ Lunar observation and personal reflection\, not a historically established
+  Celtic festival. / תרגול אישי מודרני\, לא חג קלטי 
+ היסטורי מתועד.
+CATEGORIES:Lunar phases
+URL:https://aa.usno.navy.mil/calculated/moon/phases?year=2027
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:6bf58564-e60e-5e02-83fc-f71832535f29@silver-grove.local
+DTSTAMP:20261125T194500Z
+DTSTART;VALUE=DATE:20270831
+DTEND;VALUE=DATE:20270901
+SUMMARY:🌑 New Moon · מולד הירח
+DESCRIPTION:כוונה חדשה\, מנוחה והתחדשות. / Optional: 
+ set a gentle intention.\nAstronomical instant / שעה בישראל: 20:41
+  (Asia/Jerusalem).\nLunar observation and personal reflection\, not a hist
+ orically established Celtic festival. / תרגול אישי מודרני\,
+  לא חג קלטי היסטורי מתועד.
+CATEGORIES:Lunar phases
+URL:https://aa.usno.navy.mil/calculated/moon/phases?year=2027
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:3b583f20-5e5e-52c3-bb9f-7d0a67aacf05@silver-grove.local
+DTSTAMP:20261125T194500Z
+DTSTART;VALUE=DATE:20270907
+DTEND;VALUE=DATE:20270908
+SUMMARY:🌓 First Quarter · רבע ראשון
+DESCRIPTION:התבוננות בצעד קטן שניתן לעשות. / Optio
+ nal: choose one small action.\nAstronomical instant / שעה בישראל:
+  21:31 (Asia/Jerusalem).\nLunar observation and personal reflection\, not 
+ a historically established Celtic festival. / תרגול אישי מודר
+ ני\, לא חג קלטי היסטורי מתועד.
+CATEGORIES:Lunar phases
+URL:https://aa.usno.navy.mil/calculated/moon/phases?year=2027
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:0b4c5271-bc92-562c-b220-e20e85790db5@silver-grove.local
+DTSTAMP:20261125T194500Z
+DTSTART;VALUE=DATE:20270916
+DTEND;VALUE=DATE:20270917
+SUMMARY:🌕 Full Moon · ירח מלא
+DESCRIPTION:התבוננות\, הכרת תודה ותיעוד ביומן. /
+  Optional: observe the sky and journal.\nAstronomical instant / שעה ב
+ ישראל: 02:03 (Asia/Jerusalem).\nLunar observation and personal reflec
+ tion\, not a historically established Celtic festival. / תרגול איש
+ י מודרני\, לא חג קלטי היסטורי מתועד.
+CATEGORIES:Lunar phases
+URL:https://aa.usno.navy.mil/calculated/moon/phases?year=2027
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:fd20939b-1795-59aa-8bac-ebbb9becb576@silver-grove.local
+DTSTAMP:20261125T194500Z
+DTSTART;VALUE=DATE:20270923
+DTEND;VALUE=DATE:20270924
+SUMMARY:Alban Elfed · Mabon · שוויון הסתיו
+DESCRIPTION:מעבר ואיזון. הביעי תודה על מה שהבשי
+ ל ושימי לב לסימני הסתיו המקומיים.\nModern Druid
+ ic/pagan observance. Optional reflection: gratitude and balance.\nAstronom
+ ical instant / שעה בישראל: 09:01 (Asia/Jerusalem).\nSeasonal prac
+ tice: https://druidry.org/druid-way/teaching-and-practice/druid-festivals
+CATEGORIES:Modern seasonal observances
+URL:https://www.timeanddate.com/calendar/seasons.html?n=110
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:f7fadf46-4375-58be-94f3-36d7108cd4d7@silver-grove.local
+DTSTAMP:20261125T194500Z
+DTSTART;VALUE=DATE:20270923
+DTEND;VALUE=DATE:20270924
+SUMMARY:🌗 Last Quarter · רבע אחרון
+DESCRIPTION:שחרור והרפיה. / Optional: reflect on what to let go 
+ of.\nAstronomical instant / שעה בישראל: 13:20 (Asia/Jerusalem).\n
+ Lunar observation and personal reflection\, not a historically established
+  Celtic festival. / תרגול אישי מודרני\, לא חג קלטי 
+ היסטורי מתועד.
+CATEGORIES:Lunar phases
+URL:https://aa.usno.navy.mil/calculated/moon/phases?year=2027
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:1a046843-ae4f-5517-ad7c-6b82880f7896@silver-grove.local
+DTSTAMP:20261125T194500Z
+DTSTART;VALUE=DATE:20270930
+DTEND;VALUE=DATE:20271001
+SUMMARY:🌑 New Moon · מולד הירח
+DESCRIPTION:כוונה חדשה\, מנוחה והתחדשות. / Optional: 
+ set a gentle intention.\nAstronomical instant / שעה בישראל: 05:36
+  (Asia/Jerusalem).\nLunar observation and personal reflection\, not a hist
+ orically established Celtic festival. / תרגול אישי מודרני\,
+  לא חג קלטי היסטורי מתועד.
+CATEGORIES:Lunar phases
+URL:https://aa.usno.navy.mil/calculated/moon/phases?year=2027
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:b813d3e5-a0aa-5a70-9ee5-c1a577bb6a86@silver-grove.local
+DTSTAMP:20261125T194500Z
+DTSTART;VALUE=DATE:20271007
+DTEND;VALUE=DATE:20271008
+SUMMARY:🌓 First Quarter · רבע ראשון
+DESCRIPTION:התבוננות בצעד קטן שניתן לעשות. / Optio
+ nal: choose one small action.\nAstronomical instant / שעה בישראל:
+  14:47 (Asia/Jerusalem).\nLunar observation and personal reflection\, not 
+ a historically established Celtic festival. / תרגול אישי מודר
+ ני\, לא חג קלטי היסטורי מתועד.
+CATEGORIES:Lunar phases
+URL:https://aa.usno.navy.mil/calculated/moon/phases?year=2027
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:0eb3551b-6765-5cc9-b2c7-901e409a2212@silver-grove.local
+DTSTAMP:20261125T194500Z
+DTSTART;VALUE=DATE:20271015
+DTEND;VALUE=DATE:20271016
+SUMMARY:🌕 Full Moon · ירח מלא
+DESCRIPTION:התבוננות\, הכרת תודה ותיעוד ביומן. /
+  Optional: observe the sky and journal.\nAstronomical instant / שעה ב
+ ישראל: 16:47 (Asia/Jerusalem).\nLunar observation and personal reflec
+ tion\, not a historically established Celtic festival. / תרגול איש
+ י מודרני\, לא חג קלטי היסטורי מתועד.
+CATEGORIES:Lunar phases
+URL:https://aa.usno.navy.mil/calculated/moon/phases?year=2027
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:16a12f4d-f87d-51ee-bf1c-8866c0006fc9@silver-grove.local
+DTSTAMP:20261125T194500Z
+DTSTART;VALUE=DATE:20271022
+DTEND;VALUE=DATE:20271023
+SUMMARY:🌗 Last Quarter · רבע אחרון
+DESCRIPTION:שחרור והרפיה. / Optional: reflect on what to let go 
+ of.\nAstronomical instant / שעה בישראל: 20:29 (Asia/Jerusalem).\n
+ Lunar observation and personal reflection\, not a historically established
+  Celtic festival. / תרגול אישי מודרני\, לא חג קלטי 
+ היסטורי מתועד.
+CATEGORIES:Lunar phases
+URL:https://aa.usno.navy.mil/calculated/moon/phases?year=2027
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:48652a8b-d589-5183-82ae-56646734c066@silver-grove.local
+DTSTAMP:20261125T194500Z
+DTSTART;VALUE=DATE:20271029
+DTEND;VALUE=DATE:20271030
+SUMMARY:🌑 New Moon · מולד הירח
+DESCRIPTION:כוונה חדשה\, מנוחה והתחדשות. / Optional: 
+ set a gentle intention.\nAstronomical instant / שעה בישראל: 16:36
+  (Asia/Jerusalem).\nLunar observation and personal reflection\, not a hist
+ orically established Celtic festival. / תרגול אישי מודרני\,
+  לא חג קלטי היסטורי מתועד.
+CATEGORIES:Lunar phases
+URL:https://aa.usno.navy.mil/calculated/moon/phases?year=2027
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:f8940caa-ab76-5e0c-98fb-a44465a26b13@silver-grove.local
+DTSTAMP:20261125T194500Z
+DTSTART;VALUE=DATE:20271031
+DTEND;VALUE=DATE:20271102
+SUMMARY:Samhain · סאוויין
+DESCRIPTION:חג גאלי מסורתי של המעבר לחורף\; ערב 
+ החג ב־31 באוקטובר ויום החג ב־1 בנובמבר.\nTrad
+ itional Gaelic seasonal festival\; this entry spans the eve and November 1
+ .\nOptional practice / תרגול: הקדישי זמן לזיכרון אב
+ ות ואהובים\, לסיפורים ולהתבוננות במעברים
+ .
+CATEGORIES:Gaelic festivals
+URL:https://source.museum.ie/en-IE/Collections-Research/Folklife-Collection
+ s/Folklife-Collections-List-%281%29/Religion-and-Calendar-Customs/Hallowe-
+ en-Samhain
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+RRULE:FREQ=YEARLY
+END:VEVENT
+BEGIN:VEVENT
+UID:5670c99e-d0c2-5f99-91cd-07d0477e6c2d@silver-grove.local
+DTSTAMP:20261125T194500Z
+DTSTART;VALUE=DATE:20271106
+DTEND;VALUE=DATE:20271107
+SUMMARY:🌓 First Quarter · רבע ראשון
+DESCRIPTION:התבוננות בצעד קטן שניתן לעשות. / Optio
+ nal: choose one small action.\nAstronomical instant / שעה בישראל:
+  10:00 (Asia/Jerusalem).\nLunar observation and personal reflection\, not 
+ a historically established Celtic festival. / תרגול אישי מודר
+ ני\, לא חג קלטי היסטורי מתועד.
+CATEGORIES:Lunar phases
+URL:https://aa.usno.navy.mil/calculated/moon/phases?year=2027
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:038a040c-c8a3-5e73-a283-1524de453692@silver-grove.local
+DTSTAMP:20261125T194500Z
+DTSTART;VALUE=DATE:20271114
+DTEND;VALUE=DATE:20271115
+SUMMARY:🌕 Full Moon · ירח מלא
+DESCRIPTION:התבוננות\, הכרת תודה ותיעוד ביומן. /
+  Optional: observe the sky and journal.\nAstronomical instant / שעה ב
+ ישראל: 05:26 (Asia/Jerusalem).\nLunar observation and personal reflec
+ tion\, not a historically established Celtic festival. / תרגול איש
+ י מודרני\, לא חג קלטי היסטורי מתועד.
+CATEGORIES:Lunar phases
+URL:https://aa.usno.navy.mil/calculated/moon/phases?year=2027
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:5f27bd2b-81e6-5b8d-bd31-c9aed4df60c5@silver-grove.local
+DTSTAMP:20261125T194500Z
+DTSTART;VALUE=DATE:20271121
+DTEND;VALUE=DATE:20271122
+SUMMARY:🌗 Last Quarter · רבע אחרון
+DESCRIPTION:שחרור והרפיה. / Optional: reflect on what to let go 
+ of.\nAstronomical instant / שעה בישראל: 02:48 (Asia/Jerusalem).\n
+ Lunar observation and personal reflection\, not a historically established
+  Celtic festival. / תרגול אישי מודרני\, לא חג קלטי 
+ היסטורי מתועד.
+CATEGORIES:Lunar phases
+URL:https://aa.usno.navy.mil/calculated/moon/phases?year=2027
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:d10fa1dd-7673-5057-ab0e-df02b54a4990@silver-grove.local
+DTSTAMP:20261125T194500Z
+DTSTART;VALUE=DATE:20271128
+DTEND;VALUE=DATE:20271129
+SUMMARY:🌑 New Moon · מולד הירח
+DESCRIPTION:כוונה חדשה\, מנוחה והתחדשות. / Optional: 
+ set a gentle intention.\nAstronomical instant / שעה בישראל: 05:24
+  (Asia/Jerusalem).\nLunar observation and personal reflection\, not a hist
+ orically established Celtic festival. / תרגול אישי מודרני\,
+  לא חג קלטי היסטורי מתועד.
+CATEGORIES:Lunar phases
+URL:https://aa.usno.navy.mil/calculated/moon/phases?year=2027
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:9ec69053-4b73-5d54-8985-278103088a7f@silver-grove.local
+DTSTAMP:20261125T194500Z
+DTSTART;VALUE=DATE:20271206
+DTEND;VALUE=DATE:20271207
+SUMMARY:🌓 First Quarter · רבע ראשון
+DESCRIPTION:התבוננות בצעד קטן שניתן לעשות. / Optio
+ nal: choose one small action.\nAstronomical instant / שעה בישראל:
+  07:22 (Asia/Jerusalem).\nLunar observation and personal reflection\, not 
+ a historically established Celtic festival. / תרגול אישי מודר
+ ני\, לא חג קלטי היסטורי מתועד.
+CATEGORIES:Lunar phases
+URL:https://aa.usno.navy.mil/calculated/moon/phases?year=2027
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:be6d0c5e-a0ef-583a-b9f5-cedba2b79cc1@silver-grove.local
+DTSTAMP:20261125T194500Z
+DTSTART;VALUE=DATE:20271213
+DTEND;VALUE=DATE:20271214
+SUMMARY:🌕 Full Moon · ירח מלא
+DESCRIPTION:התבוננות\, הכרת תודה ותיעוד ביומן. /
+  Optional: observe the sky and journal.\nAstronomical instant / שעה ב
+ ישראל: 18:09 (Asia/Jerusalem).\nLunar observation and personal reflec
+ tion\, not a historically established Celtic festival. / תרגול איש
+ י מודרני\, לא חג קלטי היסטורי מתועד.
+CATEGORIES:Lunar phases
+URL:https://aa.usno.navy.mil/calculated/moon/phases?year=2027
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:c6548459-c32b-5fb1-ad02-85c2b8db2450@silver-grove.local
+DTSTAMP:20261125T194500Z
+DTSTART;VALUE=DATE:20271220
+DTEND;VALUE=DATE:20271221
+SUMMARY:🌗 Last Quarter · רבע אחרון
+DESCRIPTION:שחרור והרפיה. / Optional: reflect on what to let go 
+ of.\nAstronomical instant / שעה בישראל: 11:11 (Asia/Jerusalem).\n
+ Lunar observation and personal reflection\, not a historically established
+  Celtic festival. / תרגול אישי מודרני\, לא חג קלטי 
+ היסטורי מתועד.
+CATEGORIES:Lunar phases
+URL:https://aa.usno.navy.mil/calculated/moon/phases?year=2027
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:8f781870-5ed1-5d77-b223-af41620b5b65@silver-grove.local
+DTSTAMP:20261125T194500Z
+DTSTART;VALUE=DATE:20271222
+DTEND;VALUE=DATE:20271223
+SUMMARY:Alban Arthan · Yule · היפוך החורף
+DESCRIPTION:היום הקצר בשנה בחצי הכדור הצפוני. ה
+ דליקי נר בבטחה וכתבי על תקווה ומנוחה.\nModer
+ n Druidic/pagan observance. Optional reflection: rest and returning light.
+ \nAstronomical instant / שעה בישראל: 04:42 (Asia/Jerusalem).\nSea
+ sonal practice: https://druidry.org/druid-way/teaching-and-practice/druid-
+ festivals
+CATEGORIES:Modern seasonal observances
+URL:https://www.timeanddate.com/calendar/seasons.html?n=110
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:fefe6e6a-44ac-5bae-8f81-b74719e745b3@silver-grove.local
+DTSTAMP:20261125T194500Z
+DTSTART;VALUE=DATE:20271227
+DTEND;VALUE=DATE:20271228
+SUMMARY:🌑 New Moon · מולד הירח
+DESCRIPTION:כוונה חדשה\, מנוחה והתחדשות. / Optional: 
+ set a gentle intention.\nAstronomical instant / שעה בישראל: 22:12
+  (Asia/Jerusalem).\nLunar observation and personal reflection\, not a hist
+ orically established Celtic festival. / תרגול אישי מודרני\,
+  לא חג קלטי היסטורי מתועד.
+CATEGORIES:Lunar phases
+URL:https://aa.usno.navy.mil/calculated/moon/phases?year=2027
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:fb0a467c-7cd7-552e-adbc-cd4d4ae6ba14@silver-grove.local
+DTSTAMP:20261125T194500Z
+DTSTART;VALUE=DATE:20280105
+DTEND;VALUE=DATE:20280106
+SUMMARY:🌓 First Quarter · רבע ראשון
+DESCRIPTION:התבוננות בצעד קטן שניתן לעשות. / Optio
+ nal: choose one small action.\nAstronomical instant / שעה בישראל:
+  03:40 (Asia/Jerusalem).\nLunar observation and personal reflection\, not 
+ a historically established Celtic festival. / תרגול אישי מודר
+ ני\, לא חג קלטי היסטורי מתועד.
+CATEGORIES:Lunar phases
+URL:https://aa.usno.navy.mil/calculated/moon/phases?year=2028
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:17cae850-c9f9-5a36-bde8-e4841168f889@silver-grove.local
+DTSTAMP:20261125T194500Z
+DTSTART;VALUE=DATE:20280112
+DTEND;VALUE=DATE:20280113
+SUMMARY:🌕 Full Moon · ירח מלא
+DESCRIPTION:התבוננות\, הכרת תודה ותיעוד ביומן. /
+  Optional: observe the sky and journal.\nAstronomical instant / שעה ב
+ ישראל: 06:03 (Asia/Jerusalem).\nLunar observation and personal reflec
+ tion\, not a historically established Celtic festival. / תרגול איש
+ י מודרני\, לא חג קלטי היסטורי מתועד.
+CATEGORIES:Lunar phases
+URL:https://aa.usno.navy.mil/calculated/moon/phases?year=2028
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:122c0f51-80f4-5d5f-9525-fe2ed1a133c5@silver-grove.local
+DTSTAMP:20261125T194500Z
+DTSTART;VALUE=DATE:20280118
+DTEND;VALUE=DATE:20280119
+SUMMARY:🌗 Last Quarter · רבע אחרון
+DESCRIPTION:שחרור והרפיה. / Optional: reflect on what to let go 
+ of.\nAstronomical instant / שעה בישראל: 21:26 (Asia/Jerusalem).\n
+ Lunar observation and personal reflection\, not a historically established
+  Celtic festival. / תרגול אישי מודרני\, לא חג קלטי 
+ היסטורי מתועד.
+CATEGORIES:Lunar phases
+URL:https://aa.usno.navy.mil/calculated/moon/phases?year=2028
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:6dcf1a2f-bc9a-57ab-8b40-5c2c0e665765@silver-grove.local
+DTSTAMP:20261125T194500Z
+DTSTART;VALUE=DATE:20280126
+DTEND;VALUE=DATE:20280127
+SUMMARY:🌑 New Moon · מולד הירח
+DESCRIPTION:כוונה חדשה\, מנוחה והתחדשות. / Optional: 
+ set a gentle intention.\nAstronomical instant / שעה בישראל: 17:12
+  (Asia/Jerusalem).\nLunar observation and personal reflection\, not a hist
+ orically established Celtic festival. / תרגול אישי מודרני\,
+  לא חג קלטי היסטורי מתועד.
+CATEGORIES:Lunar phases
+URL:https://aa.usno.navy.mil/calculated/moon/phases?year=2028
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:e784e7b9-9d92-5be9-b896-021188468920@silver-grove.local
+DTSTAMP:20261125T194500Z
+DTSTART;VALUE=DATE:20280203
+DTEND;VALUE=DATE:20280204
+SUMMARY:🌓 First Quarter · רבע ראשון
+DESCRIPTION:התבוננות בצעד קטן שניתן לעשות. / Optio
+ nal: choose one small action.\nAstronomical instant / שעה בישראל:
+  21:10 (Asia/Jerusalem).\nLunar observation and personal reflection\, not 
+ a historically established Celtic festival. / תרגול אישי מודר
+ ני\, לא חג קלטי היסטורי מתועד.
+CATEGORIES:Lunar phases
+URL:https://aa.usno.navy.mil/calculated/moon/phases?year=2028
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:c47344a1-41d2-528b-8cb5-e9182b1b608a@silver-grove.local
+DTSTAMP:20261125T194500Z
+DTSTART;VALUE=DATE:20280210
+DTEND;VALUE=DATE:20280211
+SUMMARY:🌕 Full Moon · ירח מלא
+DESCRIPTION:התבוננות\, הכרת תודה ותיעוד ביומן. /
+  Optional: observe the sky and journal.\nAstronomical instant / שעה ב
+ ישראל: 17:04 (Asia/Jerusalem).\nLunar observation and personal reflec
+ tion\, not a historically established Celtic festival. / תרגול איש
+ י מודרני\, לא חג קלטי היסטורי מתועד.
+CATEGORIES:Lunar phases
+URL:https://aa.usno.navy.mil/calculated/moon/phases?year=2028
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:b48bcf86-35a7-5235-8db2-3458b82fd7d8@silver-grove.local
+DTSTAMP:20261125T194500Z
+DTSTART;VALUE=DATE:20280217
+DTEND;VALUE=DATE:20280218
+SUMMARY:🌗 Last Quarter · רבע אחרון
+DESCRIPTION:שחרור והרפיה. / Optional: reflect on what to let go 
+ of.\nAstronomical instant / שעה בישראל: 10:08 (Asia/Jerusalem).\n
+ Lunar observation and personal reflection\, not a historically established
+  Celtic festival. / תרגול אישי מודרני\, לא חג קלטי 
+ היסטורי מתועד.
+CATEGORIES:Lunar phases
+URL:https://aa.usno.navy.mil/calculated/moon/phases?year=2028
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:d0154b9f-cb7b-5a45-b1ab-ebf01cad3661@silver-grove.local
+DTSTAMP:20261125T194500Z
+DTSTART;VALUE=DATE:20280225
+DTEND;VALUE=DATE:20280226
+SUMMARY:🌑 New Moon · מולד הירח
+DESCRIPTION:כוונה חדשה\, מנוחה והתחדשות. / Optional: 
+ set a gentle intention.\nAstronomical instant / שעה בישראל: 12:37
+  (Asia/Jerusalem).\nLunar observation and personal reflection\, not a hist
+ orically established Celtic festival. / תרגול אישי מודרני\,
+  לא חג קלטי היסטורי מתועד.
+CATEGORIES:Lunar phases
+URL:https://aa.usno.navy.mil/calculated/moon/phases?year=2028
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:5c589ca6-4e3f-5ddd-9dec-aebcb0cc44e5@silver-grove.local
+DTSTAMP:20261125T194500Z
+DTSTART;VALUE=DATE:20280304
+DTEND;VALUE=DATE:20280305
+SUMMARY:🌓 First Quarter · רבע ראשון
+DESCRIPTION:התבוננות בצעד קטן שניתן לעשות. / Optio
+ nal: choose one small action.\nAstronomical instant / שעה בישראל:
+  11:02 (Asia/Jerusalem).\nLunar observation and personal reflection\, not 
+ a historically established Celtic festival. / תרגול אישי מודר
+ ני\, לא חג קלטי היסטורי מתועד.
+CATEGORIES:Lunar phases
+URL:https://aa.usno.navy.mil/calculated/moon/phases?year=2028
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:9dd1ed48-1f89-5441-809c-a31395896be7@silver-grove.local
+DTSTAMP:20261125T194500Z
+DTSTART;VALUE=DATE:20280311
+DTEND;VALUE=DATE:20280312
+SUMMARY:🌕 Full Moon · ירח מלא
+DESCRIPTION:התבוננות\, הכרת תודה ותיעוד ביומן. /
+  Optional: observe the sky and journal.\nAstronomical instant / שעה ב
+ ישראל: 03:06 (Asia/Jerusalem).\nLunar observation and personal reflec
+ tion\, not a historically established Celtic festival. / תרגול איש
+ י מודרני\, לא חג קלטי היסטורי מתועד.
+CATEGORIES:Lunar phases
+URL:https://aa.usno.navy.mil/calculated/moon/phases?year=2028
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:c510b423-49b3-5c6e-bdfa-f60abebe4f58@silver-grove.local
+DTSTAMP:20261125T194500Z
+DTSTART;VALUE=DATE:20280318
+DTEND;VALUE=DATE:20280319
+SUMMARY:🌗 Last Quarter · רבע אחרון
+DESCRIPTION:שחרור והרפיה. / Optional: reflect on what to let go 
+ of.\nAstronomical instant / שעה בישראל: 01:23 (Asia/Jerusalem).\n
+ Lunar observation and personal reflection\, not a historically established
+  Celtic festival. / תרגול אישי מודרני\, לא חג קלטי 
+ היסטורי מתועד.
+CATEGORIES:Lunar phases
+URL:https://aa.usno.navy.mil/calculated/moon/phases?year=2028
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:46f0f241-db21-5da9-b0e5-e5e72c19b134@silver-grove.local
+DTSTAMP:20261125T194500Z
+DTSTART;VALUE=DATE:20280320
+DTEND;VALUE=DATE:20280321
+SUMMARY:Alban Eilir · Ostara · שוויון האביב
+DESCRIPTION:איזון והתחדשות. התבונני בפריחה ובש
+ ינויי האור.\nModern Druidic/pagan seasonal observance\; not a doc
+ umented universal ancient Celtic holiday. Optional reflection: balance and
+  new growth.\nAstronomical instant / שעה בישראל: 04:17 (Asia/Jeru
+ salem).\nSeasonal practice: https://druidry.org/druid-way/teaching-and-pra
+ ctice/druid-festivals
+CATEGORIES:Modern seasonal observances
+URL:https://www.timeanddate.com/calendar/seasons.html?n=110
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:f8eb4a58-55f1-5ded-8a2e-310f6db05bb4@silver-grove.local
+DTSTAMP:20261125T194500Z
+DTSTART;VALUE=DATE:20280326
+DTEND;VALUE=DATE:20280327
+SUMMARY:🌑 New Moon · מולד הירח
+DESCRIPTION:כוונה חדשה\, מנוחה והתחדשות. / Optional: 
+ set a gentle intention.\nAstronomical instant / שעה בישראל: 07:31
+  (Asia/Jerusalem).\nLunar observation and personal reflection\, not a hist
+ orically established Celtic festival. / תרגול אישי מודרני\,
+  לא חג קלטי היסטורי מתועד.
+CATEGORIES:Lunar phases
+URL:https://aa.usno.navy.mil/calculated/moon/phases?year=2028
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:e53b5fad-1d37-5448-88cb-2bf811d0680d@silver-grove.local
+DTSTAMP:20261125T194500Z
+DTSTART;VALUE=DATE:20280402
+DTEND;VALUE=DATE:20280403
+SUMMARY:🌓 First Quarter · רבע ראשון
+DESCRIPTION:התבוננות בצעד קטן שניתן לעשות. / Optio
+ nal: choose one small action.\nAstronomical instant / שעה בישראל:
+  22:15 (Asia/Jerusalem).\nLunar observation and personal reflection\, not 
+ a historically established Celtic festival. / תרגול אישי מודר
+ ני\, לא חג קלטי היסטורי מתועד.
+CATEGORIES:Lunar phases
+URL:https://aa.usno.navy.mil/calculated/moon/phases?year=2028
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:78203032-99dd-573e-8615-078312009706@silver-grove.local
+DTSTAMP:20261125T194500Z
+DTSTART;VALUE=DATE:20280409
+DTEND;VALUE=DATE:20280410
+SUMMARY:🌕 Full Moon · ירח מלא
+DESCRIPTION:התבוננות\, הכרת תודה ותיעוד ביומן. /
+  Optional: observe the sky and journal.\nAstronomical instant / שעה ב
+ ישראל: 13:26 (Asia/Jerusalem).\nLunar observation and personal reflec
+ tion\, not a historically established Celtic festival. / תרגול איש
+ י מודרני\, לא חג קלטי היסטורי מתועד.
+CATEGORIES:Lunar phases
+URL:https://aa.usno.navy.mil/calculated/moon/phases?year=2028
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:097e9e18-c02e-54cb-8b29-ade9a7a8c3a5@silver-grove.local
+DTSTAMP:20261125T194500Z
+DTSTART;VALUE=DATE:20280416
+DTEND;VALUE=DATE:20280417
+SUMMARY:🌗 Last Quarter · רבע אחרון
+DESCRIPTION:שחרור והרפיה. / Optional: reflect on what to let go 
+ of.\nAstronomical instant / שעה בישראל: 19:37 (Asia/Jerusalem).\n
+ Lunar observation and personal reflection\, not a historically established
+  Celtic festival. / תרגול אישי מודרני\, לא חג קלטי 
+ היסטורי מתועד.
+CATEGORIES:Lunar phases
+URL:https://aa.usno.navy.mil/calculated/moon/phases?year=2028
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:63db293a-7990-5c52-b343-00e81c0b2b23@silver-grove.local
+DTSTAMP:20261125T194500Z
+DTSTART;VALUE=DATE:20280424
+DTEND;VALUE=DATE:20280425
+SUMMARY:🌑 New Moon · מולד הירח
+DESCRIPTION:כוונה חדשה\, מנוחה והתחדשות. / Optional: 
+ set a gentle intention.\nAstronomical instant / שעה בישראל: 22:47
+  (Asia/Jerusalem).\nLunar observation and personal reflection\, not a hist
+ orically established Celtic festival. / תרגול אישי מודרני\,
+  לא חג קלטי היסטורי מתועד.
+CATEGORIES:Lunar phases
+URL:https://aa.usno.navy.mil/calculated/moon/phases?year=2028
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:17f116a7-9e05-5eef-91b0-867fb028069f@silver-grove.local
+DTSTAMP:20261125T194500Z
+DTSTART;VALUE=DATE:20280502
+DTEND;VALUE=DATE:20280503
+SUMMARY:🌓 First Quarter · רבע ראשון
+DESCRIPTION:התבוננות בצעד קטן שניתן לעשות. / Optio
+ nal: choose one small action.\nAstronomical instant / שעה בישראל:
+  05:26 (Asia/Jerusalem).\nLunar observation and personal reflection\, not 
+ a historically established Celtic festival. / תרגול אישי מודר
+ ני\, לא חג קלטי היסטורי מתועד.
+CATEGORIES:Lunar phases
+URL:https://aa.usno.navy.mil/calculated/moon/phases?year=2028
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:2023530d-e55b-5e07-bd0c-c24b602a12cb@silver-grove.local
+DTSTAMP:20261125T194500Z
+DTSTART;VALUE=DATE:20280508
+DTEND;VALUE=DATE:20280509
+SUMMARY:🌕 Full Moon · ירח מלא
+DESCRIPTION:התבוננות\, הכרת תודה ותיעוד ביומן. /
+  Optional: observe the sky and journal.\nAstronomical instant / שעה ב
+ ישראל: 22:49 (Asia/Jerusalem).\nLunar observation and personal reflec
+ tion\, not a historically established Celtic festival. / תרגול איש
+ י מודרני\, לא חג קלטי היסטורי מתועד.
+CATEGORIES:Lunar phases
+URL:https://aa.usno.navy.mil/calculated/moon/phases?year=2028
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:b310f5c0-acb2-542f-8473-1d9253a15ffd@silver-grove.local
+DTSTAMP:20261125T194500Z
+DTSTART;VALUE=DATE:20280516
+DTEND;VALUE=DATE:20280517
+SUMMARY:🌗 Last Quarter · רבע אחרון
+DESCRIPTION:שחרור והרפיה. / Optional: reflect on what to let go 
+ of.\nAstronomical instant / שעה בישראל: 13:43 (Asia/Jerusalem).\n
+ Lunar observation and personal reflection\, not a historically established
+  Celtic festival. / תרגול אישי מודרני\, לא חג קלטי 
+ היסטורי מתועד.
+CATEGORIES:Lunar phases
+URL:https://aa.usno.navy.mil/calculated/moon/phases?year=2028
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:2e314ebe-da2e-5d10-b00f-2dce11bd88a8@silver-grove.local
+DTSTAMP:20261125T194500Z
+DTSTART;VALUE=DATE:20280524
+DTEND;VALUE=DATE:20280525
+SUMMARY:🌑 New Moon · מולד הירח
+DESCRIPTION:כוונה חדשה\, מנוחה והתחדשות. / Optional: 
+ set a gentle intention.\nAstronomical instant / שעה בישראל: 11:16
+  (Asia/Jerusalem).\nLunar observation and personal reflection\, not a hist
+ orically established Celtic festival. / תרגול אישי מודרני\,
+  לא חג קלטי היסטורי מתועד.
+CATEGORIES:Lunar phases
+URL:https://aa.usno.navy.mil/calculated/moon/phases?year=2028
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:2c6ca374-f7b7-513b-8d3d-44d4852e4deb@silver-grove.local
+DTSTAMP:20261125T194500Z
+DTSTART;VALUE=DATE:20280531
+DTEND;VALUE=DATE:20280601
+SUMMARY:🌓 First Quarter · רבע ראשון
+DESCRIPTION:התבוננות בצעד קטן שניתן לעשות. / Optio
+ nal: choose one small action.\nAstronomical instant / שעה בישראל:
+  10:36 (Asia/Jerusalem).\nLunar observation and personal reflection\, not 
+ a historically established Celtic festival. / תרגול אישי מודר
+ ני\, לא חג קלטי היסטורי מתועד.
+CATEGORIES:Lunar phases
+URL:https://aa.usno.navy.mil/calculated/moon/phases?year=2028
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:07d52b0e-3649-54bc-b6d4-a881f048ecb8@silver-grove.local
+DTSTAMP:20261125T194500Z
+DTSTART;VALUE=DATE:20280607
+DTEND;VALUE=DATE:20280608
+SUMMARY:🌕 Full Moon · ירח מלא
+DESCRIPTION:התבוננות\, הכרת תודה ותיעוד ביומן. /
+  Optional: observe the sky and journal.\nAstronomical instant / שעה ב
+ ישראל: 09:09 (Asia/Jerusalem).\nLunar observation and personal reflec
+ tion\, not a historically established Celtic festival. / תרגול איש
+ י מודרני\, לא חג קלטי היסטורי מתועד.
+CATEGORIES:Lunar phases
+URL:https://aa.usno.navy.mil/calculated/moon/phases?year=2028
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:d6e70200-3039-5bd4-9d5e-a4d5fa77ad99@silver-grove.local
+DTSTAMP:20261125T194500Z
+DTSTART;VALUE=DATE:20280615
+DTEND;VALUE=DATE:20280616
+SUMMARY:🌗 Last Quarter · רבע אחרון
+DESCRIPTION:שחרור והרפיה. / Optional: reflect on what to let go 
+ of.\nAstronomical instant / שעה בישראל: 07:27 (Asia/Jerusalem).\n
+ Lunar observation and personal reflection\, not a historically established
+  Celtic festival. / תרגול אישי מודרני\, לא חג קלטי 
+ היסטורי מתועד.
+CATEGORIES:Lunar phases
+URL:https://aa.usno.navy.mil/calculated/moon/phases?year=2028
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:b248ad26-b410-53fd-8921-fabd4274371f@silver-grove.local
+DTSTAMP:20261125T194500Z
+DTSTART;VALUE=DATE:20280620
+DTEND;VALUE=DATE:20280621
+SUMMARY:Alban Hefin · Litha · היפוך הקיץ
+DESCRIPTION:שיא האור בחצי הכדור הצפוני. הקדישי 
+ זמן לטבע ולאור השמש בבטחה.\nModern Druidic/pagan obse
+ rvance. Optional reflection: vitality and abundance.\nAstronomical instant
+  / שעה בישראל: 23:02 (Asia/Jerusalem).\nSeasonal practice: https:
+ //druidry.org/druid-way/teaching-and-practice/druid-festivals
+CATEGORIES:Modern seasonal observances
+URL:https://www.timeanddate.com/calendar/seasons.html?n=110
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:5c7f2a5e-0a7b-527e-b647-b11e7c2c19df@silver-grove.local
+DTSTAMP:20261125T194500Z
+DTSTART;VALUE=DATE:20280622
+DTEND;VALUE=DATE:20280623
+SUMMARY:🌑 New Moon · מולד הירח
+DESCRIPTION:כוונה חדשה\, מנוחה והתחדשות. / Optional: 
+ set a gentle intention.\nAstronomical instant / שעה בישראל: 21:27
+  (Asia/Jerusalem).\nLunar observation and personal reflection\, not a hist
+ orically established Celtic festival. / תרגול אישי מודרני\,
+  לא חג קלטי היסטורי מתועד.
+CATEGORIES:Lunar phases
+URL:https://aa.usno.navy.mil/calculated/moon/phases?year=2028
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:34b298a6-0052-58dc-96ea-586e03143b45@silver-grove.local
+DTSTAMP:20261125T194500Z
+DTSTART;VALUE=DATE:20280629
+DTEND;VALUE=DATE:20280630
+SUMMARY:🌓 First Quarter · רבע ראשון
+DESCRIPTION:התבוננות בצעד קטן שניתן לעשות. / Optio
+ nal: choose one small action.\nAstronomical instant / שעה בישראל:
+  15:10 (Asia/Jerusalem).\nLunar observation and personal reflection\, not 
+ a historically established Celtic festival. / תרגול אישי מודר
+ ני\, לא חג קלטי היסטורי מתועד.
+CATEGORIES:Lunar phases
+URL:https://aa.usno.navy.mil/calculated/moon/phases?year=2028
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:bcb69e17-3b05-5302-999a-6ab42ad1e744@silver-grove.local
+DTSTAMP:20261125T194500Z
+DTSTART;VALUE=DATE:20280706
+DTEND;VALUE=DATE:20280707
+SUMMARY:🌕 Full Moon · ירח מלא
+DESCRIPTION:התבוננות\, הכרת תודה ותיעוד ביומן. /
+  Optional: observe the sky and journal.\nAstronomical instant / שעה ב
+ ישראל: 21:11 (Asia/Jerusalem).\nLunar observation and personal reflec
+ tion\, not a historically established Celtic festival. / תרגול איש
+ י מודרני\, לא חג קלטי היסטורי מתועד.
+CATEGORIES:Lunar phases
+URL:https://aa.usno.navy.mil/calculated/moon/phases?year=2028
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:9cc67223-16c3-5714-b9d5-18901f6eda7e@silver-grove.local
+DTSTAMP:20261125T194500Z
+DTSTART;VALUE=DATE:20280714
+DTEND;VALUE=DATE:20280715
+SUMMARY:🌗 Last Quarter · רבע אחרון
+DESCRIPTION:שחרור והרפיה. / Optional: reflect on what to let go 
+ of.\nAstronomical instant / שעה בישראל: 23:56 (Asia/Jerusalem).\n
+ Lunar observation and personal reflection\, not a historically established
+  Celtic festival. / תרגול אישי מודרני\, לא חג קלטי 
+ היסטורי מתועד.
+CATEGORIES:Lunar phases
+URL:https://aa.usno.navy.mil/calculated/moon/phases?year=2028
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:681c0356-2452-564f-b8e3-6d0b57b61c36@silver-grove.local
+DTSTAMP:20261125T194500Z
+DTSTART;VALUE=DATE:20280722
+DTEND;VALUE=DATE:20280723
+SUMMARY:🌑 New Moon · מולד הירח
+DESCRIPTION:כוונה חדשה\, מנוחה והתחדשות. / Optional: 
+ set a gentle intention.\nAstronomical instant / שעה בישראל: 06:02
+  (Asia/Jerusalem).\nLunar observation and personal reflection\, not a hist
+ orically established Celtic festival. / תרגול אישי מודרני\,
+  לא חג קלטי היסטורי מתועד.
+CATEGORIES:Lunar phases
+URL:https://aa.usno.navy.mil/calculated/moon/phases?year=2028
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:9b152c0c-2ad9-5516-907f-a68c0cac7852@silver-grove.local
+DTSTAMP:20261125T194500Z
+DTSTART;VALUE=DATE:20280728
+DTEND;VALUE=DATE:20280729
+SUMMARY:🌓 First Quarter · רבע ראשון
+DESCRIPTION:התבוננות בצעד קטן שניתן לעשות. / Optio
+ nal: choose one small action.\nAstronomical instant / שעה בישראל:
+  20:40 (Asia/Jerusalem).\nLunar observation and personal reflection\, not 
+ a historically established Celtic festival. / תרגול אישי מודר
+ ני\, לא חג קלטי היסטורי מתועד.
+CATEGORIES:Lunar phases
+URL:https://aa.usno.navy.mil/calculated/moon/phases?year=2028
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:303da68c-4977-57b8-ab23-0496f8e8968d@silver-grove.local
+DTSTAMP:20261125T194500Z
+DTSTART;VALUE=DATE:20280805
+DTEND;VALUE=DATE:20280806
+SUMMARY:🌕 Full Moon · ירח מלא
+DESCRIPTION:התבוננות\, הכרת תודה ותיעוד ביומן. /
+  Optional: observe the sky and journal.\nAstronomical instant / שעה ב
+ ישראל: 11:10 (Asia/Jerusalem).\nLunar observation and personal reflec
+ tion\, not a historically established Celtic festival. / תרגול איש
+ י מודרני\, לא חג קלטי היסטורי מתועד.
+CATEGORIES:Lunar phases
+URL:https://aa.usno.navy.mil/calculated/moon/phases?year=2028
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:41c85689-965a-552d-aa7f-84ac6bf38683@silver-grove.local
+DTSTAMP:20261125T194500Z
+DTSTART;VALUE=DATE:20280813
+DTEND;VALUE=DATE:20280814
+SUMMARY:🌗 Last Quarter · רבע אחרון
+DESCRIPTION:שחרור והרפיה. / Optional: reflect on what to let go 
+ of.\nAstronomical instant / שעה בישראל: 14:45 (Asia/Jerusalem).\n
+ Lunar observation and personal reflection\, not a historically established
+  Celtic festival. / תרגול אישי מודרני\, לא חג קלטי 
+ היסטורי מתועד.
+CATEGORIES:Lunar phases
+URL:https://aa.usno.navy.mil/calculated/moon/phases?year=2028
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:5c413129-78a5-53d6-8ddc-dd3d5639be58@silver-grove.local
+DTSTAMP:20261125T194500Z
+DTSTART;VALUE=DATE:20280820
+DTEND;VALUE=DATE:20280821
+SUMMARY:🌑 New Moon · מולד הירח
+DESCRIPTION:כוונה חדשה\, מנוחה והתחדשות. / Optional: 
+ set a gentle intention.\nAstronomical instant / שעה בישראל: 13:44
+  (Asia/Jerusalem).\nLunar observation and personal reflection\, not a hist
+ orically established Celtic festival. / תרגול אישי מודרני\,
+  לא חג קלטי היסטורי מתועד.
+CATEGORIES:Lunar phases
+URL:https://aa.usno.navy.mil/calculated/moon/phases?year=2028
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:4ccec7f5-5bd7-54c6-a440-1d9651854da2@silver-grove.local
+DTSTAMP:20261125T194500Z
+DTSTART;VALUE=DATE:20280827
+DTEND;VALUE=DATE:20280828
+SUMMARY:🌓 First Quarter · רבע ראשון
+DESCRIPTION:התבוננות בצעד קטן שניתן לעשות. / Optio
+ nal: choose one small action.\nAstronomical instant / שעה בישראל:
+  04:36 (Asia/Jerusalem).\nLunar observation and personal reflection\, not 
+ a historically established Celtic festival. / תרגול אישי מודר
+ ני\, לא חג קלטי היסטורי מתועד.
+CATEGORIES:Lunar phases
+URL:https://aa.usno.navy.mil/calculated/moon/phases?year=2028
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:f9453d30-db53-5d46-adac-be9c04d53785@silver-grove.local
+DTSTAMP:20261125T194500Z
+DTSTART;VALUE=DATE:20280904
+DTEND;VALUE=DATE:20280905
+SUMMARY:🌕 Full Moon · ירח מלא
+DESCRIPTION:התבוננות\, הכרת תודה ותיעוד ביומן. /
+  Optional: observe the sky and journal.\nAstronomical instant / שעה ב
+ ישראל: 02:47 (Asia/Jerusalem).\nLunar observation and personal reflec
+ tion\, not a historically established Celtic festival. / תרגול איש
+ י מודרני\, לא חג קלטי היסטורי מתועד.
+CATEGORIES:Lunar phases
+URL:https://aa.usno.navy.mil/calculated/moon/phases?year=2028
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:e529a76f-faf0-5404-9f03-99aa38deaf15@silver-grove.local
+DTSTAMP:20261125T194500Z
+DTSTART;VALUE=DATE:20280912
+DTEND;VALUE=DATE:20280913
+SUMMARY:🌗 Last Quarter · רבע אחרון
+DESCRIPTION:שחרור והרפיה. / Optional: reflect on what to let go 
+ of.\nAstronomical instant / שעה בישראל: 03:46 (Asia/Jerusalem).\n
+ Lunar observation and personal reflection\, not a historically established
+  Celtic festival. / תרגול אישי מודרני\, לא חג קלטי 
+ היסטורי מתועד.
+CATEGORIES:Lunar phases
+URL:https://aa.usno.navy.mil/calculated/moon/phases?year=2028
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:7e1be624-a71a-5612-9f2a-91b936d1041a@silver-grove.local
+DTSTAMP:20261125T194500Z
+DTSTART;VALUE=DATE:20280918
+DTEND;VALUE=DATE:20280919
+SUMMARY:🌑 New Moon · מולד הירח
+DESCRIPTION:כוונה חדשה\, מנוחה והתחדשות. / Optional: 
+ set a gentle intention.\nAstronomical instant / שעה בישראל: 21:24
+  (Asia/Jerusalem).\nLunar observation and personal reflection\, not a hist
+ orically established Celtic festival. / תרגול אישי מודרני\,
+  לא חג קלטי היסטורי מתועד.
+CATEGORIES:Lunar phases
+URL:https://aa.usno.navy.mil/calculated/moon/phases?year=2028
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:69819704-6a2a-5e6f-9e13-9407e10bf94b@silver-grove.local
+DTSTAMP:20261125T194500Z
+DTSTART;VALUE=DATE:20280922
+DTEND;VALUE=DATE:20280923
+SUMMARY:Alban Elfed · Mabon · שוויון הסתיו
+DESCRIPTION:מעבר ואיזון. הביעי תודה על מה שהבשי
+ ל ושימי לב לסימני הסתיו המקומיים.\nModern Druid
+ ic/pagan observance. Optional reflection: gratitude and balance.\nAstronom
+ ical instant / שעה בישראל: 14:45 (Asia/Jerusalem).\nSeasonal prac
+ tice: https://druidry.org/druid-way/teaching-and-practice/druid-festivals
+CATEGORIES:Modern seasonal observances
+URL:https://www.timeanddate.com/calendar/seasons.html?n=110
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:db986964-5814-5de5-aea6-951857b2a069@silver-grove.local
+DTSTAMP:20261125T194500Z
+DTSTART;VALUE=DATE:20280925
+DTEND;VALUE=DATE:20280926
+SUMMARY:🌓 First Quarter · רבע ראשון
+DESCRIPTION:התבוננות בצעד קטן שניתן לעשות. / Optio
+ nal: choose one small action.\nAstronomical instant / שעה בישראל:
+  16:10 (Asia/Jerusalem).\nLunar observation and personal reflection\, not 
+ a historically established Celtic festival. / תרגול אישי מודר
+ ני\, לא חג קלטי היסטורי מתועד.
+CATEGORIES:Lunar phases
+URL:https://aa.usno.navy.mil/calculated/moon/phases?year=2028
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:a93a77d9-f1f9-5a16-a48f-a5983c929405@silver-grove.local
+DTSTAMP:20261125T194500Z
+DTSTART;VALUE=DATE:20281003
+DTEND;VALUE=DATE:20281004
+SUMMARY:🌕 Full Moon · ירח מלא
+DESCRIPTION:התבוננות\, הכרת תודה ותיעוד ביומן. /
+  Optional: observe the sky and journal.\nAstronomical instant / שעה ב
+ ישראל: 19:25 (Asia/Jerusalem).\nLunar observation and personal reflec
+ tion\, not a historically established Celtic festival. / תרגול איש
+ י מודרני\, לא חג קלטי היסטורי מתועד.
+CATEGORIES:Lunar phases
+URL:https://aa.usno.navy.mil/calculated/moon/phases?year=2028
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:e86bc999-29be-5a7c-9e42-7aab86eca120@silver-grove.local
+DTSTAMP:20261125T194500Z
+DTSTART;VALUE=DATE:20281011
+DTEND;VALUE=DATE:20281012
+SUMMARY:🌗 Last Quarter · רבע אחרון
+DESCRIPTION:שחרור והרפיה. / Optional: reflect on what to let go 
+ of.\nAstronomical instant / שעה בישראל: 14:57 (Asia/Jerusalem).\n
+ Lunar observation and personal reflection\, not a historically established
+  Celtic festival. / תרגול אישי מודרני\, לא חג קלטי 
+ היסטורי מתועד.
+CATEGORIES:Lunar phases
+URL:https://aa.usno.navy.mil/calculated/moon/phases?year=2028
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:8a636ecb-2835-5041-be1f-b532ab75e8fc@silver-grove.local
+DTSTAMP:20261125T194500Z
+DTSTART;VALUE=DATE:20281018
+DTEND;VALUE=DATE:20281019
+SUMMARY:🌑 New Moon · מולד הירח
+DESCRIPTION:כוונה חדשה\, מנוחה והתחדשות. / Optional: 
+ set a gentle intention.\nAstronomical instant / שעה בישראל: 05:57
+  (Asia/Jerusalem).\nLunar observation and personal reflection\, not a hist
+ orically established Celtic festival. / תרגול אישי מודרני\,
+  לא חג קלטי היסטורי מתועד.
+CATEGORIES:Lunar phases
+URL:https://aa.usno.navy.mil/calculated/moon/phases?year=2028
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:507c2104-0240-505f-98ea-e5a3b6fc041d@silver-grove.local
+DTSTAMP:20261125T194500Z
+DTSTART;VALUE=DATE:20281025
+DTEND;VALUE=DATE:20281026
+SUMMARY:🌓 First Quarter · רבע ראשון
+DESCRIPTION:התבוננות בצעד קטן שניתן לעשות. / Optio
+ nal: choose one small action.\nAstronomical instant / שעה בישראל:
+  07:53 (Asia/Jerusalem).\nLunar observation and personal reflection\, not 
+ a historically established Celtic festival. / תרגול אישי מודר
+ ני\, לא חג קלטי היסטורי מתועד.
+CATEGORIES:Lunar phases
+URL:https://aa.usno.navy.mil/calculated/moon/phases?year=2028
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:6415290d-75dc-5354-a979-11c1cfba6189@silver-grove.local
+DTSTAMP:20261125T194500Z
+DTSTART;VALUE=DATE:20281102
+DTEND;VALUE=DATE:20281103
+SUMMARY:🌕 Full Moon · ירח מלא
+DESCRIPTION:התבוננות\, הכרת תודה ותיעוד ביומן. /
+  Optional: observe the sky and journal.\nAstronomical instant / שעה ב
+ ישראל: 11:17 (Asia/Jerusalem).\nLunar observation and personal reflec
+ tion\, not a historically established Celtic festival. / תרגול איש
+ י מודרני\, לא חג קלטי היסטורי מתועד.
+CATEGORIES:Lunar phases
+URL:https://aa.usno.navy.mil/calculated/moon/phases?year=2028
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:a01e9118-dc75-5659-8a6c-65c3719a3ae3@silver-grove.local
+DTSTAMP:20261125T194500Z
+DTSTART;VALUE=DATE:20281109
+DTEND;VALUE=DATE:20281110
+SUMMARY:🌗 Last Quarter · רבע אחרון
+DESCRIPTION:שחרור והרפיה. / Optional: reflect on what to let go 
+ of.\nAstronomical instant / שעה בישראל: 23:26 (Asia/Jerusalem).\n
+ Lunar observation and personal reflection\, not a historically established
+  Celtic festival. / תרגול אישי מודרני\, לא חג קלטי 
+ היסטורי מתועד.
+CATEGORIES:Lunar phases
+URL:https://aa.usno.navy.mil/calculated/moon/phases?year=2028
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:0a0ed0e8-4bcf-56ec-8ff8-e45e5df96d30@silver-grove.local
+DTSTAMP:20261125T194500Z
+DTSTART;VALUE=DATE:20281116
+DTEND;VALUE=DATE:20281117
+SUMMARY:🌑 New Moon · מולד הירח
+DESCRIPTION:כוונה חדשה\, מנוחה והתחדשות. / Optional: 
+ set a gentle intention.\nAstronomical instant / שעה בישראל: 15:18
+  (Asia/Jerusalem).\nLunar observation and personal reflection\, not a hist
+ orically established Celtic festival. / תרגול אישי מודרני\,
+  לא חג קלטי היסטורי מתועד.
+CATEGORIES:Lunar phases
+URL:https://aa.usno.navy.mil/calculated/moon/phases?year=2028
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:6ce976a9-487e-51c8-aa22-5764d0ec2ee0@silver-grove.local
+DTSTAMP:20261125T194500Z
+DTSTART;VALUE=DATE:20281124
+DTEND;VALUE=DATE:20281125
+SUMMARY:🌓 First Quarter · רבע ראשון
+DESCRIPTION:התבוננות בצעד קטן שניתן לעשות. / Optio
+ nal: choose one small action.\nAstronomical instant / שעה בישראל:
+  02:14 (Asia/Jerusalem).\nLunar observation and personal reflection\, not 
+ a historically established Celtic festival. / תרגול אישי מודר
+ ני\, לא חג קלטי היסטורי מתועד.
+CATEGORIES:Lunar phases
+URL:https://aa.usno.navy.mil/calculated/moon/phases?year=2028
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:67205dc6-f9ad-5a5a-a11b-5e8ae5ac431f@silver-grove.local
+DTSTAMP:20261125T194500Z
+DTSTART;VALUE=DATE:20281202
+DTEND;VALUE=DATE:20281203
+SUMMARY:🌕 Full Moon · ירח מלא
+DESCRIPTION:התבוננות\, הכרת תודה ותיעוד ביומן. /
+  Optional: observe the sky and journal.\nAstronomical instant / שעה ב
+ ישראל: 03:40 (Asia/Jerusalem).\nLunar observation and personal reflec
+ tion\, not a historically established Celtic festival. / תרגול איש
+ י מודרני\, לא חג קלטי היסטורי מתועד.
+CATEGORIES:Lunar phases
+URL:https://aa.usno.navy.mil/calculated/moon/phases?year=2028
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:2cdbd1e8-107d-5483-a9e9-70003bc12879@silver-grove.local
+DTSTAMP:20261125T194500Z
+DTSTART;VALUE=DATE:20281209
+DTEND;VALUE=DATE:20281210
+SUMMARY:🌗 Last Quarter · רבע אחרון
+DESCRIPTION:שחרור והרפיה. / Optional: reflect on what to let go 
+ of.\nAstronomical instant / שעה בישראל: 07:39 (Asia/Jerusalem).\n
+ Lunar observation and personal reflection\, not a historically established
+  Celtic festival. / תרגול אישי מודרני\, לא חג קלטי 
+ היסטורי מתועד.
+CATEGORIES:Lunar phases
+URL:https://aa.usno.navy.mil/calculated/moon/phases?year=2028
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:66700d5c-1aff-5501-b656-11efb01f71a5@silver-grove.local
+DTSTAMP:20261125T194500Z
+DTSTART;VALUE=DATE:20281216
+DTEND;VALUE=DATE:20281217
+SUMMARY:🌑 New Moon · מולד הירח
+DESCRIPTION:כוונה חדשה\, מנוחה והתחדשות. / Optional: 
+ set a gentle intention.\nAstronomical instant / שעה בישראל: 04:06
+  (Asia/Jerusalem).\nLunar observation and personal reflection\, not a hist
+ orically established Celtic festival. / תרגול אישי מודרני\,
+  לא חג קלטי היסטורי מתועד.
+CATEGORIES:Lunar phases
+URL:https://aa.usno.navy.mil/calculated/moon/phases?year=2028
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:eae9889b-bb0d-54fe-afa4-18d711b43321@silver-grove.local
+DTSTAMP:20261125T194500Z
+DTSTART;VALUE=DATE:20281221
+DTEND;VALUE=DATE:20281222
+SUMMARY:Alban Arthan · Yule · היפוך החורף
+DESCRIPTION:היום הקצר בשנה בחצי הכדור הצפוני. ה
+ דליקי נר בבטחה וכתבי על תקווה ומנוחה.\nModer
+ n Druidic/pagan observance. Optional reflection: rest and returning light.
+ \nAstronomical instant / שעה בישראל: 10:19 (Asia/Jerusalem).\nSea
+ sonal practice: https://druidry.org/druid-way/teaching-and-practice/druid-
+ festivals
+CATEGORIES:Modern seasonal observances
+URL:https://www.timeanddate.com/calendar/seasons.html?n=110
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:140dbeb8-4f1f-5f7a-8de9-6867f80e3e27@silver-grove.local
+DTSTAMP:20261125T194500Z
+DTSTART;VALUE=DATE:20281223
+DTEND;VALUE=DATE:20281224
+SUMMARY:🌓 First Quarter · רבע ראשון
+DESCRIPTION:התבוננות בצעד קטן שניתן לעשות. / Optio
+ nal: choose one small action.\nAstronomical instant / שעה בישראל:
+  23:45 (Asia/Jerusalem).\nLunar observation and personal reflection\, not 
+ a historically established Celtic festival. / תרגול אישי מודר
+ ני\, לא חג קלטי היסטורי מתועד.
+CATEGORIES:Lunar phases
+URL:https://aa.usno.navy.mil/calculated/moon/phases?year=2028
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+END:VEVENT
+BEGIN:VEVENT
+UID:5946f4f7-9aba-5fbf-a22f-539384a87ac2@silver-grove.local
+DTSTAMP:20261125T194500Z
+DTSTART;VALUE=DATE:20281231
+DTEND;VALUE=DATE:20290101
+SUMMARY:🌕 Full Moon · ירח מלא
+DESCRIPTION:התבוננות\, הכרת תודה ותיעוד ביומן. /
+  Optional: observe the sky and journal.\nAstronomical instant / שעה ב
+ ישראל: 18:48 (Asia/Jerusalem).\nLunar observation and personal reflec
+ tion\, not a historically established Celtic festival. / תרגול איש
+ י מודרני\, לא חג קלטי היסטורי מתועד.
+CATEGORIES:Lunar phases
+URL:https://aa.usno.navy.mil/calculated/moon/phases?year=2028
+TRANSP:TRANSPARENT
+STATUS:CONFIRMED
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,17 @@
+{
+  "id": "./",
+  "name": "חורשת הכסף · The Silver Grove",
+  "short_name": "חורשת הכסף",
+  "lang": "he",
+  "dir": "rtl",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f7f3e8",
+  "theme_color": "#f7f3e8",
+  "icons": [
+    {"src": "./assets/grove-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "./assets/grove-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "./assets/grove-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}
