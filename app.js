@@ -1,4 +1,4 @@
-import {calendarFile, civilDate, civilKey, festivals, occurrence, occurrenceFromKey, occurrencesBetween, parseCalendar, todayInJerusalem} from './calendar.js';
+import {calendarFile, civilDate, civilKey, extensionFile, festivals, occurrence, occurrenceFromKey, occurrencesBetween, parseCalendar, todayInJerusalem} from './calendar.js';
 import {copy} from './copy.js';
 import {listEntries, storeEntry} from './journal.js';
 
@@ -427,9 +427,12 @@ async function start() {
     if (activePage === 'journal') renderJournal();
   }).catch(() => {});
   try {
-    const response = await fetch(calendarFile);
-    if (!response.ok) throw new Error(`Calendar HTTP ${response.status}`);
-    data = parseCalendar(await response.text());
+    const calendars = await Promise.all([calendarFile, extensionFile].map(async file => {
+      const response = await fetch(file);
+      if (!response.ok) throw new Error(`Calendar HTTP ${response.status}: ${file}`);
+      return parseCalendar(await response.text());
+    }));
+    data = calendars.flat();
     const years = data.map(entry => Number(entry.start.slice(0, 4)));
     yearBounds = [Math.min(...years), Math.max(...years)];
   } catch (error) {

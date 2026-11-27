@@ -1,5 +1,6 @@
 export const zone = 'Asia/Jerusalem';
 export const calendarFile = './Silver-Grove-Celtic-Calendar.ics';
+export const extensionFile = './Silver-Grove-Celtic-Calendar-Extension.ics';
 export const festivals = [
   ['yule', 'Yule', 'יול', 'Alban Arthan'],
   ['imbolc', 'Imbolc', 'אימבולק', 'Imbolc'],

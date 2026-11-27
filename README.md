@@ -4,9 +4,11 @@ A Hebrew-first, bilingual Wheel of the Year PWA for the northern hemisphere and 
 
 ## Calendar and privacy
 
-[`Silver-Grove-Celtic-Calendar.ics`](./Silver-Grove-Celtic-Calendar.ics) is the original public download. Its 117 event definitions cover December 2026 through December 2028. Four Gaelic festivals recur annually from their original dates according to the file’s recurrence rules. The app uses the file’s all-day dates, original bilingual descriptions and event source links. Moon-phase and modern seasonal dates appear where supplied by the file. The interface uses drawn phase marks in place of the leading moon emoji in source titles.
+The app covers calendar years 2023–2031 in `Asia/Jerusalem`. [`Silver-Grove-Celtic-Calendar.ics`](./Silver-Grove-Celtic-Calendar.ics) contains the original 117 event definitions and is preserved byte for byte. Its four Gaelic festivals recur annually from their original dates. [`Silver-Grove-Celtic-Calendar-Extension.ics`](./Silver-Grove-Celtic-Calendar-Extension.ics) adds moon phases, equinoxes and solstices outside December 2026 through December 2028, plus historical dates before the original Gaelic recurrences begin. The app reads both files. The interface uses drawn phase marks in place of the leading moon emoji in source titles.
 
-Notes, photo blobs and bookmarks live in this browser’s IndexedDB, associated with individual event dates. They are never uploaded. The browser’s site-data controls can clear them. Google Calendar import is manual. If you have already imported the file, skip that step. [Google Calendar import help](https://support.google.com/calendar/answer/37118).
+Notes, photo blobs and bookmarks live in this browser’s IndexedDB, associated with individual event dates. They are never uploaded. The browser’s site-data controls can clear them. Google Calendar import is manual. Import just the extension if the original is already in your calendar. [Google Calendar import help](https://support.google.com/calendar/answer/37118).
+
+To regenerate the extension, download [JPL’s DE440s ephemeris](https://ssd.jpl.nasa.gov/ftp/eph/planets/bsp/de440s.bsp), install `skyfield` and `icalendar` in a Python environment, and run `python scripts/generate-extension.py /path/to/de440s.bsp`. Skyfield computes the astronomical instants from the ephemeris. Local calendar dates and times use the Jerusalem time zone and its daylight-saving rules.
 
 ## Hosting
 
