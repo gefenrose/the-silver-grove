@@ -14,7 +14,7 @@ const HE = {
 const reverse=Object.fromEntries(Object.entries(HE).map(([en,he])=>[he,en]));
 const labelHe={wheel:"גלגל השנה",moon:"מחזורי הירח",runes:"רונות ואוגהם",tarot:"טארוט",spells:"לחשים וטקסים",plants:"צמחים ועשבי מרפא",stones:"אבנים וגבישים",mythology:"מיתולוגיה ואלוהויות",traditions:"מסורות רוחניות",history:"היסטוריה יהודית ופגאנית",books:"ספרים ומקורות",journal:"יומן אישי",general:"רשומות כלליות"};
 let lang=localStorage.getItem("sg-language")==="he"?"he":"en";
-const TRANSLATION_KEY="sg-reference-he-v5";
+const TRANSLATION_KEY="sg-reference-he-v6";
 let translatedRecords={};
 try{translatedRecords=JSON.parse(localStorage.getItem(TRANSLATION_KEY)||"{}")}catch{}
 const translating=new Map(),translationQueue=[],translationFailures=new Set();let queueRunning=false,translationErrorNotified=false;
@@ -58,7 +58,7 @@ async function runTranslationQueue(){
    translatedRecords[record.id]=result;localStorage.setItem(TRANSLATION_KEY,JSON.stringify(translatedRecords));
    window.dispatchEvent(new CustomEvent("sg:recordtranslated",{detail:{id:record.id}}));
   }catch(error){console.warn("Reference translation unavailable",record.id,error);translationFailures.add(record.id);if(!translationErrorNotified){translationErrorNotified=true;window.dispatchEvent(new CustomEvent("sg:translationerror"))}}
-  translating.delete(record.id);resolve(result);if(translationQueue.length)await new Promise(r=>setTimeout(r,100));
+  translating.delete(record.id);resolve(result);if(translationQueue.length)await new Promise(r=>setTimeout(r,350));
  }
  queueRunning=false;
 }
@@ -97,7 +97,7 @@ else if((m=s.match(/^(.+) \/ רשומה$/)))out=(reverse[m[1]]||m[1])+" / Entry"
 return raw.slice(0,raw.indexOf(s))+out+raw.slice(raw.indexOf(s)+s.length)}
 function skipText(node){return !!node.parentElement?.closest(".prose-card,.entry-summary,.entry-hero h1,.entry-card h3,.entry-card>p,.card-bottom,.recent-row strong,.graph-node text,.rune-glyph,.tarot-name,.attachment-chip")}
 function translateTree(root=document.body){const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let n;while((n=walker.nextNode())){if(skipText(n))continue;const v=tr(n.nodeValue);if(v!==n.nodeValue)n.nodeValue=v}for(const el of root.querySelectorAll?.("[placeholder],[aria-label],[title],[alt]")||[]){for(const a of ["placeholder","aria-label","title","alt"]){const v=el.getAttribute(a);if(v){const x=tr(v);if(x!==v)el.setAttribute(a,x)}}}const b=document.querySelector("#language-toggle");if(b){const label=lang==="he"?"English":"עברית",aria=lang==="he"?"החלפה לאנגלית":"Switch language";if(b.textContent!==label)b.textContent=label;if(b.getAttribute("aria-label")!==aria)b.setAttribute("aria-label",aria)}document.documentElement.lang=lang;document.documentElement.dir=lang==="he"?"rtl":"ltr";document.title=lang==="he"?"חורשת הכסף — ספר הצללים":"The Silver Grove — Book of Shadows";window.SG_LANG=lang;const date=document.querySelector("#footer-date");if(date){const formatted=new Intl.DateTimeFormat(lang==="he"?"he-IL":"en-US",{dateStyle:"medium",timeZone:"Asia/Jerusalem"}).format(new Date());if(date.textContent!==formatted)date.textContent=formatted}}
-function setLanguage(next){lang=next;localStorage.setItem("sg-language",lang);translateTree();window.dispatchEvent(new CustomEvent("sg:languagechange"));if(lang==="he")queueAllReferences()}
-function start(){translateTree();if(lang==="he")queueAllReferences();document.querySelector("#language-toggle")?.addEventListener("click",()=>setLanguage(lang==="he"?"en":"he"));new MutationObserver(()=>translateTree()).observe(document.body,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:["placeholder","aria-label","title","alt"]})}
+function setLanguage(next){lang=next;localStorage.setItem("sg-language",lang);translateTree();window.dispatchEvent(new CustomEvent("sg:languagechange"))}
+function start(){translateTree();document.querySelector("#language-toggle")?.addEventListener("click",()=>setLanguage(lang==="he"?"en":"he"));new MutationObserver(()=>translateTree()).observe(document.body,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:["placeholder","aria-label","title","alt"]})}
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",start,{once:true});else start();
 })();
