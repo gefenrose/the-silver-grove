@@ -50,8 +50,9 @@ async function runTranslationQueue(){
    const markers=fields.map((_,i)=>"SGTOKEN"+i+"XQZ");
    const combined=fields.map((v,i)=>markers[i]+"\n"+v).join("\n");
    const translated=await translateText(combined);
-   const normalized=translated.replace(/\\s+/g," ");
-   const pieces=markers.map((marker,i)=>{const source=translated.includes(marker)?translated:normalized;const token=source===translated?marker:marker;const at=source.toLowerCase().indexOf(token.toLowerCase());if(at<0)throw new Error("Translation response lost field boundary "+i);const from=at+token.length;const next=i<markers.length-1?source.toLowerCase().indexOf(markers[i+1].toLowerCase(),from):-1;return source.slice(from,next<0?undefined:next).trim()});
+   const boundaries=[...translated.matchAll(/SG\\s*TOKEN\\s*(\\d+)\\s*XQZ/gi)];
+   const boundaryByIndex=new Map(boundaries.map(match=>[Number(match[1]),match]));
+   const pieces=markers.map((_,i)=>{const match=boundaryByIndex.get(i);if(!match)throw new Error("Translation response lost field boundary "+i);const from=match.index+match[0].length;const next=boundaryByIndex.get(i+1);return translated.slice(from,next?next.index:undefined).trim()});
    const meta={...(record.meta||{})};metaEntries.forEach(([key],i)=>meta[key]=pieces[i+4]||meta[key]);
    result={title:pieces[0]||record.title,summary:pieces[1]||record.summary,body:pieces[2]||record.body,tags:pieces[3]?pieces[3].split(/\s*·\s*/):record.tags||[],meta};
    translatedRecords[record.id]=result;localStorage.setItem(TRANSLATION_KEY,JSON.stringify(translatedRecords));
