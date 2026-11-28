@@ -14,55 +14,6 @@ const HE = {
 const reverse=Object.fromEntries(Object.entries(HE).map(([en,he])=>[he,en]));
 const labelHe={wheel:"גלגל השנה",moon:"מחזורי הירח",runes:"רונות ואוגהם",tarot:"טארוט",spells:"לחשים וטקסים",plants:"צמחים ועשבי מרפא",stones:"אבנים וגבישים",mythology:"מיתולוגיה ואלוהויות",traditions:"מסורות רוחניות",history:"היסטוריה יהודית ופגאנית",books:"ספרים ומקורות",journal:"יומן אישי",general:"רשומות כלליות"};
 let lang=localStorage.getItem("sg-language")==="he"?"he":"en";
-const TRANSLATION_KEY="sg-reference-he-v11";
-let translatedRecords={};
-try{translatedRecords=JSON.parse(localStorage.getItem(TRANSLATION_KEY)||"{}")}catch{}
-const translating=new Map(),translationQueue=[],translationFailures=new Set();let queueRunning=false,translationErrorNotified=false;
-function translateReference(record){
- if(!record||record.isPersonal||record.category==="journal")return Promise.resolve(null);
- if(translationFailures.has(record.id))return Promise.resolve(null);
- if(translatedRecords[record.id])return Promise.resolve(translatedRecords[record.id]);
- if(translating.has(record.id))return translating.get(record.id);
- const promise=new Promise(resolve=>{translationQueue.push({record,resolve});runTranslationQueue()});
- translating.set(record.id,promise);return promise;
-}
-function translationChunks(text,limit=2800){
- const words=String(text||"").match(/\S+\s*/g)||[String(text||"")];const chunks=[];let current="";
- for(const word of words){let rest=word;while(rest.length>limit){if(current){chunks.push(current);current=""}chunks.push(rest.slice(0,limit));rest=rest.slice(limit)}if(current.length+rest.length>limit){chunks.push(current);current=""}current+=rest}
- if(current)chunks.push(current);return chunks;
-}
-async function translateText(text){
- const output=[];
- for(const chunk of translationChunks(text)){
-  const response=await fetch("/api/translate",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({text:chunk})});
-  const payload=await response.json();if(!response.ok||!payload.translated)throw new Error(payload.error||"Translation service unavailable");output.push(payload.translated);
-  if(output.length)await new Promise(r=>setTimeout(r,80));
- }
- return output.join("");
-}
-async function runTranslationQueue(){
- if(queueRunning)return;queueRunning=true;
- while(translationQueue.length){
-  const {record,resolve}=translationQueue.shift();let result=null;
-  try{
-   const metaEntries=Object.entries(record.meta||{}).filter(([,v])=>typeof v==="string");
-   const fields=[record.title||"",record.summary||"",record.body||"",(record.tags||[]).join(" · "),...metaEntries.map(([,v])=>v)];
-   const markers=fields.map((_,i)=>"SGTOKEN"+i+"XQZ");
-   const combined=fields.map((v,i)=>markers[i]+"\n"+v).join("\n");
-   const translated=await translateText(combined);
-   const boundaries=[...translated.matchAll(/SG\\s*TOKEN\\s*(\\d+)\\s*XQZ/gi)];
-   const boundaryByIndex=new Map(boundaries.map(match=>[Number(match[1]),match]));
-   const pieces=markers.map((_,i)=>{const match=boundaryByIndex.get(i);if(!match)throw new Error("Translation response lost field boundary "+i);const from=match.index+match[0].length;const next=boundaryByIndex.get(i+1);return translated.slice(from,next?next.index:undefined).trim()});
-   const meta={...(record.meta||{})};metaEntries.forEach(([key],i)=>meta[key]=pieces[i+4]||meta[key]);
-   result={title:pieces[0]||record.title,summary:pieces[1]||record.summary,body:pieces[2]||record.body,tags:pieces[3]?pieces[3].split(/\s*·\s*/):record.tags||[],meta};
-   translatedRecords[record.id]=result;localStorage.setItem(TRANSLATION_KEY,JSON.stringify(translatedRecords));
-   window.dispatchEvent(new CustomEvent("sg:recordtranslated",{detail:{id:record.id}}));
-  }catch(error){console.warn("Reference translation unavailable",record.id,error);translationFailures.add(record.id);if(!translationErrorNotified){translationErrorNotified=true;window.dispatchEvent(new CustomEvent("sg:translationerror"))}}
-  translating.delete(record.id);resolve(result);if(translationQueue.length)await new Promise(r=>setTimeout(r,350));
- }
- queueRunning=false;
-}
-function queueAllReferences(){for(const record of window.SG_SEED||[])translateReference(record)}
 function localizedRecord(record){
  if(lang!=="he"||record.isPersonal||record.category==="journal")return record;
  const staticTranslation=window.SG_STATIC_HE?.[record.id]||window.SG_STATIC_HE?.__localizeTarot?.(record);
