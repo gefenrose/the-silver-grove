@@ -14,22 +14,24 @@ module.exports = async function handler(req, res) {
     return res.status(400).json({ error: "Text must be between 1 and 3000 characters" });
   }
 
-  try {
-    const upstream = await fetch("https://libretranslate.de/translate", {
-      method: "POST",
-      headers: { "Content-Type": "application/json", "Accept": "application/json" },
-      body: JSON.stringify({ q: text, source: "en", target: "he", format: "text" }),
-      signal: AbortSignal.timeout(9000)
-    });
-    if (!upstream.ok) throw new Error("LibreTranslate HTTP " + upstream.status);
-    const payload = await upstream.json();
-    if (typeof payload.translatedText === "string" && payload.translatedText) {
-      res.setHeader("Cache-Control", "public, s-maxage=86400, stale-while-revalidate=604800");
-      return res.status(200).json({ translated: payload.translatedText });
+  for (const host of ["https://translate.cutie.dating", "https://translate.fedilab.app"]) {
+    try {
+      const upstream = await fetch(host + "/translate", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "Accept": "application/json" },
+        body: JSON.stringify({ q: text, source: "en", target: "he", format: "text" }),
+        signal: AbortSignal.timeout(4000)
+      });
+      if (!upstream.ok) throw new Error("LibreTranslate HTTP " + upstream.status);
+      const payload = await upstream.json();
+      if (typeof payload.translatedText === "string" && payload.translatedText) {
+        res.setHeader("Cache-Control", "public, s-maxage=86400, stale-while-revalidate=604800");
+        return res.status(200).json({ translated: payload.translatedText });
+      }
+      throw new Error("LibreTranslate returned no translation");
+    } catch (error) {
+      console.warn("LibreTranslate mirror failed", host, String(error?.message || error));
     }
-    throw new Error("LibreTranslate returned no translation");
-  } catch (error) {
-    console.warn("LibreTranslate failed", String(error?.message || error));
   }
 
   const endpoints = [
