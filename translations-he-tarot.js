@@ -24,7 +24,6 @@
     world: ["העולם", "השלמה", "השלמה, שילוב, שייכות והישג", "עבודה שלא הושלמה, עיכוב וקושי לסגור מחזור", "מחזור שהושלם ונישא הלאה."]
   };
   const majorIds = ["fool","magician","priestess","empress","emperor","hierophant","lovers","chariot","strength","hermit","wheel","justice","hanged","death","temperance","devil","tower","star","moon","sun","judgement","world"];
-  const majorIds = ["fool","magician","priestess","empress","emperor","hierophant","lovers","chariot","strength","hermit","wheel","justice","hanged","death","temperance","devil","tower","star","moon","sun","judgement","world"];
   const suit = {
     wands: ["מטות","אש","יצירתיות, יוזמה ותנופה","מטה או ענף צומח; אנרגיה ופעולה מכוונת."],
     cups: ["גביעים","מים","רגש, יחסים ודמיון","כלי קיבול; רגש, פתיחות וקשר."],
