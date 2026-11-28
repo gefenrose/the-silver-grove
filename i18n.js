@@ -24,7 +24,8 @@ function localizedRecord(record){
  if(!staticTranslation)return record;
  return {...record,...staticTranslation,meta:{...(record.meta||{}),...(staticTranslation.meta||{})}};
 }
-window.SG_LOCALIZED_RECORD=localizedRecord;\nwindow.SG_TRANSLATE_TEXT=tr;
+window.SG_LOCALIZED_RECORD=localizedRecord;
+window.SG_TRANSLATE_TEXT=tr;
 function tr(raw){const s=raw.trim();let out=(lang==="he"?HE[s]:reverse[s])||s;if(out===s){let m;if(lang==="he"){
 if((m=s.match(/^(\d+) entries(?: in the archive)?$/)))out=m[1]+" רשומות";
 else if((m=s.match(/^(\d+) entries · this browser$/)))out=m[1]+" רשומות · בדפדפן הזה";
