@@ -14,10 +14,10 @@ const HE = {
 const reverse=Object.fromEntries(Object.entries(HE).map(([en,he])=>[he,en]));
 const labelHe={wheel:"גלגל השנה",moon:"מחזורי הירח",runes:"רונות ואוגהם",tarot:"טארוט",spells:"לחשים וטקסים",plants:"צמחים ועשבי מרפא",stones:"אבנים וגבישים",mythology:"מיתולוגיה ואלוהויות",traditions:"מסורות רוחניות",history:"היסטוריה יהודית ופגאנית",books:"ספרים ומקורות",journal:"יומן אישי",general:"רשומות כלליות"};
 let lang=localStorage.getItem("sg-language")==="he"?"he":"en";
-const TRANSLATION_KEY="sg-reference-he-v1";
+const TRANSLATION_KEY="sg-reference-he-v2";
 let translatedRecords={};
 try{translatedRecords=JSON.parse(localStorage.getItem(TRANSLATION_KEY)||"{}")}catch{}
-const translating=new Map(),translationQueue=[],translationFailures=new Set();let queueRunning=false,translationServiceUnavailable=false;
+const translating=new Map(),translationQueue=[],translationFailures=new Set();let queueRunning=false,translationErrorNotified=false;
 function translateReference(record){
  if(!record||record.isPersonal||record.category==="journal")return Promise.resolve(null);
  if(translationFailures.has(record.id))return Promise.resolve(null);
@@ -59,7 +59,7 @@ async function runTranslationQueue(){
    result={title:pieces[0]||record.title,summary:pieces[1]||record.summary,body,tags:pieces[2]?pieces[2].split(/\s*·\s*/):record.tags||[],meta};
    translatedRecords[record.id]=result;localStorage.setItem(TRANSLATION_KEY,JSON.stringify(translatedRecords));
    window.dispatchEvent(new CustomEvent("sg:recordtranslated",{detail:{id:record.id}}));
-  }catch(error){console.warn("Reference translation unavailable",record.id,error);translationFailures.add(record.id);window.dispatchEvent(new CustomEvent("sg:translationerror"))}
+  }catch(error){console.warn("Reference translation unavailable",record.id,error);translationFailures.add(record.id);if(!translationErrorNotified){translationErrorNotified=true;window.dispatchEvent(new CustomEvent("sg:translationerror"))}}
   translating.delete(record.id);resolve(result);if(translationQueue.length)await new Promise(r=>setTimeout(r,100));
  }
  queueRunning=false;
