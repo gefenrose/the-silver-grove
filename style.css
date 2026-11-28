@@ -141,6 +141,7 @@
 .language-button{border:1px solid rgba(196,207,202,.28);border-radius:6px;background:transparent;color:#d9e0dc;padding:7px 10px;font-size:12px;line-height:1;cursor:pointer;white-space:nowrap}
 .language-button:hover{background:rgba(255,255,255,.08)}
 :root[data-theme="light"] .language-button{color:#405348;border-color:#c5d0c7}
+.tarot-figure{width:min(100%,220px);margin:0 auto 18px;text-align:center}.tarot-card-art{position:relative;width:100%;height:auto;min-height:0;aspect-ratio:0.58;border:1px solid #a6b1aa;border-radius:7px;background:linear-gradient(150deg,#e7e5db,#c9d0c8);padding:0;overflow:hidden;box-shadow:0 10px 24px rgba(0,0,0,.18)}.tarot-card-art img{position:relative;z-index:1;display:block;width:100%;height:100%;object-fit:cover}.tarot-fallback{position:absolute;inset:0;display:grid;place-items:center;font:46px var(--serif);color:#35463b}.tarot-card-art img:not([src=""]){background:transparent}.tarot-figure figcaption{margin-top:6px;font-size:10px}.tarot-figure figcaption a{color:var(--muted);text-decoration:none}.tarot-thumb{height:190px;margin:-16px -16px 12px;overflow:hidden;background:#d6d9ce}.tarot-thumb img{display:block;width:100%;height:100%;object-fit:cover;object-position:center 28%}.entry-card.has-tarot-thumb{padding-top:16px}
 :root[dir="rtl"] .side-link,:root[dir="rtl"] .quick-card,:root[dir="rtl"] .aside-link{text-align:right}
 :root[dir="rtl"] .hero-caption{right:auto;left:22px}
 :root[dir="rtl"] .note-callout{border-left:0;border-right:2px solid #b9c4c1}

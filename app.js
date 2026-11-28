@@ -17,6 +17,7 @@ const CATS={
  general:["General Notes","Your own notes and research"]
 };
 const MARKS={wheel:"◉",moon:"☾",runes:"ᚠ",tarot:"✧",spells:"⌁",plants:"❧",stones:"◇",mythology:"⌘",traditions:"✦",history:"⌖",books:"▥",journal:"▧",general:"✎"};
+const META_LABELS_HE={arcana:"ארקנה",number:"מספר",suit:"סדרה",symbol:"סמל",upright:"קלף זקוף",reversed:"קלף הפוך",illustration:"דימוי",glyph:"סימן",name:"שם",pronunciation:"הגייה",reconstruction:"שחזור",scientificName:"שם מדעי",mineral:"מינרל",safety:"בטיחות",author:"מחברת או מחבר",language:"שפה",readingStatus:"מצב קריאה",topic:"נושא",date:"תאריך",evidence:"ראיות",sourceType:"סוג מקור",tradition:"מסורת",symbolism:"סמליות"};
 const $=s=>document.querySelector(s), $$=s=>Array.from(document.querySelectorAll(s));
 const main=$("#main-view");
 let db,records=[],pendingAttachments=[],confirmAction=null,draftTimer=null;
@@ -35,6 +36,7 @@ function esc(s=""){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt
 function norm(s=""){return String(s).toLowerCase().trim().replace(/[’']/g,"'").replace(/\s+/g," ")}
 function catName(c){return CATS[c]?.[0]||CATS.general[0]}
 function fmtDate(v){try{return new Intl.DateTimeFormat(window.SG_LANG==="he"?"he-IL":"en-US",{dateStyle:"medium",timeZone:"Asia/Jerusalem"}).format(new Date(v))}catch{return ""}}
+function localized(r){return window.SG_LOCALIZED_RECORD?window.SG_LOCALIZED_RECORD(r):r}
 function toast(msg){$(".toast")?.remove();const n=document.createElement("div");n.className="toast";n.textContent=msg;document.body.appendChild(n);setTimeout(()=>n.remove(),3200)}
 function safeUrl(v){try{const u=new URL(v);return ["http:","https:"].includes(u.protocol)?u.href:"#"}catch{return "#"}}
 function download(blob,name){const u=URL.createObjectURL(blob),a=document.createElement("a");a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),1200)}
@@ -44,7 +46,7 @@ async function seed(){
 }
 function findTitle(title){const q=norm(title);return records.find(r=>norm(r.title)===q)||records.find(r=>norm(r.title).replace(/^[^\s]+\s+/,"")===q)||records.find(r=>norm(r.title).includes(q))}
 function count(cat){return records.filter(r=>r.category===cat).length}
-function card(r){return `<article class="entry-card" data-entry="${esc(r.id)}"><div class="card-top"><span class="card-category">${esc(catName(r.category))}</span><button class="favorite-button ${r.favorite?"active":""}" data-fav="${esc(r.id)}" aria-label="Toggle bookmark">${r.favorite?"★":"☆"}</button></div><h3>${esc(r.title)}</h3><p>${esc(r.summary||"Personal archive entry")}</p><div class="card-bottom">${(r.tags||[]).slice(0,3).map(t=>`<span class="tag">${esc(t)}</span>`).join("")}</div><span class="open-hint">Open entry ↗</span></article>`}
+function card(r){const d=localized(r),image=r.kind==="tarot"?`<div class="tarot-thumb"><img src="${tarotCardImage(r)}" alt="${esc(d.title)}" loading="lazy" referrerpolicy="no-referrer"></div>`:"";return `<article class="entry-card ${image?"has-tarot-thumb":""}" data-entry="${esc(r.id)}">${image}<div class="card-top"><span class="card-category">${esc(catName(r.category))}</span><button class="favorite-button ${r.favorite?"active":""}" data-fav="${esc(r.id)}" aria-label="Toggle bookmark">${r.favorite?"★":"☆"}</button></div><h3>${esc(d.title)}</h3><p>${esc(d.summary||"Personal archive entry")}</p><div class="card-bottom">${(d.tags||[]).slice(0,3).map(t=>`<span class="tag">${esc(t)}</span>`).join("")}</div><span class="open-hint">Open entry ↗</span></article>`}
 function categoryCard(c){return `<article class="category-card" data-category="${c}"><div class="category-mark">${MARKS[c]||"✧"}</div><h3>${esc(CATS[c][0])}</h3><p>${esc(CATS[c][1])}</p><span class="count">${count(c)} entries</span></article>`}
 function head(eyebrow,title,desc,actions=""){return `<div class="page-head"><div><p class="eyebrow">${esc(eyebrow)}</p><h1>${esc(title)}</h1><p>${esc(desc||"")}</p></div><div class="page-actions">${actions}</div></div>`}
 function go(route){
@@ -140,19 +142,28 @@ function markdown(src){
  for(const line of lines){const t=line.trim();if(!t){flush();close();continue}if(/^#{1,3}\s/.test(t)){flush();close();const n=t.match(/^#+/)[0].length;html+=`<h${n+1}>${inline(t.replace(/^#{1,3}\s/,""))}</h${n+1}>`;continue}if(/^[-*]\s/.test(t)){flush();if(!list){html+="<ul>";list=true}html+=`<li>${inline(t.replace(/^[-*]\s/,""))}</li>`;continue}if(/^>\s?/.test(t)){flush();close();html+=`<blockquote>${inline(t.replace(/^>\s?/,""))}</blockquote>`;continue}if(/^---+$/.test(t)){flush();close();html+="<hr>";continue}para.push(t)}
  flush();close();return html;
 }
+function tarotCardFilename(r){
+ const major={"00":"Fool","01":"Magician","02":"High Priestess","03":"Empress","04":"Emperor","05":"Hierophant","06":"Lovers","07":"Chariot","08":"Strength","09":"Hermit","10":"Wheel of Fortune","11":"Justice","12":"Hanged Man","13":"Death","14":"Temperance","15":"Devil","16":"Tower","17":"Star","18":"Moon","19":"Sun","20":"Judgement","21":"World"};
+ if(r.id.startsWith("tarot-major-")){const n=r.id.slice(-2);return `RWS Tarot ${n} ${major[n]}.jpg`}
+ const m=r.id.match(/^tarot-(wands|cups|swords|pentacles)-([a-z]+)$/);if(!m)return "";
+ const suit={wands:"Wands",cups:"Cups",swords:"Swords",pentacles:"Pents"}[m[1]],rank={ace:1,two:2,three:3,four:4,five:5,six:6,seven:7,eight:8,nine:9,ten:10,page:11,knight:12,queen:13,king:14}[m[2]];
+ return rank?`${suit}${String(rank).padStart(2,"0")}.jpg`:"";
+}
+function tarotCardImage(r){const filename=tarotCardFilename(r);return `https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(filename)}?width=420`}
 function renderEntry(r){
+ r=localized(r);
  const links=(r.links||[]).map(id=>records.find(x=>x.id===id)).filter(Boolean);
  const titleLinks=[...String(r.body||"").matchAll(/\[\[([^\]]+)\]\]/g)].map(m=>findTitle(m[1].split("|")[0])).filter(Boolean);
  const backlinks=records.filter(x=>x.id!==r.id&&((x.links||[]).includes(r.id)||String(x.body||"").toLowerCase().includes("[["+norm(r.title))));
  const tags=(r.tags||[]).map(t=>`<span class="tag">${esc(t)}</span>`).join("");
  let visual="";
  if(r.kind==="rune")visual=`<div class="rune-glyph">${esc(r.meta?.glyph||"ᚠ")}</div>`;
- if(r.kind==="tarot")visual=`<div class="tarot-card-art"><span class="tarot-number">${esc(r.meta?.arcana||"ARCANA")} · ${esc(r.meta?.number||"")}</span><span class="tarot-symbol">${esc(r.meta?.symbol||r.meta?.suit?.slice(0,1)||"✧")}</span><span class="tarot-name">${esc(r.title)}</span></div>`;
+ if(r.kind==="tarot"){const label=window.SG_LANG==="he"?`קלף ${r.title} מחפיסת ריידר־וייט־סמית׳`:`${r.title}, Rider–Waite–Smith tarot card`;visual=`<figure class="tarot-figure"><div class="tarot-card-art"><img src="${tarotCardImage(r)}" alt="${esc(label)}" loading="lazy" referrerpolicy="no-referrer"><span class="tarot-fallback">${esc(r.meta?.symbol||"✧")}</span></div><figcaption><a href="https://commons.wikimedia.org/wiki/Category:Rider-Waite-Smith_tarot_deck_(TaionWC)" target="_blank" rel="noopener noreferrer">${window.SG_LANG==="he"?"דימוי קלף: Wikimedia Commons":"Card image: Wikimedia Commons"} ↗</a></figcaption></figure>`}
  const meta=Object.entries(r.meta||{}).filter(([k,v])=>v&&typeof v!=="object"&&!["illustration","symbol"].includes(k)).slice(0,8);
  main.innerHTML=`<div class="entry-page"><div class="page-head"><div><p class="eyebrow">${esc(catName(r.category))} / Entry</p><div class="entry-toolbar"><button class="button secondary" data-route="#/category/${esc(r.category)}">← Back to section</button><button class="button secondary" data-edit="${esc(r.id)}">Edit</button><button class="button secondary" data-fav="${esc(r.id)}">${r.favorite?"★ Bookmarked":"☆ Bookmark"}</button><button class="button secondary" data-export-md="${esc(r.id)}">Export Markdown</button><button class="button danger" data-delete="${esc(r.id)}">Delete</button></div></div></div>
  <div class="entry-hero">${visual}<h1>${esc(r.title)}</h1><p class="entry-summary">${esc(r.summary||"")}</p><div class="entry-meta"><span class="tag">${esc(catName(r.category))}</span>${tags}<span class="tag">Updated ${fmtDate(r.updatedAt)}</span></div></div>
  <div class="entry-content-grid"><article class="prose-card">${markdown(r.body)}${r.attachments?.length?`<div class="attachment-grid">${r.attachments.map(a=>a.dataUrl?.startsWith("data:image/")?`<img src="${a.dataUrl}" alt="${esc(a.name||"Attached image")}">`:`<a href="${a.dataUrl||"#"}" download="${esc(a.name||"attachment")}">${esc(a.name||"Attachment")}</a>`).join("")}</div>`:""}</article>
- <aside class="entry-aside">${meta.length?`<section class="aside-card"><h3>Entry details</h3><ul>${meta.map(([k,v])=>`<li><strong>${esc(k.replace(/([A-Z])/g," $1"))}:</strong> ${esc(v)}</li>`).join("")}</ul></section>`:""}
+ <aside class="entry-aside">${meta.length?`<section class="aside-card"><h3>Entry details</h3><ul>${meta.map(([k,v])=>`<li><strong>${esc(window.SG_LANG==="he"?(META_LABELS_HE[k]||k.replace(/([A-Z])/g," $1")):k.replace(/([A-Z])/g," $1"))}:</strong> ${esc(v)}</li>`).join("")}</ul></section>`:""}
  ${links.length||titleLinks.length?`<section class="aside-card"><h3>Related entries</h3>${[...new Map([...links,...titleLinks].map(x=>[x.id,x])).values()].slice(0,14).map(x=>`<button class="aside-link" data-entry="${esc(x.id)}">${esc(x.title)} ↗</button>`).join("")}</section>`:""}
  ${backlinks.length?`<section class="aside-card"><h3>Backlinks</h3>${backlinks.slice(0,14).map(x=>`<button class="aside-link" data-entry="${esc(x.id)}">${esc(x.title)} ↗</button>`).join("")}</section>`:""}
  ${r.sources?.length?`<section class="aside-card source-list"><h3>Sources &amp; references</h3>${r.sources.map(s=>/^https?:\/\//i.test(s)?`<a href="${safeUrl(s)}" target="_blank" rel="noopener noreferrer">${esc(s.replace(/^https?:\/\//,""))} ↗</a>`:`<p>${esc(s)}</p>`).join("")}</section>`:""}</aside></div></div>`;
@@ -375,4 +386,4 @@ async function init(){
 init();
 })();
 
-window.addEventListener("sg:languagechange",()=>{if(db)renderRoute()});
+let translationRefreshTimer;window.addEventListener("sg:languagechange",()=>{if(db)renderRoute()});window.addEventListener("sg:recordtranslated",()=>{if(window.SG_LANG!=="he"||!db)return;clearTimeout(translationRefreshTimer);translationRefreshTimer=setTimeout(renderRoute,500)});window.addEventListener("sg:translationerror",()=>{if(window.SG_LANG==="he")toast("לא הצלחתי לטעון את התרגום. בדקי את חיבור האינטרנט ונסי שוב.")});

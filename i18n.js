@@ -14,6 +14,47 @@ const HE = {
 const reverse=Object.fromEntries(Object.entries(HE).map(([en,he])=>[he,en]));
 const labelHe={wheel:"גלגל השנה",moon:"מחזורי הירח",runes:"רונות ואוגהם",tarot:"טארוט",spells:"לחשים וטקסים",plants:"צמחים ועשבי מרפא",stones:"אבנים וגבישים",mythology:"מיתולוגיה ואלוהויות",traditions:"מסורות רוחניות",history:"היסטוריה יהודית ופגאנית",books:"ספרים ומקורות",journal:"יומן אישי",general:"רשומות כלליות"};
 let lang=localStorage.getItem("sg-language")==="he"?"he":"en";
+const TRANSLATION_KEY="sg-reference-he-v1";
+let translatedRecords={};
+try{translatedRecords=JSON.parse(localStorage.getItem(TRANSLATION_KEY)||"{}")}catch{}
+const translating=new Map(),translationQueue=[],translationFailures=new Set();let queueRunning=false,translationServiceUnavailable=false;
+function translateReference(record){
+ if(!record||record.isPersonal||record.category==="journal")return Promise.resolve(null);
+ if(translationServiceUnavailable||translationFailures.has(record.id))return Promise.resolve(null);
+ if(translatedRecords[record.id])return Promise.resolve(translatedRecords[record.id]);
+ if(translating.has(record.id))return translating.get(record.id);
+ const promise=new Promise(resolve=>{translationQueue.push({record,resolve});runTranslationQueue()});
+ translating.set(record.id,promise);return promise;
+}
+async function runTranslationQueue(){
+ if(queueRunning)return;queueRunning=true;
+ while(translationQueue.length){
+  const {record,resolve}=translationQueue.shift();let result=null;
+  try{
+   const metaEntries=Object.entries(record.meta||{}).filter(([,v])=>typeof v==="string");
+   const fields=[record.title||"",record.summary||"",record.body||"",(record.tags||[]).join(" · "),...metaEntries.map(([,v])=>v)];
+   const markers=fields.map((_,i)=>`[[[SGFIELD${i}]]]`);
+   const input=fields.map((v,i)=>`${markers[i]}\n${v}`).join("\n");
+   const url=new URL("https://translate.googleapis.com/translate_a/single");
+   url.searchParams.set("client","gtx");url.searchParams.set("sl","en");url.searchParams.set("tl","he");url.searchParams.set("dt","t");url.searchParams.set("q",input);
+   const response=await fetch(url,{mode:"cors",credentials:"omit"});if(!response.ok)throw new Error(`Translation service ${response.status}`);
+   const payload=await response.json();const translated=(payload[0]||[]).map(x=>x[0]||"").join("");
+   const pieces=markers.map((marker,i)=>{const start=translated.indexOf(marker);if(start<0)return fields[i];const from=start+marker.length;const next=i<markers.length-1?translated.indexOf(markers[i+1],from):-1;return translated.slice(from,next<0?undefined:next).trim()});
+   const meta={...(record.meta||{})};metaEntries.forEach(([key],i)=>meta[key]=pieces[i+4]||meta[key]);
+   result={title:pieces[0],summary:pieces[1],body:pieces[2],tags:pieces[3]?pieces[3].split(/\s*·\s*/):record.tags||[],meta};
+   translatedRecords[record.id]=result;localStorage.setItem(TRANSLATION_KEY,JSON.stringify(translatedRecords));
+   window.dispatchEvent(new CustomEvent("sg:recordtranslated",{detail:{id:record.id}}));
+  }catch(error){console.warn("Reference translation unavailable",record.id,error);translationFailures.add(record.id);translationServiceUnavailable=true;window.dispatchEvent(new CustomEvent("sg:translationerror"));for(const pending of translationQueue.splice(0)){translationFailures.add(pending.record.id);translating.delete(pending.record.id);pending.resolve(null)}}
+  translating.delete(record.id);resolve(result);if(translationQueue.length)await new Promise(r=>setTimeout(r,120));
+ }
+ queueRunning=false;
+}
+function localizedRecord(record){
+ if(lang!=="he"||record.isPersonal||record.category==="journal")return record;
+ const translation=translatedRecords[record.id];if(!translation){translateReference(record);return record}
+ return {...record,...translation};
+}
+window.SG_LOCALIZED_RECORD=localizedRecord;
 function tr(raw){const s=raw.trim();let out=(lang==="he"?HE[s]:reverse[s])||s;if(out===s){let m;if(lang==="he"){
 if((m=s.match(/^(\d+) entries(?: in the archive)?$/)))out=m[1]+" רשומות";
 else if((m=s.match(/^(\d+) entries · this browser$/)))out=m[1]+" רשומות · בדפדפן הזה";
