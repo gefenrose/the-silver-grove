@@ -1,10 +1,10 @@
 const SCOPE = self.registration.scope;
 const CACHE_PREFIX = `silver-grove-neocities:${SCOPE}:`;
-const CACHE_NAME = `${CACHE_PREFIX}v22`;
+const CACHE_NAME = `${CACHE_PREFIX}v23`;
 const INDEX = new URL("index.html", SCOPE).href;
 const CORE = [
   "index.html",
-  "style.css?v=6",
+  "style.css?v=7",
   "seed-data.js",
   "translations-he.js?v=1",
   "translations-he-tarot.js?v=2",
@@ -53,6 +53,15 @@ self.addEventListener("fetch", event => {
 
   event.respondWith((async () => {
     const cache = await caches.open(CACHE_NAME);
-    return (await cache.match(isHome ? INDEX : request)) || fetch(request);
+    if (isHome) {
+      try {
+        const response = await fetch(request, { cache: "no-store" });
+        if (response.ok) return response;
+        return (await cache.match(INDEX)) || response;
+      } catch {
+        return (await cache.match(INDEX)) || Response.error();
+      }
+    }
+    return (await cache.match(request)) || fetch(request);
   })());
 });
