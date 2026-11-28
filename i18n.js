@@ -14,7 +14,7 @@ const HE = {
 const reverse=Object.fromEntries(Object.entries(HE).map(([en,he])=>[he,en]));
 const labelHe={wheel:"גלגל השנה",moon:"מחזורי הירח",runes:"רונות ואוגהם",tarot:"טארוט",spells:"לחשים וטקסים",plants:"צמחים ועשבי מרפא",stones:"אבנים וגבישים",mythology:"מיתולוגיה ואלוהויות",traditions:"מסורות רוחניות",history:"היסטוריה יהודית ופגאנית",books:"ספרים ומקורות",journal:"יומן אישי",general:"רשומות כלליות"};
 let lang=localStorage.getItem("sg-language")==="he"?"he":"en";
-const TRANSLATION_KEY="sg-reference-he-v4";
+const TRANSLATION_KEY="sg-reference-he-v5";
 let translatedRecords={};
 try{translatedRecords=JSON.parse(localStorage.getItem(TRANSLATION_KEY)||"{}")}catch{}
 const translating=new Map(),translationQueue=[],translationFailures=new Set();let queueRunning=false,translationErrorNotified=false;
@@ -47,10 +47,11 @@ async function runTranslationQueue(){
   try{
    const metaEntries=Object.entries(record.meta||{}).filter(([,v])=>typeof v==="string");
    const fields=[record.title||"",record.summary||"",record.body||"",(record.tags||[]).join(" · "),...metaEntries.map(([,v])=>v)];
-   const markers=fields.map((_,i)=>"[[[SGFIELD"+i+"]]]");
+   const markers=fields.map((_,i)=>"SGTOKEN"+i+"XQZ");
    const combined=fields.map((v,i)=>markers[i]+"\n"+v).join("\n");
    const translated=await translateText(combined);
-   const pieces=markers.map((marker,i)=>{const at=translated.indexOf(marker);if(at<0)return fields[i];const from=at+marker.length;const next=i<markers.length-1?translated.indexOf(markers[i+1],from):-1;return translated.slice(from,next<0?undefined:next).trim()});
+   const normalized=translated.replace(/\\s+/g," ");
+   const pieces=markers.map((marker,i)=>{const source=translated.includes(marker)?translated:normalized;const token=source===translated?marker:marker;const at=source.toLowerCase().indexOf(token.toLowerCase());if(at<0)throw new Error("Translation response lost field boundary "+i);const from=at+token.length;const next=i<markers.length-1?source.toLowerCase().indexOf(markers[i+1].toLowerCase(),from):-1;return source.slice(from,next<0?undefined:next).trim()});
    const meta={...(record.meta||{})};metaEntries.forEach(([key],i)=>meta[key]=pieces[i+4]||meta[key]);
    result={title:pieces[0]||record.title,summary:pieces[1]||record.summary,body:pieces[2]||record.body,tags:pieces[3]?pieces[3].split(/\s*·\s*/):record.tags||[],meta};
    translatedRecords[record.id]=result;localStorage.setItem(TRANSLATION_KEY,JSON.stringify(translatedRecords));
