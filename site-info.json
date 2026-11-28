@@ -6,6 +6,7 @@
     "site.webmanifest",
     "sw.js",
     "app.js",
+    "i18n.js",
     "seed-data.js",
     "seed-data.json",
     "index.html",

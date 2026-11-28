@@ -34,7 +34,7 @@ function slug(s){return String(s||"entry").toLowerCase().normalize("NFKD").repla
 function esc(s=""){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 function norm(s=""){return String(s).toLowerCase().trim().replace(/[’']/g,"'").replace(/\s+/g," ")}
 function catName(c){return CATS[c]?.[0]||CATS.general[0]}
-function fmtDate(v){try{return new Intl.DateTimeFormat("en-US",{dateStyle:"medium"}).format(new Date(v))}catch{return ""}}
+function fmtDate(v){try{return new Intl.DateTimeFormat(window.SG_LANG==="he"?"he-IL":"en-US",{dateStyle:"medium",timeZone:"Asia/Jerusalem"}).format(new Date(v))}catch{return ""}}
 function toast(msg){$(".toast")?.remove();const n=document.createElement("div");n.className="toast";n.textContent=msg;document.body.appendChild(n);setTimeout(()=>n.remove(),3200)}
 function safeUrl(v){try{const u=new URL(v);return ["http:","https:"].includes(u.protocol)?u.href:"#"}catch{return "#"}}
 function download(blob,name){const u=URL.createObjectURL(blob),a=document.createElement("a");a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),1200)}
@@ -118,7 +118,7 @@ function renderHome(){
  <div class="section-block"><div class="section-title"><div><p>Return to a page</p><h2>Recently viewed</h2></div></div>
  ${viewed.length?`<div class="recent-list">${viewed.map(x=>`<div class="recent-row" data-entry="${esc(x.id)}"><div><strong>${esc(x.title)}</strong><small>${esc(catName(x.category))} · Viewed ${fmtDate(x.viewedAt)}</small></div><span>↗</span></div>`).join("")}</div>`:`<p class="muted">Entries you open will appear here.</p>`}</div>
  <div class="section-block"><div class="section-title"><div><p>Browse by subject</p><h2>The library</h2></div><button class="text-button" data-route="#/library">All sections ↗</button></div><div class="category-grid">${["wheel","moon","runes","tarot","spells","plants"].map(categoryCard).join("")}</div></div>
- <div class="note-callout">Your notes are stored in this browser only. Export regular backups from Data &amp; Settings. The Neocities website itself is public; local notes are not uploaded to the site.</div>`;
+ <div class="note-callout">Your notes are stored in this browser only. Export regular backups from Data &amp; Settings. This public website does not receive your local notes.</div>`;
 }
 function renderLibrary(){
  main.innerHTML=head("Browse the archive","The Library","Explore the starter collection, then add your own research, notes, and interpretations.")+
@@ -161,7 +161,7 @@ function renderMissing(){main.innerHTML=`<div class="empty-state"><h3>Page not f
 function personal(r){return !!r.isPersonal||r.category==="journal"}
 function noteRow(r){return `<div class="note-row"><div data-entry="${esc(r.id)}"><h3>${esc(r.title)}</h3><p>${esc(catName(r.category))} · ${fmtDate(r.updatedAt)} · ${(r.tags||[]).slice(0,3).map(esc).join(" · ")}</p></div><div class="row-actions"><button class="button secondary" data-edit="${esc(r.id)}">Edit</button><button class="button secondary" data-entry="${esc(r.id)}">Open</button></div></div>`}
 function renderMyNotes(){const list=records.filter(personal).sort((a,b)=>new Date(b.updatedAt)-new Date(a.updatedAt));main.innerHTML=head("Your space","My Notes","Your own entries, imported research, and personal interpretations.",`<button class="button primary" data-create="general">＋ New note</button>`)+(list.length?`<div class="note-list">${list.map(noteRow).join("")}</div>`:`<div class="empty-state"><h3>Your personal pages start here</h3><p>Create a note or import an Obsidian vault.</p><button class="button primary" data-create="general">Create your first note</button></div>`)}
-function renderJournal(){const list=records.filter(r=>r.category==="journal").sort((a,b)=>new Date(b.updatedAt)-new Date(a.updatedAt));main.innerHTML=head("Your space","Personal Journal","Daily entries, dreams, reflections, and seasonal observations stored locally in this browser.",`<button class="button primary" data-create="journal">＋ New journal entry</button>`)+`<div class="note-callout">Journal entries are not uploaded to Neocities. They remain in this browser’s IndexedDB unless you export them. Do not add private writing to public site files.</div>`+(list.length?`<div class="note-list">${list.map(noteRow).join("")}</div>`:`<div class="empty-state"><h3>A quiet page to begin</h3><p>Use a daily reflection or write freely.</p><button class="button primary" data-create="journal">Write an entry</button></div>`)}
+function renderJournal(){const list=records.filter(r=>r.category==="journal").sort((a,b)=>new Date(b.updatedAt)-new Date(a.updatedAt));main.innerHTML=head("Your space","Personal Journal","Daily entries, dreams, reflections, and seasonal observations stored locally in this browser.",`<button class="button primary" data-create="journal">＋ New journal entry</button>`)+`<div class="note-callout">Journal entries are not uploaded to Vercel. They remain in this browser’s IndexedDB unless you export them. Do not add private writing to public site files.</div>`+(list.length?`<div class="note-list">${list.map(noteRow).join("")}</div>`:`<div class="empty-state"><h3>A quiet page to begin</h3><p>Use a daily reflection or write freely.</p><button class="button primary" data-create="journal">Write an entry</button></div>`)}
 function renderFavorites(){const list=records.filter(r=>r.favorite);main.innerHTML=head("Your space","Bookmarks","A quiet shelf for the entries you want to return to.")+(list.length?`<div class="entry-grid">${list.map(card).join("")}</div>`:`<div class="empty-state"><h3>No bookmarks yet</h3><p>Use the star on any entry to save it here.</p><button class="button primary" data-route="#/library">Browse the library</button></div>`)}
 function renderGraph(){
  const nodes=records.filter(r=>r.category!=="journal").slice(0,80),w=900,h=560,cx=450,cy=270,rad=Math.min(230,100+nodes.length*1.1),pos={};
@@ -172,13 +172,13 @@ function renderGraph(){
 }
 function renderSettings(){
  main.innerHTML=head("Your space","Data & Settings","Manage the local archive, create backups, and import an existing Obsidian vault.")+
- `<div class="storage-warning"><strong>Important: Neocities is public static hosting.</strong> The site files are public. Personal notes and journal entries saved in this browser are stored in IndexedDB and are not uploaded to Neocities. There is no server account, authentication, or cloud sync in this static version. Do not place private writing in uploaded HTML or JavaScript files.</div>
+ `<div class="storage-warning"><strong>Important: Vercel is public static hosting.</strong> The site files are public. Personal notes and journal entries saved in this browser are stored in IndexedDB and are not uploaded to Vercel. There is no server account, authentication, or cloud sync in this static version. Do not place private writing in uploaded HTML or JavaScript files.</div>
  <div class="settings-grid">
  <section class="settings-card"><p class="eyebrow">Personal ownership</p><h3>JSON backup</h3><p>Export all entries, bookmarks, personal notes, and attachments into one portable backup file.</p><div class="settings-actions"><button class="button primary" id="export-json">Export JSON</button><button class="button secondary" id="import-json-btn">Restore JSON</button></div></section>
  <section class="settings-card"><p class="eyebrow">Obsidian compatibility</p><h3>Markdown &amp; vault import</h3><p>Export your library as Markdown. Import an Obsidian ZIP archive or individual Markdown files. Wikilinks, tags, and folder paths are retained where possible.</p><div class="settings-actions"><button class="button primary" id="export-zip">Export library ZIP</button><button class="button secondary" id="import-vault-btn">Import Obsidian vault</button></div></section>
  <section class="settings-card"><p class="eyebrow">Appearance</p><h3>Reading environment</h3><p>Choose a dark forest interface or a light parchment interface. Your preference is saved in this browser.</p><div class="settings-actions"><button class="button secondary" id="theme-dark">Dark theme</button><button class="button secondary" id="theme-light">Light theme</button></div></section>
  <section class="settings-card"><p class="eyebrow">Local storage</p><h3>Archive status</h3><p>${records.length} entries stored in this browser.</p><p>IndexedDB · local to this browser and site origin.</p><div class="settings-actions"><button class="button secondary" id="export-markdown">Export Markdown files</button></div></section></div>
- <div class="section-block"><div class="section-title"><div><p>Before you upload</p><h2>Neocities deployment</h2></div></div><div class="paper-card"><h3>Static hosting notes</h3><p>Upload the contents of the ZIP to your Neocities site root. The site works without a build step. PWA offline caching and installation require HTTPS and a first successful visit. Local notes are tied to the same browser, device, and site origin.</p><p>For a second device, export a JSON or ZIP backup on the first device and import it on the second.</p></div></div>`;
+ <div class="section-block"><div class="section-title"><div><p>Before you upload</p><h2>Vercel deployment</h2></div></div><div class="paper-card"><h3>Static hosting notes</h3><p>The site is deployed from the GitHub repository to Vercel. The site works without a build step. PWA offline caching and installation require HTTPS and a first successful visit. Local notes are tied to the same browser, device, and site origin.</p><p>For a second device, export a JSON or ZIP backup on the first device and import it on the second.</p></div></div>`;
  $("#export-json").onclick=exportJSON;$("#import-json-btn").onclick=()=>$("#json-import").click();$("#export-zip").onclick=exportLibraryZip;$("#import-vault-btn").onclick=()=>$("#vault-import").click();$("#theme-dark").onclick=()=>setTheme("dark");$("#theme-light").onclick=()=>setTheme("light");$("#export-markdown").onclick=exportMarkdownZip;
 }
 function setTheme(t){document.documentElement.dataset.theme=t;localStorage.setItem("sg-theme",t);$("#theme-toggle").textContent=t==="dark"?"◐":"◑";toast(t==="dark"?"Dark theme selected":"Light theme selected")}
@@ -201,7 +201,24 @@ function templateText(t){
  "Daily journal":`# Date: ${date}\n\n## What did I notice in the world today?\n\n## What am I grateful for?\n\n## What felt meaningful?\n\n## Mood and energy\n\n## A small intention for tomorrow\n`,
  "Dream journal":`# Date: ${date}\n\n## What do I remember?\n\n## Feelings and themes\n\n## Possible personal interpretations (not predictions)\n\n## Questions to revisit\n`,
  "Ritual record":`# Date: ${date}\n\n## Ritual or practice\n\n## Intention\n\n## Source: historical / modern / personal\n\n## Materials\n\n## What did I do?\n\n## What did I notice?\n\n## Practical follow-up\n`
- };return templates[t]||"";
+ };
+ if(window.SG_LANG==="he"){
+  const heTemplates={
+   "Seasonal festival":"# רקע היסטורי\n\n# סמליות עונתית\n\n# מסורות ומקורות\n\n# תרגול בן זמננו\n\n# צמחים וזיקות\n\n# ציון אישי\n\n# שאלות לכתיבה\n",
+   "Lunar phase":"# מופע הירח ותאריך\n\n# תצפית אסטרונומית\n\n# משמעויות מסורתיות או עכשוויות\n\n# התבוננות\n\n# שאלה ליומן\n",
+   "Rune":"# הרונה והגייתה\n\n# עדויות לשוניות היסטוריות\n\n# שם ומשמעות משוחזרים\n\n# פרשנות ניבוי מודרנית\n\n# הערות אישיות\n",
+   "Tarot card":"# קלף וחפיסה\n\n# פרשנות כשהקלף זקוף\n\n# פרשנות כשהקלף הפוך\n\n# דימויים וסמליות\n\n# הקשר היסטורי או הקשר החפיסה\n\n# פרשנות אישית\n",
+   "Spell / ritual":"# מטרה\n\n# סוג המקור: היסטורי / פולקלור / עכשווי / אישי\n\n# חומרים\n\n# הוראות\n\n# תזמון או זיקה לירח\n\n# בטיחות\n\n# הערות אישיות\n",
+   "Plant / herb":"# שמות נפוצים ומדעיים\n\n# זיהוי בוטני\n\n# משמעויות היסטוריות ופולקלוריות\n\n# הקבלות סמליות עכשוויות\n\n# שימושים מסורתיים (עם מקור)\n\n# בטיחות ורעילות\n\n# מקורות\n",
+   "Stone / crystal":"# זיהוי והרכב מינרלי\n\n# הקשר גאולוגי\n\n# פולקלור ומשמעויות סמליות\n\n# הוראות טיפול\n\n# בטיחות\n\n# מקורות\n",
+   "Book / research note":"# פרטי המחברת והפרסום\n\n# סקירה\n\n# הערות לפי פרקים\n\n# ציטוטים קצרים ומספרי עמודים\n\n# מחשבות אישיות\n\n# טענות לבדיקה\n\n# רשומות קשורות\n\n# ביבליוגרפיה\n",
+   "Daily journal":"# תאריך: "+date+"\n\n## מה שמתי לב אליו בעולם היום?\n\n## על מה אני מודה?\n\n## מה היה משמעותי?\n\n## מצב רוח ואנרגיה\n\n## כוונה קטנה למחר\n",
+   "Dream journal":"# תאריך: "+date+"\n\n## מה אני זוכרת?\n\n## רגשות ונושאים\n\n## פרשנויות אישיות אפשריות (לא תחזיות)\n\n## שאלות לחזור אליהן\n",
+   "Ritual record":"# תאריך: "+date+"\n\n## טקס או תרגול\n\n## כוונה\n\n## מקור: היסטורי / מודרני / אישי\n\n## חומרים\n\n## מה עשיתי?\n\n## מה שמתי לב אליו?\n\n## צעד מעשי להמשך\n"
+  };
+  return heTemplates[t]||templates[t]||"";
+ }
+ return templates[t]||"";
 }
 function fillEditorOptions(){
  $("#entry-category").innerHTML=Object.entries(CATS).map(([k,v])=>`<option value="${k}">${esc(v[0])}</option>`).join("");
@@ -352,8 +369,10 @@ window.addEventListener("hashchange",()=>{
  window.scrollTo(0,0);
 });
 async function init(){
- try{db=await openDB();await seed();await refresh();$("#storage-status").textContent=records.length+" entries · this browser";$("#footer-date").textContent=new Intl.DateTimeFormat("en-US",{dateStyle:"medium",timeZone:"Asia/Jerusalem"}).format(new Date());fillEditorOptions();setupTheme();renderRoute();if("serviceWorker"in navigator&&location.protocol!=="file:")navigator.serviceWorker.register("./sw.js").catch(()=>{})}
+ try{db=await openDB();await seed();await refresh();$("#storage-status").textContent=records.length+" entries · this browser";$("#footer-date").textContent=new Intl.DateTimeFormat(window.SG_LANG==="he"?"he-IL":"en-US",{dateStyle:"medium",timeZone:"Asia/Jerusalem"}).format(new Date());fillEditorOptions();setupTheme();renderRoute();if("serviceWorker"in navigator&&location.protocol!=="file:")navigator.serviceWorker.register("./sw.js").catch(()=>{})}
  catch(err){$("#storage-status").textContent="Storage unavailable";main.innerHTML=`<div class="empty-state"><h3>Local storage is unavailable</h3><p>${esc(err.message||"Your browser could not open IndexedDB.")} Try a modern browser or allow site storage.</p></div>`}
 }
 init();
 })();
+
+window.addEventListener("sg:languagechange",()=>{if(db)renderRoute()});

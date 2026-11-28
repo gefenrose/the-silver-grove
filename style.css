@@ -136,3 +136,18 @@
   .main-footer span:nth-child(2){display:none}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+
+/* Hebrew interface */
+.language-button{border:1px solid rgba(196,207,202,.28);border-radius:6px;background:transparent;color:#d9e0dc;padding:7px 10px;font-size:12px;line-height:1;cursor:pointer;white-space:nowrap}
+.language-button:hover{background:rgba(255,255,255,.08)}
+:root[data-theme="light"] .language-button{color:#405348;border-color:#c5d0c7}
+:root[dir="rtl"] .side-link,:root[dir="rtl"] .quick-card,:root[dir="rtl"] .aside-link{text-align:right}
+:root[dir="rtl"] .hero-caption{right:auto;left:22px}
+:root[dir="rtl"] .note-callout{border-left:0;border-right:2px solid #b9c4c1}
+:root[dir="rtl"] .prose-card blockquote{border-left:0;border-right:2px solid #9aa9a1}
+:root[dir="rtl"] .prose-card ul,:root[dir="rtl"] .prose-card ol{padding-left:0;padding-right:20px}
+:root[dir="rtl"] .toast{right:auto;left:20px}
+:root[dir="rtl"] .prose-card,:root[dir="rtl"] .entry-summary,:root[dir="rtl"] .entry-hero h1,:root[dir="rtl"] .entry-card h3,:root[dir="rtl"] .entry-card>p,:root[dir="rtl"] .card-bottom,:root[dir="rtl"] .recent-row strong{direction:ltr;text-align:left}
+:root[dir="rtl"] .sidebar{border-right:0;border-left:1px solid var(--line)}
+:root[data-theme="light"][dir="rtl"] .note-callout{border-right-color:#7e9b85}
+@media(max-width:760px){:root[dir="rtl"] .sidebar{inset:0 0 0 auto;transform:translateX(105%)}:root[dir="rtl"] .sidebar.open{transform:translateX(0)}}

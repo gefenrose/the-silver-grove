@@ -1,6 +1,6 @@
 # The Silver Grove — Book of Shadows
 
-A responsive, installable personal reference library for The Silver Grove. It includes 224 interconnected starter entries across the Wheel of the Year, lunar cycles, runes, tarot, spells, plants, stones, mythology, spiritual traditions, Jewish and Pagan history, and further reading.
+A responsive, installable personal reference library for The Silver Grove with an English/Hebrew interface toggle. The 224 starter reference entries remain in English; personal notes can be written in Hebrew or any language. It includes interconnected starter entries across the Wheel of the Year, lunar cycles, runes, tarot, spells, plants, stones, mythology, spiritual traditions, Jewish and Pagan history, and further reading.
 
 ## Deploy on Vercel
 
