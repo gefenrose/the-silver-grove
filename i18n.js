@@ -14,7 +14,7 @@ const HE = {
 const reverse=Object.fromEntries(Object.entries(HE).map(([en,he])=>[he,en]));
 const labelHe={wheel:"גלגל השנה",moon:"מחזורי הירח",runes:"רונות ואוגהם",tarot:"טארוט",spells:"לחשים וטקסים",plants:"צמחים ועשבי מרפא",stones:"אבנים וגבישים",mythology:"מיתולוגיה ואלוהויות",traditions:"מסורות רוחניות",history:"היסטוריה יהודית ופגאנית",books:"ספרים ומקורות",journal:"יומן אישי",general:"רשומות כלליות"};
 let lang=localStorage.getItem("sg-language")==="he"?"he":"en";
-const TRANSLATION_KEY="sg-reference-he-v7";
+const TRANSLATION_KEY="sg-reference-he-v8";
 let translatedRecords={};
 try{translatedRecords=JSON.parse(localStorage.getItem(TRANSLATION_KEY)||"{}")}catch{}
 const translating=new Map(),translationQueue=[],translationFailures=new Set();let queueRunning=false,translationErrorNotified=false;
@@ -65,7 +65,7 @@ async function runTranslationQueue(){
 function queueAllReferences(){for(const record of window.SG_SEED||[])translateReference(record)}
 function localizedRecord(record){
  if(lang!=="he"||record.isPersonal||record.category==="journal")return record;
- const staticTranslation=window.SG_STATIC_HE?.[record.id];
+ const staticTranslation=window.SG_STATIC_HE?.[record.id]||window.SG_STATIC_HE?.__localizeTarot?.(record);
  if(staticTranslation)return {...record,...staticTranslation,meta:{...(record.meta||{}),...(staticTranslation.meta||{})}};
  const translation=translatedRecords[record.id];if(!translation){translateReference(record);return record}
  return {...record,...translation};
