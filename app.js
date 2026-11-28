@@ -379,11 +379,10 @@ window.addEventListener("hashchange",()=>{
  renderRoute();
  window.scrollTo(0,0);
 });
+let translationRefreshTimer;window.addEventListener("sg:languagechange",()=>{if(db)renderRoute()});window.addEventListener("sg:recordtranslated",()=>{if(window.SG_LANG!=="he"||!db)return;clearTimeout(translationRefreshTimer);translationRefreshTimer=setTimeout(renderRoute,500)});window.addEventListener("sg:translationerror",()=>{if(window.SG_LANG==="he")toast("לא הצלחתי לטעון את התרגום. בדקי את חיבור האינטרנט ונסי שוב.")});
 async function init(){
  try{db=await openDB();await seed();await refresh();$("#storage-status").textContent=records.length+" entries · this browser";$("#footer-date").textContent=new Intl.DateTimeFormat(window.SG_LANG==="he"?"he-IL":"en-US",{dateStyle:"medium",timeZone:"Asia/Jerusalem"}).format(new Date());fillEditorOptions();setupTheme();renderRoute();if("serviceWorker"in navigator&&location.protocol!=="file:")navigator.serviceWorker.register("./sw.js").catch(()=>{})}
  catch(err){$("#storage-status").textContent="Storage unavailable";main.innerHTML=`<div class="empty-state"><h3>Local storage is unavailable</h3><p>${esc(err.message||"Your browser could not open IndexedDB.")} Try a modern browser or allow site storage.</p></div>`}
 }
 init();
 })();
-
-let translationRefreshTimer;window.addEventListener("sg:languagechange",()=>{if(db)renderRoute()});window.addEventListener("sg:recordtranslated",()=>{if(window.SG_LANG!=="he"||!db)return;clearTimeout(translationRefreshTimer);translationRefreshTimer=setTimeout(renderRoute,500)});window.addEventListener("sg:translationerror",()=>{if(window.SG_LANG==="he")toast("לא הצלחתי לטעון את התרגום. בדקי את חיבור האינטרנט ונסי שוב.")});
