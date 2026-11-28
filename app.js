@@ -16,7 +16,6 @@ const CATS={
  journal:["Personal Journal","Private entries stored in this browser"],
  general:["General Notes","Your own notes and research"]
 };
-const MARKS={wheel:"⊙",moon:"☽",runes:"ᚠ",tarot:"✶",spells:"⚝",plants:"❧",stones:"◇",mythology:"✺",traditions:"✥",history:"⌖",books:"▥",journal:"☰",general:"✎"};
 const META_LABELS_HE={arcana:"ארקנה",number:"מספר",suit:"סדרה",symbol:"סמל",upright:"קלף זקוף",reversed:"קלף הפוך",illustration:"דימוי",glyph:"סימן",name:"שם",pronunciation:"הגייה",reconstruction:"שחזור",scientificName:"שם מדעי",mineral:"מינרל",safety:"בטיחות",author:"מחברת או מחבר",language:"שפה",readingStatus:"מצב קריאה",topic:"נושא",date:"תאריך",evidence:"ראיות",sourceType:"סוג מקור",tradition:"מסורת",symbolism:"סמליות"};
 const $=s=>document.querySelector(s), $$=s=>Array.from(document.querySelectorAll(s));
 const main=$("#main-view");
@@ -48,7 +47,7 @@ async function seed(){
 function findTitle(title){const q=norm(title);return records.find(r=>norm(r.title)===q||norm(localized(r).title)===q)||records.find(r=>norm(r.title).replace(/^[^\s]+\s+/,"")===q||norm(localized(r).title).replace(/^[^\s]+\s+/,"")===q)||records.find(r=>norm(r.title).includes(q)||norm(localized(r).title).includes(q))}
 function count(cat){return records.filter(r=>r.category===cat).length}
 function card(r){const d=localized(r),image=r.kind==="tarot"?`<div class="tarot-thumb"><img src="${tarotCardImage(r)}" alt="${esc(d.title)}" loading="lazy" referrerpolicy="no-referrer"></div>`:"";return `<article class="entry-card ${image?"has-tarot-thumb":""}" data-entry="${esc(r.id)}">${image}<div class="card-top"><span class="card-category">${esc(catName(r.category))}</span><button class="favorite-button ${r.favorite?"active":""}" data-fav="${esc(r.id)}" aria-label="Toggle bookmark">${r.favorite?"★":"☆"}</button></div><h3>${esc(d.title)}</h3><p>${esc(d.summary||"Personal archive entry")}</p><div class="card-bottom">${(d.tags||[]).slice(0,3).map(t=>`<span class="tag">${esc(t)}</span>`).join("")}</div><span class="open-hint">Open entry ↗</span></article>`}
-function categoryCard(c){return `<article class="category-card" data-category="${c}"><div class="category-mark">${MARKS[c]||"✧"}</div><h3>${esc(CATS[c][0])}</h3><p>${esc(CATS[c][1])}</p><span class="count">${count(c)} entries</span></article>`}
+function categoryCard(c){return `<article class="category-card" data-category="${c}"><div class="category-mark"><svg class="nav-icon" aria-hidden="true" focusable="false"><use href="#sg-icon-${c}"/></svg></div><h3>${esc(CATS[c][0])}</h3><p>${esc(CATS[c][1])}</p><span class="count">${count(c)} entries</span></article>`}
 function head(eyebrow,title,desc,actions=""){return `<div class="page-head"><div><p class="eyebrow">${esc(eyebrow)}</p><h1>${esc(title)}</h1><p>${esc(desc||"")}</p></div><div class="page-actions">${actions}</div></div>`}
 function go(route){
  if(location.hash===route)renderRoute();
