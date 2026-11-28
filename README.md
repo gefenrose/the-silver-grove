@@ -1,6 +1,6 @@
 # The Silver Grove — Book of Shadows
 
-A responsive, installable personal reference library for The Silver Grove with an English/Hebrew interface toggle. Starter reference entries are translated on demand when Hebrew is selected and revert to their original English when English is selected. The translated reference text is cached in the current browser; translation requires an internet connection. Only the public starter entries are sent to the translation service. Personal notes and journal entries are never sent for translation. The Tarot section displays the Rider–Waite–Smith images for all 78 cards from Wikimedia Commons.
+A responsive, installable personal reference library for The Silver Grove with an English/Hebrew interface toggle. All 224 public starter entries include bundled Hebrew translations that work offline; switching back to English restores the original text. Personal notes and journal entries remain private in the current browser and are not sent to a translation service. The Tarot section displays Rider–Waite–Smith images for all 78 cards from Wikimedia Commons.
 
 ## Deploy on Vercel
 
