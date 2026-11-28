@@ -1,6 +1,7 @@
 (() => {
 "use strict";
 const HE = {
+"A living library":"ספריית ידע חיה",
 "The Wheel of the Year":"גלגל השנה","The library":"הספרייה","Knowledge graph":"מפת הידע",
 "“I can grow steadily without rushing.”":"“אני יכולה לצמוח בהתמדה, בלי למהר.”","“I can be curious and patient at the same time.”":"“אני יכולה להיות סקרנית וסבלנית בו־זמנית.”","“I can make progress one honest step at a time.”":"“אני יכולה להתקדם צעד כן אחד בכל פעם.”","“My limits are part of my wisdom.”":"“הגבולות שלי הם חלק מהחוכמה שלי.”","“I honour the work I have already done.”":"“אני מכבדת את העבודה שכבר עשיתי.”","“I am allowed to have seasons.”":"“מותר לי לעבור עונות שונות.”","“I can meet this day with clarity and care.”":"“אני יכולה לפגוש את היום הזה בבהירות ובדאגה לעצמי.”",
 "Local archive":"ארכיון מקומי","A LIVING LIBRARY":"ספריית ידע חיה","The Grove":"החורשה",
