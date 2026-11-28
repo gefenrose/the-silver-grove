@@ -12,9 +12,29 @@
 <link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png">
 <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
 <link rel="manifest" href="site.webmanifest">
-<link rel="stylesheet" href="style.css?v=8">
+<link rel="stylesheet" href="style.css?v=9">
 </head>
 <body>
+<svg aria-hidden="true" focusable="false" width="0" height="0" style="position:absolute">
+  <symbol id="sg-icon-home" viewBox="0 0 24 24"><path d="m3 11 9-7 9 7M5 10v10h14V10m-9 10v-6h4v6"/></symbol>
+  <symbol id="sg-icon-library" viewBox="0 0 24 24"><path d="M3 5h4v15H3zM9 4h4v16H9zM15 6l4-1 3 14-4 1z"/></symbol>
+  <symbol id="sg-icon-wheel" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2"/><path d="M12 2v5m0 10v5M2 12h5m10 0h5M5 5l4 4m6 6 4 4M5 19l4-4m6-6 4-4"/></symbol>
+  <symbol id="sg-icon-moon" viewBox="0 0 24 24"><path d="M16 19A8 8 0 0 1 9 5a7.5 7.5 0 0 0 7 14ZM17 4v6m-3-3h6"/></symbol>
+  <symbol id="sg-icon-runes" viewBox="0 0 24 24"><path d="M7 21V4l8 5-8 5 8 6m2-16v8m-2-6h4m-4 3h4"/></symbol>
+  <symbol id="sg-icon-tarot" viewBox="0 0 24 24"><rect x="7" y="3" width="11" height="17" rx="2"/><path d="M4 7v13a2 2 0 0 0 2 2h9m-2.5-15 1.2 3.2L16 11.5l-2.3 1.3-1.2 3.2-1.2-3.2L9 11.5l2.3-1.3z"/></symbol>
+  <symbol id="sg-icon-spells" viewBox="0 0 24 24"><path d="m4 20 12-12 2 2L6 22zm13-18v4m-2-2h4m2 9v4m-2-2h4M8 5v4M6 7h4"/></symbol>
+  <symbol id="sg-icon-plants" viewBox="0 0 24 24"><path d="M5 21C9 17 13 11 17 4m-6 11C5 15 4 11 4 8c5 0 8 2 7 7Zm3-4c0-5 3-7 7-7-1 5-3 7-7 7Zm-5 7c4-4 8-3 10-2-2 4-6 5-10 2Z"/></symbol>
+  <symbol id="sg-icon-stones" viewBox="0 0 24 24"><path d="m12 2 7 6 2 8-9 6-9-6 2-8zm0 0-3 8 3 12 3-12zm-7 6 4 2h6l4-2M3 16l6-6m6 0 6 6"/></symbol>
+  <symbol id="sg-icon-mythology" viewBox="0 0 24 24"><path d="m3 8 9-5 9 5H3zm2 12h14M3 22h18M6 10v8m6-8v8m6-8v8"/></symbol>
+  <symbol id="sg-icon-traditions" viewBox="0 0 24 24"><path d="M8 21V11h8v10M5 21h14m-7-12c-4-2 0-5 0-7 3 3 4 6 0 7Z"/></symbol>
+  <symbol id="sg-icon-history" viewBox="0 0 24 24"><path d="M7 4h13v3h-3v11a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-2h11m-8 0V6a2 2 0 0 1 2-2m1 5h4m-4 3h4"/></symbol>
+  <symbol id="sg-icon-books" viewBox="0 0 24 24"><path d="M12 7C9 4 5 4 3 5v14c3-1 6-1 9 1 3-2 6-2 9-1V5c-2-1-6-1-9 2zm0 0v13M6 9l3 1m6 0 3-1"/></symbol>
+  <symbol id="sg-icon-general" viewBox="0 0 24 24"><path d="M13 4H5v16h14v-8m-9 4 1-4 7-8 3 3-7 8z"/></symbol>
+  <symbol id="sg-icon-journal" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M3 7h4m-4 5h4m-4 5h4m3-9h6m-6 4h6m-6 4h4"/></symbol>
+  <symbol id="sg-icon-favorites" viewBox="0 0 24 24"><path d="M7 4h10v17l-5-4-5 4z"/></symbol>
+  <symbol id="sg-icon-graph" viewBox="0 0 24 24"><path d="m9 7 6 1m-7 2 3 7m6-6-3 6"/><circle cx="7" cy="7" r="2.5"/><circle cx="17" cy="8" r="2.5"/><circle cx="12" cy="19" r="2.5"/></symbol>
+  <symbol id="sg-icon-settings" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/><path d="M8 3v6m8 0v6m-6 0v6"/></symbol>
+</svg>
 <div class="app-shell">
 <aside class="sidebar" id="sidebar">
   <a class="brand" href="#/home" aria-label="The Silver Grove home">
@@ -23,26 +43,26 @@
   </a>
   <div class="sidebar-scroll">
     <p class="nav-label">The archive</p>
-    <button class="side-link" data-route="#/home"><i>⌂</i>Overview</button>
-    <button class="side-link" data-route="#/library"><i>▤</i>Library</button>
-    <button class="side-link" data-route="#/category/wheel"><i>⊙</i>Wheel of the Year</button>
-    <button class="side-link" data-route="#/category/moon"><i>☽</i>Lunar Cycles</button>
-    <button class="side-link" data-route="#/category/runes"><i>ᚠ</i>Runes &amp; Ogham</button>
-    <button class="side-link" data-route="#/category/tarot"><i>✶</i>Tarot</button>
-    <button class="side-link" data-route="#/category/spells"><i>⚝</i>Spells &amp; Rituals</button>
-    <button class="side-link" data-route="#/category/plants"><i>❧</i>Plants &amp; Herbs</button>
-    <button class="side-link" data-route="#/category/stones"><i>◇</i>Stones &amp; Crystals</button>
-    <button class="side-link" data-route="#/category/mythology"><i>✺</i>Mythology &amp; Deities</button>
-    <button class="side-link" data-route="#/category/traditions"><i>✥</i>Spiritual Traditions</button>
-    <button class="side-link" data-route="#/category/history"><i>⌖</i>Jewish &amp; Pagan History</button>
-    <button class="side-link" data-route="#/category/books"><i>▥</i>Book Library</button>
+    <button class="side-link" data-route="#/home"><svg class="nav-icon" aria-hidden="true" focusable="false"><use href="#sg-icon-home"/></svg>Overview</button>
+    <button class="side-link" data-route="#/library"><svg class="nav-icon" aria-hidden="true" focusable="false"><use href="#sg-icon-library"/></svg>Library</button>
+    <button class="side-link" data-route="#/category/wheel"><svg class="nav-icon" aria-hidden="true" focusable="false"><use href="#sg-icon-wheel"/></svg>Wheel of the Year</button>
+    <button class="side-link" data-route="#/category/moon"><svg class="nav-icon" aria-hidden="true" focusable="false"><use href="#sg-icon-moon"/></svg>Lunar Cycles</button>
+    <button class="side-link" data-route="#/category/runes"><svg class="nav-icon" aria-hidden="true" focusable="false"><use href="#sg-icon-runes"/></svg>Runes &amp; Ogham</button>
+    <button class="side-link" data-route="#/category/tarot"><svg class="nav-icon" aria-hidden="true" focusable="false"><use href="#sg-icon-tarot"/></svg>Tarot</button>
+    <button class="side-link" data-route="#/category/spells"><svg class="nav-icon" aria-hidden="true" focusable="false"><use href="#sg-icon-spells"/></svg>Spells &amp; Rituals</button>
+    <button class="side-link" data-route="#/category/plants"><svg class="nav-icon" aria-hidden="true" focusable="false"><use href="#sg-icon-plants"/></svg>Plants &amp; Herbs</button>
+    <button class="side-link" data-route="#/category/stones"><svg class="nav-icon" aria-hidden="true" focusable="false"><use href="#sg-icon-stones"/></svg>Stones &amp; Crystals</button>
+    <button class="side-link" data-route="#/category/mythology"><svg class="nav-icon" aria-hidden="true" focusable="false"><use href="#sg-icon-mythology"/></svg>Mythology &amp; Deities</button>
+    <button class="side-link" data-route="#/category/traditions"><svg class="nav-icon" aria-hidden="true" focusable="false"><use href="#sg-icon-traditions"/></svg>Spiritual Traditions</button>
+    <button class="side-link" data-route="#/category/history"><svg class="nav-icon" aria-hidden="true" focusable="false"><use href="#sg-icon-history"/></svg>Jewish &amp; Pagan History</button>
+    <button class="side-link" data-route="#/category/books"><svg class="nav-icon" aria-hidden="true" focusable="false"><use href="#sg-icon-books"/></svg>Book Library</button>
     <div class="nav-separator"></div>
     <p class="nav-label">Your space</p>
-    <button class="side-link" data-route="#/my-notes"><i>✎</i>My Notes</button>
-    <button class="side-link" data-route="#/journal"><i>☰</i>Journal</button>
-    <button class="side-link" data-route="#/favorites"><i>☆</i>Bookmarks</button>
-    <button class="side-link" data-route="#/graph"><i>◎</i>Knowledge Graph</button>
-    <button class="side-link" data-route="#/settings"><i>⚙</i>Data &amp; Settings</button>
+    <button class="side-link" data-route="#/my-notes"><svg class="nav-icon" aria-hidden="true" focusable="false"><use href="#sg-icon-general"/></svg>My Notes</button>
+    <button class="side-link" data-route="#/journal"><svg class="nav-icon" aria-hidden="true" focusable="false"><use href="#sg-icon-journal"/></svg>Journal</button>
+    <button class="side-link" data-route="#/favorites"><svg class="nav-icon" aria-hidden="true" focusable="false"><use href="#sg-icon-favorites"/></svg>Bookmarks</button>
+    <button class="side-link" data-route="#/graph"><svg class="nav-icon" aria-hidden="true" focusable="false"><use href="#sg-icon-graph"/></svg>Knowledge Graph</button>
+    <button class="side-link" data-route="#/settings"><svg class="nav-icon" aria-hidden="true" focusable="false"><use href="#sg-icon-settings"/></svg>Data &amp; Settings</button>
   </div>
   <div class="sidebar-foot"><span class="status-dot"></span><span><b>Local archive</b><small id="storage-status">Checking storage…</small></span></div>
 </aside>
@@ -100,7 +120,7 @@
 <script src="translations-he-research.js?v=1"></script>
 <script src="translations-he-nature.js?v=1"></script>
 <script src="translations-he-runes.js?v=1"></script>
-<script src="app.js?v=7"></script>
+<script src="app.js?v=8"></script>
 <script src="i18n.js?v=17"></script>
 </body>
 </html>
