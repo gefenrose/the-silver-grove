@@ -14,7 +14,7 @@ const HE = {
 const reverse=Object.fromEntries(Object.entries(HE).map(([en,he])=>[he,en]));
 const labelHe={wheel:"גלגל השנה",moon:"מחזורי הירח",runes:"רונות ואוגהם",tarot:"טארוט",spells:"לחשים וטקסים",plants:"צמחים ועשבי מרפא",stones:"אבנים וגבישים",mythology:"מיתולוגיה ואלוהויות",traditions:"מסורות רוחניות",history:"היסטוריה יהודית ופגאנית",books:"ספרים ומקורות",journal:"יומן אישי",general:"רשומות כלליות"};
 let lang=localStorage.getItem("sg-language")==="he"?"he":"en";
-const TRANSLATION_KEY="sg-reference-he-v2";
+const TRANSLATION_KEY="sg-reference-he-v3";
 let translatedRecords={};
 try{translatedRecords=JSON.parse(localStorage.getItem(TRANSLATION_KEY)||"{}")}catch{}
 const translating=new Map(),translationQueue=[],translationFailures=new Set();let queueRunning=false,translationErrorNotified=false;
@@ -34,11 +34,8 @@ function translationChunks(text,limit=1500){
 async function translateText(text){
  const output=[];
  for(const chunk of translationChunks(text)){
-  const url=new URL("https://translate.googleapis.com/translate_a/single");url.searchParams.set("client","gtx");url.searchParams.set("sl","en");url.searchParams.set("tl","he");url.searchParams.set("dt","t");url.searchParams.set("q",chunk);
-  let response, error;
-  for(let attempt=0;attempt<2;attempt++){try{response=await fetch(url,{mode:"cors",credentials:"omit"});if(!response.ok)throw new Error("Translation service "+response.status);break}catch(e){error=e;if(attempt===0)await new Promise(r=>setTimeout(r,350))}}
-  if(!response||!response.ok)throw error||new Error("Translation service unavailable");
-  const payload=await response.json();output.push((payload[0]||[]).map(x=>x[0]||"").join(""));
+  const response=await fetch("/api/translate",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({text:chunk})});
+  const payload=await response.json();if(!response.ok||!payload.translated)throw new Error(payload.error||"Translation service unavailable");output.push(payload.translated);
   if(output.length)await new Promise(r=>setTimeout(r,80));
  }
  return output.join("");
