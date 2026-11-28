@@ -1,0 +1,18 @@
+{
+  "entry_count": 224,
+  "files": [
+    "README.txt",
+    "style.css",
+    "site.webmanifest",
+    "sw.js",
+    "app.js",
+    "seed-data.js",
+    "seed-data.json",
+    "index.html",
+    "assets/icon-192.png",
+    "assets/emblem.png",
+    "assets/apple-touch-icon.png",
+    "assets/icon-maskable.png",
+    "assets/icon-512.png"
+  ]
+}

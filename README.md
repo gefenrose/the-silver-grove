@@ -1,17 +1,21 @@
-# The Silver Grove · חורשת הכסף
+# The Silver Grove — Book of Shadows
 
-A Hebrew-first, bilingual Wheel of the Year PWA for the northern hemisphere and Jerusalem time. Open the wheel, monthly calendar or field journal. The Google Calendar and installation guide is linked in the footer.
+A responsive, installable personal reference library for The Silver Grove. It includes 224 interconnected starter entries across the Wheel of the Year, lunar cycles, runes, tarot, spells, plants, stones, mythology, spiritual traditions, Jewish and Pagan history, and further reading.
 
-## Calendar and privacy
+## Deploy on Vercel
 
-The app covers calendar years 2023–2031 in `Asia/Jerusalem`. [`Silver-Grove-Celtic-Calendar.ics`](./Silver-Grove-Celtic-Calendar.ics) contains the original 117 event definitions and is preserved byte for byte. Its four Gaelic festivals recur annually from their original dates. [`Silver-Grove-Celtic-Calendar-Extension.ics`](./Silver-Grove-Celtic-Calendar-Extension.ics) adds moon phases, equinoxes and solstices outside December 2026 through December 2028, plus historical dates before the original Gaelic recurrences begin. The app reads both files. The interface uses drawn phase marks in place of the leading moon emoji in source titles.
+This is a static site. Import `gefenrose/the-silver-grove` into Vercel with the project root set to `/`. It needs no build command, install command, environment variables, or server functions. `index.html` is the entry point; the app uses hash-based navigation and relative asset paths.
 
-Notes, photo blobs and bookmarks live in this browser’s IndexedDB, associated with individual event dates. They are never uploaded. The browser’s site-data controls can clear them. Google Calendar import is manual. Import just the extension if the original is already in your calendar. [Google Calendar import help](https://support.google.com/calendar/answer/37118).
+## Personal data and backups
 
-To regenerate the extension, download [JPL’s DE440s ephemeris](https://ssd.jpl.nasa.gov/ftp/eph/planets/bsp/de440s.bsp), install `skyfield` and `icalendar` in a Python environment, and run `python scripts/generate-extension.py /path/to/de440s.bsp`. Skyfield computes the astronomical instants from the ephemeris. Local calendar dates and times use the Jerusalem time zone and its daylight-saving rules.
+The starter library is public source content. Personal notes, journal entries, bookmarks, images, and attachments are saved in IndexedDB in the current browser for this site's origin. They are not uploaded to Vercel and do not sync between devices. Browser site-data clearing can erase them. Use **Data & Settings** to export regular JSON or ZIP backups and to import them on another device.
 
-## Hosting
+Do not put private entries in the repository: everyone can read files in this public repository and the deployed static site.
 
-Serve this directory over HTTP on localhost for development or via HTTPS on GitHub Pages. All asset URLs are relative to the app directory. GitHub Pages can publish `main` from the repository root. Update the cache version in `sw.js` whenever you change an app asset. The site has no runtime network dependencies after the first successful cache fill, except outbound source and help links.
+## Offline and installation
 
-The botanical engraving is original artwork inspired by the visual tone of [The Turning Year](https://theturningyear.neocities.org/). The bundled typefaces have license notices in `assets/`.
+Open the site once while online so the service worker can cache the app. Offline use and PWA installation require HTTPS; Vercel provides HTTPS. On iPhone, open the site in Safari and choose **Share → Add to Home Screen**. On Android, use the browser's **Install app** or **Add to Home Screen** option.
+
+## Updating
+
+Vercel can deploy from the repository's production branch after each push. The service worker version is in `sw.js`; update its cache version whenever core assets change.

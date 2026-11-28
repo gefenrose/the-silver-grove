@@ -1,132 +1,98 @@
 <!doctype html>
-<html lang="he" dir="rtl">
+<html lang="en" dir="ltr">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#f4f3ed">
-  <meta name="description" content="חורשת הכסף · גלגל השנה, לוח עונות ומופעי ירח לפי שעון ירושלים">
-  <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-title" content="חורשת הכסף">
-  <link rel="manifest" href="./manifest.webmanifest">
-  <link rel="icon" href="./assets/grove-silver-48.png" type="image/png" sizes="48x48">
-  <link rel="apple-touch-icon" href="./assets/grove-silver-180.png" sizes="180x180">
-  <link rel="stylesheet" href="./style.css">
-  <script type="module" src="./app.js"></script>
-  <title>חורשת הכסף · The Silver Grove</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#17251f">
+<meta name="description" content="The Silver Grove — a personal digital Book of Shadows and interconnected botanical library.">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Silver Grove">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>The Silver Grove — Book of Shadows</title>
+<link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<link rel="stylesheet" href="style.css?v=3">
 </head>
 <body>
-  <a class="skip" href="#content" data-text="skip">דילוג לתוכן</a>
-  <header class="masthead">
-    <div class="shell topbar">
-      <a class="brand" href="#wheel" aria-label="חורשת הכסף">
-        <img src="./assets/grove-silver-192.png" width="38" height="38" alt="">
-        <span><strong lang="en" dir="ltr">The Silver Grove</strong><small data-text="brand">חורשת הכסף</small></span>
-      </a>
-      <nav id="navigation" aria-label="ניווט ראשי" data-label="navigation">
-        <a href="#wheel" data-page="wheel" data-text="wheel" aria-current="page">גלגל השנה</a>
-        <a href="#calendar" data-page="calendar" data-text="calendar">לוח שנה</a>
-        <a href="#journal" data-page="journal" data-text="journal">יומן אישי</a>
-      </nav>
-      <div class="utilities">
-        <button id="language" class="plain" type="button" lang="en">English</button>
-        <button id="theme" class="icon-button" type="button" aria-label="מצב כהה"></button>
-      </div>
+<div class="app-shell">
+<aside class="sidebar" id="sidebar">
+  <a class="brand" href="#/home" aria-label="The Silver Grove home">
+    <img src="assets/emblem.png" alt="" class="brand-emblem">
+    <span><strong>The Silver Grove</strong><small>Book of Shadows</small></span>
+  </a>
+  <div class="sidebar-scroll">
+    <p class="nav-label">The archive</p>
+    <button class="side-link" data-route="#/home"><i>⌂</i>Overview</button>
+    <button class="side-link" data-route="#/library"><i>▤</i>Library</button>
+    <button class="side-link" data-route="#/category/wheel"><i>◉</i>Wheel of the Year</button>
+    <button class="side-link" data-route="#/category/moon"><i>☾</i>Lunar Cycles</button>
+    <button class="side-link" data-route="#/category/runes"><i>ᚠ</i>Runes &amp; Ogham</button>
+    <button class="side-link" data-route="#/category/tarot"><i>✧</i>Tarot</button>
+    <button class="side-link" data-route="#/category/spells"><i>⌁</i>Spells &amp; Rituals</button>
+    <button class="side-link" data-route="#/category/plants"><i>❧</i>Plants &amp; Herbs</button>
+    <button class="side-link" data-route="#/category/stones"><i>◇</i>Stones &amp; Crystals</button>
+    <button class="side-link" data-route="#/category/mythology"><i>⌘</i>Mythology &amp; Deities</button>
+    <button class="side-link" data-route="#/category/traditions"><i>✦</i>Spiritual Traditions</button>
+    <button class="side-link" data-route="#/category/history"><i>⌖</i>Jewish &amp; Pagan History</button>
+    <button class="side-link" data-route="#/category/books"><i>▥</i>Book Library</button>
+    <div class="nav-separator"></div>
+    <p class="nav-label">Your space</p>
+    <button class="side-link" data-route="#/my-notes"><i>✎</i>My Notes</button>
+    <button class="side-link" data-route="#/journal"><i>▧</i>Journal</button>
+    <button class="side-link" data-route="#/favorites"><i>☆</i>Bookmarks</button>
+    <button class="side-link" data-route="#/graph"><i>⌘</i>Knowledge Graph</button>
+    <button class="side-link" data-route="#/settings"><i>⚙</i>Data &amp; Settings</button>
+  </div>
+  <div class="sidebar-foot"><span class="status-dot"></span><span><b>Local archive</b><small id="storage-status">Checking storage…</small></span></div>
+</aside>
+
+<div class="main-shell">
+<header class="topbar">
+  <button class="mobile-menu" id="mobile-menu" aria-label="Open navigation" aria-expanded="false">☰</button>
+  <div class="top-context"><small class="eyebrow">A living library</small><span id="breadcrumb">The Grove / Overview</span></div>
+  <div class="top-tools">
+    <div class="search-box"><span>⌕</span><input id="global-search" type="search" placeholder="Search…" autocomplete="off" aria-label="Search the archive"><kbd>⌘ K</kbd><div id="search-results" class="search-popover" hidden></div></div>
+    <button class="icon-button" id="theme-toggle" title="Switch theme" aria-label="Switch theme">◐</button>
+    <button class="icon-button" id="quick-add" title="Create a note" aria-label="Create a note">＋</button>
+    <div class="triple-moon" aria-label="Three Moons symbol">
+      <svg viewBox="0 0 94 34" aria-hidden="true"><path d="M20 5a13 13 0 1 0 0 24A10 10 0 0 1 20 5Z"/><circle cx="47" cy="17" r="13"/><path d="M74 5a13 13 0 1 1 0 24A10 10 0 0 0 74 5Z"/></svg>
     </div>
-  </header>
-  <main id="content" class="shell" tabindex="-1">
-    <noscript><p>יש להפעיל JavaScript כדי להשתמש בלוח השנה. Enable JavaScript to open the calendar.</p></noscript>
-    <p id="load-status" role="status">טוען את לוח השנה…</p>
-    <section id="view-wheel" aria-labelledby="wheel-title" hidden>
-      <div class="page-heading">
-        <h1 id="wheel-title" data-text="wheel" tabindex="-1">גלגל השנה</h1>
-        <p data-text="wheelIntro">שמונה תחנות במחזור העונות, לצד מופעי הירח לפי שעון ירושלים.</p>
-      </div>
-      <div class="wheel-layout">
-        <div class="wheel-panel">
-          <div class="dial" id="dial" role="group" aria-label="בחירת חג עונתי" data-label="wheelControls"></div>
-        </div>
-        <aside class="wheel-rail">
-          <section class="rail-block upcoming" aria-labelledby="next-title">
-            <h2 id="next-title" class="section-label" data-text="upcoming">האירוע הקרוב</h2>
-            <div id="upcoming"></div>
-          </section>
-          <section class="rail-block selection" aria-labelledby="selected-title">
-            <h2 id="selected-title" class="section-label" data-text="selectedSeason">תחנה בגלגל</h2>
-            <div id="season" aria-live="polite"></div>
-          </section>
-        </aside>
-      </div>
-      <section class="monthly-strip" aria-labelledby="strip-title">
-        <div class="section-heading"><h2 id="strip-title" data-text="calendar">לוח שנה</h2><a class="text-link" href="#calendar" data-text="openCalendar">פתיחת הלוח החודשי</a></div>
-        <div id="month-links" class="month-links"></div>
-      </section>
-    </section>
-    <section id="view-calendar" aria-labelledby="calendar-title" hidden>
-      <div class="page-heading"><h1 id="calendar-title" data-text="calendar" tabindex="-1">לוח שנה</h1><p data-text="calendarIntro">חגים עונתיים ומופעי ירח בשנים 2023–2031 לפי שעון ירושלים.</p></div>
-      <div class="filter-bar" id="filters" role="group" aria-label="סינון אירועים" data-label="filters"></div>
-      <div class="calendar-layout">
-        <section class="calendar-card" aria-labelledby="month-title">
-          <div class="calendar-toolbar">
-            <div class="month-date"><h2 id="month-title" aria-live="polite"></h2><select id="calendar-year" data-label="year" aria-label="בחירת שנה"></select></div>
-            <div class="month-controls">
-              <button type="button" class="icon-button" id="previous" data-label="previous" aria-label="לחודש הקודם"></button>
-              <button type="button" class="outline" id="today" data-text="today">היום</button>
-              <button type="button" class="icon-button" id="next" data-label="next" aria-label="לחודש הבא"></button>
-            </div>
-          </div>
-          <div id="calendar-grid" class="calendar-grid"></div>
-        </section>
-        <section class="event-panel" aria-labelledby="event-list-title">
-          <div class="section-heading"><h2 id="event-list-title"></h2><button type="button" class="text-link" id="clear-day" data-text="wholeMonth" hidden>כל החודש</button></div>
-          <div id="event-list" aria-live="polite"></div>
-        </section>
-      </div>
-    </section>
-    <section id="view-journal" aria-labelledby="journal-title" hidden>
-      <div class="page-heading"><h1 id="journal-title" data-text="journal" tabindex="-1">יומן אישי</h1><p data-text="privacy">הפתקים, התמונות והסימניות נשמרים בדפדפן במכשיר הזה בלבד. ניקוי נתוני האתר עשוי למחוק אותם.</p></div>
-      <div id="journal-list"></div>
-    </section>
-    <section id="view-guide" aria-labelledby="guide-title" hidden>
-      <div class="page-heading"><h1 id="guide-title" data-text="guide" tabindex="-1">Google Calendar והתקנה</h1><p data-text="alreadyImported">אם כבר ייבאת את היומן המקורי, ייבאי רק את קובץ ההרחבה כדי לקבל את המועדים שנוספו.</p></div>
-      <div class="guide-layout">
-        <section class="guide-card">
-          <h2 data-text="importTitle">ייבוא ידני ל־Google Calendar</h2>
-          <p data-text="importIntro">לייבוא ראשון של כל התקופה, ייבאי את שני הקבצים לאותו יומן. הייבוא חד־פעמי ואינו מסתנכרן עם האפליקציה.</p>
-          <ol><li data-text="import1">הורידי למחשב את הקבצים שתרצי לייבא.</li><li data-text="import2">ב־Google Calendar פתחי הגדרות ובחרי ״ייבוא וייצוא״.</li><li data-text="import3">בחרי קובץ אחד ואת יומן היעד ולחצי ״ייבוא״. אם בחרת שני קבצים, חזרי על הפעולה עם השני.</li></ol>
-          <div class="guide-links">
-            <a class="solid" href="./Silver-Grove-Celtic-Calendar-Extension.ics" download data-text="downloadExtension">הורדת ההרחבה (ICS)</a>
-            <a class="outline" href="./Silver-Grove-Celtic-Calendar.ics" download data-text="download">הורדת היומן המקורי</a>
-            <a class="text-link" href="https://support.google.com/calendar/answer/37118" target="_blank" rel="noopener noreferrer" data-text="googleHelp">מדריך Google</a>
-          </div>
-        </section>
-        <section class="guide-card">
-          <h2 data-text="installTitle">התקנה על מסך הבית</h2>
-          <p data-text="installAndroid">בגלקסי, פתחי את האתר ב־Chrome ובחרי בתפריט ״הוספה למסך הבית״ או ״התקנת אפליקציה״.</p>
-          <p data-text="installIos">באייפון, פתחי את האתר ב־Safari ובחרי ״הוספה למסך הבית״ בתפריט השיתוף.</p>
-          <p data-text="offline">אחרי טעינה ראשונה עם חיבור לאינטרנט, הלוח והיומן האישי זמינים גם בלעדיו. קישורים לאתרים חיצוניים דורשים חיבור.</p>
-          <button id="install" class="outline" type="button" data-text="installButton" hidden>התקנת האפליקציה</button>
-        </section>
-      </div>
-    </section>
-  </main>
-  <footer class="shell footer">
-    <a href="#guide" class="text-link" data-text="guide">Google Calendar והתקנה</a>
-    <span data-text="footer">לוח ציבורי · הרשומות האישיות נשמרות במכשיר</span>
-  </footer>
-  <dialog id="details" aria-labelledby="detail-title">
-    <div class="dialog-main">
-      <form method="dialog" class="dialog-close"><button class="icon-button" type="submit" data-label="close" aria-label="סגירה" autofocus>×</button></form>
-      <div id="detail-content"></div>
-      <form id="entry-form">
-        <div class="section-heading"><h3 data-text="journal">יומן אישי</h3><label class="bookmark"><input type="checkbox" id="bookmarked"><span data-text="bookmark">סימנייה</span></label></div>
-        <label for="note" data-text="note">פתק אישי</label>
-        <textarea id="note" rows="3" maxlength="12000"></textarea>
-        <label for="photo" data-text="photo">תמונה מהמכשיר</label>
-        <input type="file" id="photo" accept="image/jpeg,image/png,image/webp,image/gif,image/avif">
-        <div id="photo-preview" hidden><img id="photo-image" alt="" data-label="savedPhoto"><button type="button" id="remove-photo" class="text-link" data-text="removePhoto">הסרת תמונה</button></div>
-        <div class="save-row"><button type="submit" class="solid" data-text="save">שמירה במכשיר</button><p id="entry-status" role="status"></p></div>
-      </form>
-    </div>
-  </dialog>
+  </div>
+</header>
+<main id="main-view" tabindex="-1"></main>
+<footer class="main-footer"><span>The Silver Grove</span><span>Learn · Observe · Create</span><span id="footer-date"></span></footer>
+</div>
+</div>
+
+<dialog id="editor-dialog" class="editor-dialog">
+<form id="editor-form" class="editor-form">
+  <div class="dialog-heading"><div><p class="eyebrow">Personal archive</p><h2 id="editor-title">Create an entry</h2></div><button type="button" class="icon-button" id="close-editor" aria-label="Close editor">×</button></div>
+  <div class="editor-grid">
+    <label class="field full">Title<input id="entry-title" maxlength="140" required placeholder="Give this entry a name"></label>
+    <label class="field">Category<select id="entry-category"></select></label>
+    <label class="field">Template<select id="entry-template"></select></label>
+    <label class="field full">Short description<input id="entry-summary" maxlength="240" placeholder="A sentence to help you find it later"></label>
+    <label class="field full">Entry<textarea id="entry-body" rows="12" placeholder="Write in Markdown. Use [[Entry title]] to link to another page."></textarea><small>Markdown is supported. Link notes with <code>[[Entry title]]</code>.</small></label>
+    <label class="field">Tags<input id="entry-tags" placeholder="seasons, reflection, research"></label>
+    <label class="field">Related entries<input id="entry-links" placeholder="Separate entry titles with commas"></label>
+    <label class="field full">Sources and references<textarea id="entry-sources" rows="3" placeholder="One source per line — title or URL"></textarea></label>
+    <label class="field">Mood (journal)<select id="entry-mood"><option value="">Not set</option><option>Calm</option><option>Curious</option><option>Hopeful</option><option>Reflective</option><option>Tired</option><option>Unsettled</option><option>Grateful</option></select></label>
+    <label class="field">Season / lunar note<input id="entry-season" placeholder="Optional"></label>
+    <label class="field full">Images and attachments<input id="entry-files" type="file" accept="image/*,.pdf,.txt,.md" multiple><small>Attachments are stored in this browser’s local archive.</small><div id="attachment-list" class="attachment-list"></div></label>
+  </div>
+  <div class="dialog-actions"><span id="draft-status" class="muted">A local draft is saved while you edit.</span><div><button type="button" class="button secondary" id="cancel-editor">Cancel</button><button type="button" class="button primary" id="save-entry">Save entry</button></div></div>
+</form>
+</dialog>
+
+<dialog id="confirm-dialog" class="confirm-dialog">
+<div class="dialog-heading"><div><p class="eyebrow">Confirm action</p><h2 id="confirm-title">Are you sure?</h2></div><button class="icon-button" id="confirm-close" aria-label="Close">×</button></div>
+<p id="confirm-copy">This action cannot be undone.</p>
+<div class="dialog-actions"><span></span><div><button class="button secondary" id="confirm-cancel">Cancel</button><button class="button danger" id="confirm-yes">Delete</button></div></div>
+</dialog>
+<input id="json-import" type="file" accept=".json,application/json" hidden>
+<input id="vault-import" type="file" accept=".zip,.md,.markdown" multiple hidden>
+<script src="seed-data.js"></script>
+<script src="app.js?v=3"></script>
 </body>
 </html>
