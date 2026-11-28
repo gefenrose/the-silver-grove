@@ -16,7 +16,7 @@ const CATS={
  journal:["Personal Journal","Private entries stored in this browser"],
  general:["General Notes","Your own notes and research"]
 };
-const MARKS={wheel:"◉",moon:"☾",runes:"ᚠ",tarot:"✧",spells:"⌁",plants:"❧",stones:"◇",mythology:"⌘",traditions:"✦",history:"⌖",books:"▥",journal:"▧",general:"✎"};
+const MARKS={wheel:"⊙",moon:"☽",runes:"ᚠ",tarot:"✶",spells:"⚝",plants:"❧",stones:"◇",mythology:"✺",traditions:"✥",history:"⌖",books:"▥",journal:"☰",general:"✎"};
 const META_LABELS_HE={arcana:"ארקנה",number:"מספר",suit:"סדרה",symbol:"סמל",upright:"קלף זקוף",reversed:"קלף הפוך",illustration:"דימוי",glyph:"סימן",name:"שם",pronunciation:"הגייה",reconstruction:"שחזור",scientificName:"שם מדעי",mineral:"מינרל",safety:"בטיחות",author:"מחברת או מחבר",language:"שפה",readingStatus:"מצב קריאה",topic:"נושא",date:"תאריך",evidence:"ראיות",sourceType:"סוג מקור",tradition:"מסורת",symbolism:"סמליות"};
 const $=s=>document.querySelector(s), $$=s=>Array.from(document.querySelectorAll(s));
 const main=$("#main-view");
