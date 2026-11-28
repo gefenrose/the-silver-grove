@@ -20,11 +20,28 @@ try{translatedRecords=JSON.parse(localStorage.getItem(TRANSLATION_KEY)||"{}")}ca
 const translating=new Map(),translationQueue=[],translationFailures=new Set();let queueRunning=false,translationServiceUnavailable=false;
 function translateReference(record){
  if(!record||record.isPersonal||record.category==="journal")return Promise.resolve(null);
- if(translationServiceUnavailable||translationFailures.has(record.id))return Promise.resolve(null);
+ if(translationFailures.has(record.id))return Promise.resolve(null);
  if(translatedRecords[record.id])return Promise.resolve(translatedRecords[record.id]);
  if(translating.has(record.id))return translating.get(record.id);
  const promise=new Promise(resolve=>{translationQueue.push({record,resolve});runTranslationQueue()});
  translating.set(record.id,promise);return promise;
+}
+function translationChunks(text,limit=1500){
+ const words=String(text||"").match(/\\S+\\s*/g)||[String(text||"")];const chunks=[];let current="";
+ for(const word of words){let rest=word;while(rest.length>limit){if(current){chunks.push(current);current=""}chunks.push(rest.slice(0,limit));rest=rest.slice(limit)}if(current.length+rest.length>limit){chunks.push(current);current=""}current+=rest}
+ if(current)chunks.push(current);return chunks;
+}
+async function translateText(text){
+ const output=[];
+ for(const chunk of translationChunks(text)){
+  const url=new URL("https://translate.googleapis.com/translate_a/single");url.searchParams.set("client","gtx");url.searchParams.set("sl","en");url.searchParams.set("tl","he");url.searchParams.set("dt","t");url.searchParams.set("q",chunk);
+  let response, error;
+  for(let attempt=0;attempt<2;attempt++){try{response=await fetch(url,{mode:"cors",credentials:"omit"});if(!response.ok)throw new Error("Translation service "+response.status);break}catch(e){error=e;if(attempt===0)await new Promise(r=>setTimeout(r,350))}}
+  if(!response||!response.ok)throw error||new Error("Translation service unavailable");
+  const payload=await response.json();output.push((payload[0]||[]).map(x=>x[0]||"").join(""));
+  if(output.length)await new Promise(r=>setTimeout(r,80));
+ }
+ return output.join("");
 }
 async function runTranslationQueue(){
  if(queueRunning)return;queueRunning=true;
@@ -32,23 +49,22 @@ async function runTranslationQueue(){
   const {record,resolve}=translationQueue.shift();let result=null;
   try{
    const metaEntries=Object.entries(record.meta||{}).filter(([,v])=>typeof v==="string");
-   const fields=[record.title||"",record.summary||"",record.body||"",(record.tags||[]).join(" · "),...metaEntries.map(([,v])=>v)];
-   const markers=fields.map((_,i)=>`[[[SGFIELD${i}]]]`);
-   const input=fields.map((v,i)=>`${markers[i]}\n${v}`).join("\n");
-   const url=new URL("https://translate.googleapis.com/translate_a/single");
-   url.searchParams.set("client","gtx");url.searchParams.set("sl","en");url.searchParams.set("tl","he");url.searchParams.set("dt","t");url.searchParams.set("q",input);
-   const response=await fetch(url,{mode:"cors",credentials:"omit"});if(!response.ok)throw new Error(`Translation service ${response.status}`);
-   const payload=await response.json();const translated=(payload[0]||[]).map(x=>x[0]||"").join("");
-   const pieces=markers.map((marker,i)=>{const start=translated.indexOf(marker);if(start<0)return fields[i];const from=start+marker.length;const next=i<markers.length-1?translated.indexOf(markers[i+1],from):-1;return translated.slice(from,next<0?undefined:next).trim()});
-   const meta={...(record.meta||{})};metaEntries.forEach(([key],i)=>meta[key]=pieces[i+4]||meta[key]);
-   result={title:pieces[0],summary:pieces[1],body:pieces[2],tags:pieces[3]?pieces[3].split(/\s*·\s*/):record.tags||[],meta};
+   const fields=[record.title||"",record.summary||"",(record.tags||[]).join(" · "),...metaEntries.map(([,v])=>v)];
+   const markers=fields.map((_,i)=>"[[[SGFIELD"+i+"]]]");
+   const combined=fields.map((v,i)=>markers[i]+"\\n"+v).join("\\n");
+   const translated=await translateText(combined);
+   const pieces=markers.map((marker,i)=>{const at=translated.indexOf(marker);if(at<0)return fields[i];const from=at+marker.length;const next=i<markers.length-1?translated.indexOf(markers[i+1],from):-1;return translated.slice(from,next<0?undefined:next).trim()});
+   const body=await translateText(record.body||"");
+   const meta={...(record.meta||{})};metaEntries.forEach(([key],i)=>meta[key]=pieces[i+3]||meta[key]);
+   result={title:pieces[0]||record.title,summary:pieces[1]||record.summary,body,tags:pieces[2]?pieces[2].split(/\\s*·\\s*/):record.tags||[],meta};
    translatedRecords[record.id]=result;localStorage.setItem(TRANSLATION_KEY,JSON.stringify(translatedRecords));
    window.dispatchEvent(new CustomEvent("sg:recordtranslated",{detail:{id:record.id}}));
-  }catch(error){console.warn("Reference translation unavailable",record.id,error);translationFailures.add(record.id);translationServiceUnavailable=true;window.dispatchEvent(new CustomEvent("sg:translationerror"));for(const pending of translationQueue.splice(0)){translationFailures.add(pending.record.id);translating.delete(pending.record.id);pending.resolve(null)}}
-  translating.delete(record.id);resolve(result);if(translationQueue.length)await new Promise(r=>setTimeout(r,120));
+  }catch(error){console.warn("Reference translation unavailable",record.id,error);translationFailures.add(record.id);window.dispatchEvent(new CustomEvent("sg:translationerror"))}
+  translating.delete(record.id);resolve(result);if(translationQueue.length)await new Promise(r=>setTimeout(r,100));
  }
  queueRunning=false;
 }
+function queueAllReferences(){for(const record of window.SG_SEED||[])translateReference(record)}
 function localizedRecord(record){
  if(lang!=="he"||record.isPersonal||record.category==="journal")return record;
  const translation=translatedRecords[record.id];if(!translation){translateReference(record);return record}
@@ -83,7 +99,7 @@ else if((m=s.match(/^(.+) \/ רשומה$/)))out=(reverse[m[1]]||m[1])+" / Entry"
 return raw.slice(0,raw.indexOf(s))+out+raw.slice(raw.indexOf(s)+s.length)}
 function skipText(node){return !!node.parentElement?.closest(".prose-card,.entry-summary,.entry-hero h1,.entry-card h3,.entry-card>p,.card-bottom,.recent-row strong,.graph-node text,.rune-glyph,.tarot-name,.attachment-chip")}
 function translateTree(root=document.body){const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let n;while((n=walker.nextNode())){if(skipText(n))continue;const v=tr(n.nodeValue);if(v!==n.nodeValue)n.nodeValue=v}for(const el of root.querySelectorAll?.("[placeholder],[aria-label],[title],[alt]")||[]){for(const a of ["placeholder","aria-label","title","alt"]){const v=el.getAttribute(a);if(v){const x=tr(v);if(x!==v)el.setAttribute(a,x)}}}const b=document.querySelector("#language-toggle");if(b){const label=lang==="he"?"English":"עברית",aria=lang==="he"?"החלפה לאנגלית":"Switch language";if(b.textContent!==label)b.textContent=label;if(b.getAttribute("aria-label")!==aria)b.setAttribute("aria-label",aria)}document.documentElement.lang=lang;document.documentElement.dir=lang==="he"?"rtl":"ltr";document.title=lang==="he"?"חורשת הכסף — ספר הצללים":"The Silver Grove — Book of Shadows";window.SG_LANG=lang;const date=document.querySelector("#footer-date");if(date){const formatted=new Intl.DateTimeFormat(lang==="he"?"he-IL":"en-US",{dateStyle:"medium",timeZone:"Asia/Jerusalem"}).format(new Date());if(date.textContent!==formatted)date.textContent=formatted}}
-function setLanguage(next){lang=next;localStorage.setItem("sg-language",lang);translateTree();window.dispatchEvent(new CustomEvent("sg:languagechange"))}
-function start(){translateTree();document.querySelector("#language-toggle")?.addEventListener("click",()=>setLanguage(lang==="he"?"en":"he"));new MutationObserver(()=>translateTree()).observe(document.body,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:["placeholder","aria-label","title","alt"]})}
+function setLanguage(next){lang=next;localStorage.setItem("sg-language",lang);translateTree();window.dispatchEvent(new CustomEvent("sg:languagechange"));if(lang==="he")queueAllReferences()}
+function start(){translateTree();if(lang==="he")queueAllReferences();document.querySelector("#language-toggle")?.addEventListener("click",()=>setLanguage(lang==="he"?"en":"he"));new MutationObserver(()=>translateTree()).observe(document.body,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:["placeholder","aria-label","title","alt"]})}
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",start,{once:true});else start();
 })();
