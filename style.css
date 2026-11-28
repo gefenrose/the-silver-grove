@@ -153,10 +153,22 @@
 :root[data-theme="light"][dir="rtl"] .note-callout{border-right-color:#7e9b85}
 @media(max-width:760px){:root[dir="rtl"] .sidebar{inset:0 0 0 auto;transform:translateX(105%)}:root[dir="rtl"] .sidebar.open{transform:translateX(0)}}
 
-/* Keep controls below the status bar in the installed web app. */
-.topbar {
-  padding-block-start: calc(env(safe-area-inset-top, 0px) + 4px);
+/* Reserve space above the controls for the system status bar. */
+:root {
+  --top-clearance: calc(env(safe-area-inset-top, 0px) + 4px);
 }
+
+@media (display-mode: standalone) {
+  :root {
+    --top-clearance: max(36px, calc(env(safe-area-inset-top, 0px) + 14px));
+  }
+}
+
+.topbar {
+  min-height: calc(68px + var(--top-clearance));
+  padding-block-start: var(--top-clearance);
+}
+
 .sidebar {
-  padding-block-start: calc(17px + env(safe-area-inset-top, 0px));
+  padding-block-start: calc(17px + var(--top-clearance));
 }
