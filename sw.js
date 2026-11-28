@@ -1,6 +1,6 @@
 const SCOPE = self.registration.scope;
 const CACHE_PREFIX = `silver-grove-neocities:${SCOPE}:`;
-const CACHE_NAME = `${CACHE_PREFIX}v17`;
+const CACHE_NAME = `${CACHE_PREFIX}v18`;
 const INDEX = new URL("index.html", SCOPE).href;
 const CORE = [
   "index.html",
@@ -13,7 +13,7 @@ const CORE = [
   "translations-he-nature.js?v=1",
   "translations-he-runes.js?v=1",
   "app.js?v=6",
-  "i18n.js?v=14",
+  "i18n.js?v=15",
   "site.webmanifest",
   "assets/emblem.png",
   "assets/icon-192.png",
