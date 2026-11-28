@@ -39,12 +39,13 @@ function fmtDate(v){try{return new Intl.DateTimeFormat(window.SG_LANG==="he"?"he
 function localized(r){return window.SG_LOCALIZED_RECORD?window.SG_LOCALIZED_RECORD(r):r}
 function toast(msg){$(".toast")?.remove();const n=document.createElement("div");n.className="toast";n.textContent=msg;document.body.appendChild(n);setTimeout(()=>n.remove(),3200)}
 function safeUrl(v){try{const u=new URL(v);return ["http:","https:"].includes(u.protocol)?u.href:"#"}catch{return "#"}}
+function sourceLabel(s){const value=String(s),i=value.indexOf(": https://");if(i<0)return window.SG_TRANSLATE_TEXT?window.SG_TRANSLATE_TEXT(value):value;const label=value.slice(0,i),url=value.slice(i+2);return (window.SG_TRANSLATE_TEXT?window.SG_TRANSLATE_TEXT(label):label)+": "+url.replace(/^https?:\/\//,"")}
 function download(blob,name){const u=URL.createObjectURL(blob),a=document.createElement("a");a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),1200)}
 async function refresh(){records=await getAll();records.sort((a,b)=>(a.title||"").localeCompare(b.title||""))}
 async function seed(){
  return new Promise((resolve,reject)=>{const s=store("records","readwrite"),c=s.count();c.onsuccess=()=>{if(c.result===0){const now=new Date().toISOString();(window.SG_SEED||[]).forEach(x=>s.put({...x,createdAt:now,updatedAt:now,favorite:false,isPersonal:false,viewedAt:null,attachments:[]}))}resolve()};c.onerror=()=>reject(c.error)});
 }
-function findTitle(title){const q=norm(title);return records.find(r=>norm(r.title)===q)||records.find(r=>norm(r.title).replace(/^[^\s]+\s+/,"")===q)||records.find(r=>norm(r.title).includes(q))}
+function findTitle(title){const q=norm(title);return records.find(r=>norm(r.title)===q||norm(localized(r).title)===q)||records.find(r=>norm(r.title).replace(/^[^\s]+\s+/,"")===q||norm(localized(r).title).replace(/^[^\s]+\s+/,"")===q)||records.find(r=>norm(r.title).includes(q)||norm(localized(r).title).includes(q))}
 function count(cat){return records.filter(r=>r.category===cat).length}
 function card(r){const d=localized(r),image=r.kind==="tarot"?`<div class="tarot-thumb"><img src="${tarotCardImage(r)}" alt="${esc(d.title)}" loading="lazy" referrerpolicy="no-referrer"></div>`:"";return `<article class="entry-card ${image?"has-tarot-thumb":""}" data-entry="${esc(r.id)}">${image}<div class="card-top"><span class="card-category">${esc(catName(r.category))}</span><button class="favorite-button ${r.favorite?"active":""}" data-fav="${esc(r.id)}" aria-label="Toggle bookmark">${r.favorite?"★":"☆"}</button></div><h3>${esc(d.title)}</h3><p>${esc(d.summary||"Personal archive entry")}</p><div class="card-bottom">${(d.tags||[]).slice(0,3).map(t=>`<span class="tag">${esc(t)}</span>`).join("")}</div><span class="open-hint">Open entry ↗</span></article>`}
 function categoryCard(c){return `<article class="category-card" data-category="${c}"><div class="category-mark">${MARKS[c]||"✧"}</div><h3>${esc(CATS[c][0])}</h3><p>${esc(CATS[c][1])}</p><span class="count">${count(c)} entries</span></article>`}
@@ -62,13 +63,13 @@ function renderRoute(){
  $("#search-results").hidden=true;
  if(r==="home"){setNav("#/home");setBreadcrumb("The Grove / Overview");renderHome()}
  else if(r==="library"){setNav("#/library");setBreadcrumb("The Grove / Library");renderLibrary()}
- else if(r==="category"){const c=p[1]||"general";setNav("#/category/"+c);setBreadcrumb("The Grove / "+catName(c));renderCategory(c)}
+ else if(r==="category"){const c=p[1]||"general";setNav("#/category/"+c);setBreadcrumb((window.SG_LANG==="he"?"החורשה":"The Grove")+" / "+(window.SG_TRANSLATE_TEXT?window.SG_TRANSLATE_TEXT(catName(c)):catName(c)));renderCategory(c)}
  else if(r==="entry"){
   setNav("#/library");
   let id=null;
   try{id=decodeURIComponent(p[1]||"")}catch{}
   const item=records.find(x=>x.id===id);
-  setBreadcrumb(item?"The Grove / "+catName(item.category)+" / "+item.title:"The Grove / Entry");
+  setBreadcrumb(item?(window.SG_LANG==="he"?"החורשה":"The Grove")+" / "+(window.SG_TRANSLATE_TEXT?window.SG_TRANSLATE_TEXT(catName(item.category)):catName(item.category))+" / "+localized(item).title:(window.SG_LANG==="he"?"החורשה / רשומה":"The Grove / Entry"));
   if(item){
    item.viewedAt=new Date().toISOString();
    putRecord(item);
@@ -126,13 +127,13 @@ function renderLibrary(){
  main.innerHTML=head("Browse the archive","The Library","Explore the starter collection, then add your own research, notes, and interpretations.")+
  `<div class="filter-row"><input id="library-filter" type="search" placeholder="Filter sections or entries…"><span class="muted">${records.length} entries in the archive</span></div><div class="category-grid">${Object.keys(CATS).filter(c=>!["journal","general"].includes(c)).map(categoryCard).join("")}</div>
  <div class="section-block"><div class="section-title"><div><p>All entries</p><h2>Browse the archive</h2></div></div><div id="all-entry-grid" class="entry-grid">${records.filter(r=>r.category!=="journal").slice(0,70).map(card).join("")}</div></div>`;
- $("#library-filter").addEventListener("input",e=>{const q=norm(e.target.value),cats=Object.keys(CATS).filter(c=>norm(CATS[c].join(" ")).includes(q));$$(".category-card").forEach(x=>x.hidden=!!q&&!cats.includes(x.dataset.category));const found=records.filter(r=>!q||norm(r.title+" "+r.summary+" "+(r.tags||[]).join(" ")).includes(q)).slice(0,100);$("#all-entry-grid").innerHTML=found.map(card).join("")||`<div class="empty-state"><h3>No entries found</h3><p>Try another search term.</p></div>`});
+ $("#library-filter").addEventListener("input",e=>{const q=norm(e.target.value),cats=Object.keys(CATS).filter(c=>norm(CATS[c].join(" ")+" "+(window.SG_TRANSLATE_TEXT?window.SG_TRANSLATE_TEXT(CATS[c][0]):CATS[c][0])).includes(q));$$(".category-card").forEach(x=>x.hidden=!!q&&!cats.includes(x.dataset.category));const found=records.filter(r=>{const d=localized(r);return !q||norm([r.title,r.summary,(r.tags||[]).join(" "),d.title,d.summary,(d.tags||[]).join(" ")].join(" ")).includes(q)}).slice(0,100);$("#all-entry-grid").innerHTML=found.map(card).join("")||`<div class="empty-state"><h3>No entries found</h3><p>Try another search term.</p></div>`});
 }
 function renderCategory(c){
- if(!CATS[c])return renderMissing();const [name,desc]=CATS[c],list=records.filter(r=>r.category===c),tags=[...new Set(list.flatMap(r=>r.tags||[]))].sort();
+ if(!CATS[c])return renderMissing();const [name,desc]=CATS[c],list=records.filter(r=>r.category===c),display=list.map(localized),tags=[...new Set(display.flatMap(r=>r.tags||[]))].sort();
  main.innerHTML=head("The archive",name,desc,`<button class="button primary" data-create="${c}">＋ New entry</button>`)+
  `<div class="filter-row"><input id="category-search" type="search" placeholder="Search ${esc(name.toLowerCase())}…"><select id="category-tag"><option value="">All tags</option>${tags.map(t=>`<option value="${esc(t)}">${esc(t)}</option>`).join("")}</select><span class="muted">${list.length} entries</span></div><div class="entry-grid" id="category-entries">${list.map(card).join("")||`<div class="empty-state"><h3>No entries yet</h3><p>Create the first page in this section.</p></div>`}</div>`;
- const filter=()=>{const q=norm($("#category-search").value),tag=$("#category-tag").value,shown=list.filter(r=>(!q||norm(r.title+" "+r.summary+" "+r.body).includes(q))&&(!tag||(r.tags||[]).includes(tag)));$("#category-entries").innerHTML=shown.map(card).join("")||`<div class="empty-state"><h3>No matching entries</h3><p>Change the filter or add a new page.</p></div>`};
+ const filter=()=>{const q=norm($("#category-search").value),tag=$("#category-tag").value,shown=list.filter(r=>{const d=localized(r);return (!q||norm(r.title+" "+r.summary+" "+r.body+" "+d.title+" "+d.summary+" "+d.body).includes(q))&&(!tag||(localized(r).tags||[]).includes(tag))});$("#category-entries").innerHTML=shown.map(card).join("")||`<div class="empty-state"><h3>No matching entries</h3><p>Change the filter or add a new page.</p></div>`};
  $("#category-search").addEventListener("input",filter);$("#category-tag").addEventListener("change",filter);
 }
 function markdown(src){
@@ -152,9 +153,9 @@ function tarotCardFilename(r){
 function tarotCardImage(r){const filename=tarotCardFilename(r);return `https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(filename)}?width=420`}
 function renderEntry(r){
  r=localized(r);
- const links=(r.links||[]).map(id=>records.find(x=>x.id===id)).filter(Boolean);
+ const links=(r.links||[]).map(id=>records.find(x=>x.id===id)).filter(Boolean).map(localized);
  const titleLinks=[...String(r.body||"").matchAll(/\[\[([^\]]+)\]\]/g)].map(m=>findTitle(m[1].split("|")[0])).filter(Boolean);
- const backlinks=records.filter(x=>x.id!==r.id&&((x.links||[]).includes(r.id)||String(x.body||"").toLowerCase().includes("[["+norm(r.title))));
+ const backlinks=records.filter(x=>x.id!==r.id&&((x.links||[]).includes(r.id)||String(x.body||"").toLowerCase().includes("[["+norm(r.title)))).map(localized);
  const tags=(r.tags||[]).map(t=>`<span class="tag">${esc(t)}</span>`).join("");
  let visual="";
  if(r.kind==="rune")visual=`<div class="rune-glyph">${esc(r.meta?.glyph||"ᚠ")}</div>`;
@@ -166,7 +167,7 @@ function renderEntry(r){
  <aside class="entry-aside">${meta.length?`<section class="aside-card"><h3>Entry details</h3><ul>${meta.map(([k,v])=>`<li><strong>${esc(window.SG_LANG==="he"?(META_LABELS_HE[k]||k.replace(/([A-Z])/g," $1")):k.replace(/([A-Z])/g," $1"))}:</strong> ${esc(v)}</li>`).join("")}</ul></section>`:""}
  ${links.length||titleLinks.length?`<section class="aside-card"><h3>Related entries</h3>${[...new Map([...links,...titleLinks].map(x=>[x.id,x])).values()].slice(0,14).map(x=>`<button class="aside-link" data-entry="${esc(x.id)}">${esc(x.title)} ↗</button>`).join("")}</section>`:""}
  ${backlinks.length?`<section class="aside-card"><h3>Backlinks</h3>${backlinks.slice(0,14).map(x=>`<button class="aside-link" data-entry="${esc(x.id)}">${esc(x.title)} ↗</button>`).join("")}</section>`:""}
- ${r.sources?.length?`<section class="aside-card source-list"><h3>Sources &amp; references</h3>${r.sources.map(s=>/^https?:\/\//i.test(s)?`<a href="${safeUrl(s)}" target="_blank" rel="noopener noreferrer">${esc(s.replace(/^https?:\/\//,""))} ↗</a>`:`<p>${esc(s)}</p>`).join("")}</section>`:""}</aside></div></div>`;
+ ${r.sources?.length?`<section class="aside-card source-list"><h3>Sources &amp; references</h3>${r.sources.map(s=>/^https?:\/\//i.test(s)?`<a href="${safeUrl(s)}" target="_blank" rel="noopener noreferrer">${esc(s.replace(/^https?:\/\//,""))} ↗</a>`:`<p>${esc(sourceLabel(s))}</p>`).join("")}</section>`:""}</aside></div></div>`;
 }
 function renderMissing(){main.innerHTML=`<div class="empty-state"><h3>Page not found</h3><p>This entry may have been deleted or moved.</p><button class="button primary" data-route="#/library">Return to the library</button></div>`}
 function personal(r){return !!r.isPersonal||r.category==="journal"}
@@ -178,7 +179,7 @@ function renderGraph(){
  const nodes=records.filter(r=>r.category!=="journal").slice(0,80),w=900,h=560,cx=450,cy=270,rad=Math.min(230,100+nodes.length*1.1),pos={};
  nodes.forEach((n,i)=>{const a=i/nodes.length*Math.PI*2-Math.PI/2,ring=rad*(i%3===0?1:i%3===1?.72:.44);pos[n.id]={x:cx+Math.cos(a)*ring,y:cy+Math.sin(a)*ring}});
  let edges="";nodes.forEach(n=>(n.links||[]).forEach(id=>{if(pos[id])edges+=`<line class="graph-edge" x1="${pos[n.id].x}" y1="${pos[n.id].y}" x2="${pos[id].x}" y2="${pos[id].y}"/>`}));
- const circles=nodes.map(n=>`<g class="graph-node" data-entry="${esc(n.id)}" transform="translate(${pos[n.id].x},${pos[n.id].y})"><circle r="${n.category==="wheel"||n.category==="history"?7:5}"/><text x="10" y="3">${esc(n.title.length>22?n.title.slice(0,20)+"…":n.title)}</text></g>`).join("");
+ const circles=nodes.map(n=>{const d=localized(n),title=d.title||n.title;return `<g class="graph-node" data-entry="${esc(n.id)}" transform="translate(${pos[n.id].x},${pos[n.id].y})"><circle r="${n.category==="wheel"||n.category==="history"?7:5}"/><text x="10" y="3">${esc(title.length>22?title.slice(0,20)+"…":title)}</text></g>`}).join("");
  main.innerHTML=head("Connected knowledge","Knowledge Graph","Explore links between your entries. Select a node to open its page.")+`<div class="graph-wrap"><svg viewBox="0 0 ${w} ${h}" role="img" aria-label="Interactive knowledge graph">${edges}${circles}</svg></div><p class="muted">The graph shows up to 80 entries. Use [[Entry title]] in a note or add titles in the Related entries field to connect pages.</p>`;
 }
 function renderSettings(){
@@ -332,7 +333,7 @@ async function importVault(fileList){
 $("#json-import").addEventListener("change",async e=>{const f=e.target.files?.[0];if(f)try{await restoreJSON(f)}catch(err){toast("Import failed: "+err.message)}e.target.value=""});
 $("#vault-import").addEventListener("change",async e=>{try{await importVault(e.target.files||[])}catch(err){toast("Vault import failed: "+err.message)}e.target.value=""});
 
-function searchResults(q){const box=$("#search-results");if(!q.trim()){box.hidden=true;box.innerHTML="";return}const n=norm(q),found=records.filter(r=>norm(r.title+" "+r.summary+" "+r.body+" "+(r.tags||[]).join(" ")).includes(n)).slice(0,9);box.hidden=false;box.innerHTML=found.length?found.map(r=>`<button class="search-result" data-entry="${esc(r.id)}"><strong>${esc(r.title)}</strong><small>${esc(catName(r.category))} · ${esc(r.summary||"")}</small></button>`).join(""):`<div class="search-result"><strong>No matches</strong><small>Try another search term.</small></div>`}
+function searchResults(q){const box=$("#search-results");if(!q.trim()){box.hidden=true;box.innerHTML="";return}const n=norm(q),found=records.filter(r=>{const d=localized(r);return norm([r.title,r.summary,r.body,(r.tags||[]).join(" "),d.title,d.summary,d.body,(d.tags||[]).join(" ")].join(" ")).includes(n)}).slice(0,9);box.hidden=false;box.innerHTML=found.length?found.map(r=>{const d=localized(r);return `<button class="search-result" data-entry="${esc(r.id)}"><strong>${esc(d.title)}</strong><small>${esc(catName(r.category))} · ${esc(d.summary||"")}</small></button>`}).join(""):`<div class="search-result"><strong>No matches</strong><small>Try another search term.</small></div>`}
 $("#global-search").addEventListener("input",e=>searchResults(e.target.value));
 $("#global-search").addEventListener("keydown",event=>{
  if(event.key==="Enter"&&!$("#search-results").hidden){
