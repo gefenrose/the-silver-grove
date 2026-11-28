@@ -27,7 +27,7 @@ function translateReference(record){
  translating.set(record.id,promise);return promise;
 }
 function translationChunks(text,limit=1500){
- const words=String(text||"").match(/\\S+\\s*/g)||[String(text||"")];const chunks=[];let current="";
+ const words=String(text||"").match(/\S+\s*/g)||[String(text||"")];const chunks=[];let current="";
  for(const word of words){let rest=word;while(rest.length>limit){if(current){chunks.push(current);current=""}chunks.push(rest.slice(0,limit));rest=rest.slice(limit)}if(current.length+rest.length>limit){chunks.push(current);current=""}current+=rest}
  if(current)chunks.push(current);return chunks;
 }
@@ -51,12 +51,12 @@ async function runTranslationQueue(){
    const metaEntries=Object.entries(record.meta||{}).filter(([,v])=>typeof v==="string");
    const fields=[record.title||"",record.summary||"",(record.tags||[]).join(" · "),...metaEntries.map(([,v])=>v)];
    const markers=fields.map((_,i)=>"[[[SGFIELD"+i+"]]]");
-   const combined=fields.map((v,i)=>markers[i]+"\\n"+v).join("\\n");
+   const combined=fields.map((v,i)=>markers[i]+"\n"+v).join("\n");
    const translated=await translateText(combined);
    const pieces=markers.map((marker,i)=>{const at=translated.indexOf(marker);if(at<0)return fields[i];const from=at+marker.length;const next=i<markers.length-1?translated.indexOf(markers[i+1],from):-1;return translated.slice(from,next<0?undefined:next).trim()});
    const body=await translateText(record.body||"");
    const meta={...(record.meta||{})};metaEntries.forEach(([key],i)=>meta[key]=pieces[i+3]||meta[key]);
-   result={title:pieces[0]||record.title,summary:pieces[1]||record.summary,body,tags:pieces[2]?pieces[2].split(/\\s*·\\s*/):record.tags||[],meta};
+   result={title:pieces[0]||record.title,summary:pieces[1]||record.summary,body,tags:pieces[2]?pieces[2].split(/\s*·\s*/):record.tags||[],meta};
    translatedRecords[record.id]=result;localStorage.setItem(TRANSLATION_KEY,JSON.stringify(translatedRecords));
    window.dispatchEvent(new CustomEvent("sg:recordtranslated",{detail:{id:record.id}}));
   }catch(error){console.warn("Reference translation unavailable",record.id,error);translationFailures.add(record.id);window.dispatchEvent(new CustomEvent("sg:translationerror"))}
