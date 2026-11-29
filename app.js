@@ -124,12 +124,19 @@ const readings=[
 ];
 function renderHome(){
  const he = window.SG_LANG === "he";
+ const t = (en, hebrew) => he ? hebrew : en;
  const notes = records.filter(personal).sort((a,b)=>new Date(b.updatedAt)-new Date(a.updatedAt));
- main.innerHTML = head(he?"חורשת הכסף":"The Silver Grove", he?"מחברת מחקר":"Research notebook",
-   he?"אספי מקורות וכתבי טיוטות לקראת הפרסום ב־Neocities.":"Collect sources and draft entries for publication on Neocities.",
-   '<button class="button primary" data-create="general">'+(he?"פתק מחקר חדש":"New research note")+'</button>') +
-   '<p><a class="button secondary" href="https://the-silver-grove.neocities.org/" target="_blank" rel="noopener noreferrer">'+(he?"לספר הצללים ב־Neocities ↗":"Book of Shadows on Neocities ↗")+'</a></p>' +
-   (notes.length ? '<div class="note-list">'+notes.map(noteRow).join("")+'</div>' : '<p class="muted">'+(he?"כאן יופיעו הפתקים שתאספי.":"Your research notes will appear here.")+'</p>');
+ const date = new Date();
+ const day = new Intl.DateTimeFormat("en-US",{timeZone:"Asia/Jerusalem",day:"numeric"}).format(date);
+ const reflections = [
+  [t("Sun in Scorpio · Fourth house","שמש בעקרב · בית רביעי"),t("Choose an object that feels like home. Which memory would you like to keep beside its story?","בחרי חפץ שמזכיר לך בית. איזה זיכרון תרצי לשמור לצד הסיפור שלו?")],
+  [t("Moon in Sagittarius · Fifth house","ירח בקשת · בית חמישי"),t("Follow a question into an unfamiliar book. Which image or sentence would you take into your own work?","פתחי ספר מסקרן בעקבות שאלה שמעסיקה אותך. איזה דימוי או משפט תרצי לקחת ממנו ליצירה שלך?")],
+  [t("Cancer rising","אופק בסרטן"),t("Imagine welcoming someone into your grove. What would you show them first, and why?","דמייני שאת מזמינה מישהי לביקור בחורשה שלך. מה תראי לה קודם, ולמה דווקא אותו?")]
+ ];
+ const [placement,prompt] = reflections[(Number(day)-1)%reflections.length];
+ main.innerHTML = `<section class="hero-panel hero"><div class="hero-copy"><p class="eyebrow">${t("A research notebook","מחברת מחקר")}</p><h1>${t("The Silver Grove","חורשת הכסף")}</h1><p>${t("Gather notes, sources and discoveries for your Book of Shadows.","כאן תוכלי לאסוף מקורות, לתעד תגליות ולפתח טיוטות לספר הצללים שלך.")}</p><button class="button primary" data-create="general">${t("New research note","פתק מחקר חדש")}</button> <a class="button secondary" href="https://the-silver-grove.neocities.org/" target="_blank" rel="noopener noreferrer">${t("Visit the published archive ↗","לספר הצללים ב־Neocities ↗")}</a></div><img class="hero-art" src="assets/emblem.png" alt="" style="max-width:35%;pointer-events:none"></section>
+ <section class="paper-card"><p class="eyebrow">${t("My astrology","האסטרולוגיה שלי")} · ${date.toLocaleDateString(he?"he-IL":"en-GB",{timeZone:"Asia/Jerusalem",day:"numeric",month:"long"})}</p><h2>${placement}</h2><p>${prompt}</p><small>${t("A writing prompt inspired by my natal chart","הזמנה לכתיבה בהשראת מפת הלידה שלי")}</small></section>
+ <section><h2>${t("My research notes","פתקי המחקר שלי")}</h2>${notes.length ? '<div class="note-list">'+notes.map(noteRow).join("")+'</div>' : '<p class="muted">'+t("Your research notes will appear here.","כאן יופיעו הפתקים שתאספי.")+'</p>'}</section>`;
 }
 function renderLibrary(){
  main.innerHTML=head("Browse the archive","The Library","Explore the starter collection, then add your own research, notes, and interpretations.")+
