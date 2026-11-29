@@ -193,3 +193,43 @@
 .side-link.active .nav-icon {
   color: inherit;
 }
+
+/* Home archive links and location controls on the paper cards. */
+.dashboard-grid .paper-card a[href^="https://the-silver-grove.neocities.org"] {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  gap: .45em;
+  color: #294d3c;
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: #749480;
+  text-underline-offset: .22em;
+}
+.dashboard-grid .paper-card a[href^="https://the-silver-grove.neocities.org"]::after {
+  content: "↗" / "";
+}
+.dashboard-grid .paper-card a:hover { text-decoration-color: currentColor; }
+.hero-copy a.button.secondary[href] {
+  background: #254438;
+  color: #faf8ee;
+  border-color: #86a391;
+  text-decoration: none;
+  margin-block: .35rem;
+}
+#moon-locate, #moon-forget {
+  min-height: 44px;
+  margin-block: .25rem;
+  padding-inline: 1rem;
+  border: 1px solid #486957;
+  font-weight: 650;
+}
+#moon-locate { background: #284e3c; color: #fffdf4; }
+#moon-forget { background: #e0e9df; color: #233e30; }
+#moon-locate:hover { background: #193c2c; }
+#moon-forget:hover { background: #d0dfd0; }
+#moon-locate:disabled { opacity: 1; background: #495d50; }
+.dashboard-grid .paper-card :is(a,button):focus-visible {
+  outline: 3px solid #336a51;
+  outline-offset: 3px;
+}
