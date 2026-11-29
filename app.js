@@ -122,6 +122,30 @@ const readings=[
 ["Let the season be what it is","The natural world does not bloom on command. Give yourself the same permission to move in cycles.","I am allowed to have seasons."],
 ["Choose what deserves your attention","Not every signal needs a response. Return to the values and facts that matter most.","I can meet this day with clarity and care."]
 ];
+let moonObserver = null;
+function seasonalCards(t,he){
+ const f=nextFestival(), m=window.SG_MOON, now=new Date(), p=m.phaseAt(now);
+ const names={"moon-new":["New moon","ירח חדש"],"moon-waxing-crescent":["Waxing crescent","סהר מתמלא"],"moon-first-quarter":["First quarter","רבע ראשון"],"moon-waxing-gibbous":["Waxing gibbous","ירח מתמלא"],"moon-full":["Full moon","ירח מלא"],"moon-waning-gibbous":["Waning gibbous","ירח מתמעט"],"moon-last-quarter":["Last quarter","רבע אחרון"],"moon-waning-crescent":["Waning crescent","סהר מתמעט"]};
+ const holidays={imbolc:"אימבולק",ostara:"אוסטרה",beltane:"בלטיין",litha:"ליתא",lughnasadh:"לונאסה",mabon:"מאבון",samhain:"סמהיין",yule:"יול"};
+ const locale=he?"he-IL":"en-GB", archive="https://the-silver-grove.neocities.org/#/entry/";
+ const sky=moonObserver && m.skyAt(now,moonObserver), events=sky && m.eventsAfter(now,moonObserver);
+ const when=date=>date?date.toLocaleString(locale,{weekday:"short",day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"}):t("None in the next seven days","אין בשבעת הימים הקרובים");
+ return `<div class="dashboard-grid"><section class="paper-card"><p class="eyebrow">${t("Next seasonal festival","החג הקרוב בגלגל השנה")}</p><h2>${he?holidays[f.id]:f.name}</h2><p>${f.date.toLocaleDateString(locale,{dateStyle:"long"})} · ${t("Traditional calendar date","התאריך המקובל בגלגל השנה")}</p><a href="${archive+f.id}">${t("About the festival","על החג בספר הצללים")}</a></section>
+ <section class="paper-card"><p class="eyebrow">${t("Current moon","מצב הירח")}</p><svg width="64" height="64" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="47" fill="#38463f"/><path fill="#f2ebd7" d="${m.litDiscPath(p.illuminated)}" transform="rotate(${sky?sky.angle:p.angle} 50 50)"/></svg><h2>${t(...names[p.id])}</h2><p>${(100*p.illuminated).toFixed(1)}% ${t("illuminated","תאורה")}${p.age===null?"":" · "+t("Lunar age","גיל הירח")+" "+p.age.toFixed(1)+" "+t("days","ימים")}</p><a href="${archive+p.id}">${t("About this phase","על מופע הירח")}</a><hr>
+ ${sky?`<p>${sky.altitude>=0?t("Above the horizon","מעל האופק"):t("Below the horizon","מתחת לאופק")} · <bdi>${sky.altitude.toFixed(1)}°</bdi></p><p>${t("Next moonrise","זריחת הירח הבאה")} · ${when(events.rise)}<br>${t("Next moonset","שקיעת הירח הבאה")} · ${when(events.set)}</p><small>${t("Times use your device’s time zone","הזמנים מוצגים לפי אזור הזמן של המכשיר")}</small>`:""}<p role="status" id="moon-status">${t("Location is used only on this device.","חישוב המיקום מתבצע במכשיר שלך בלבד.")}</p><button class="button secondary" id="moon-locate">${sky?t("Update location","עדכון מיקום"):t("Use my location","שימוש במיקום שלי")}</button> ${sky?'<button class="button secondary" id="moon-forget">'+t("Clear location","ניקוי מיקום")+'</button>':""}</section></div>`;
+}
+function bindMoonLocation(t){
+ const button=document.getElementById("moon-locate"), status=document.getElementById("moon-status");
+ button.onclick=()=>{
+  if(!navigator.geolocation){status.textContent=t("Location unavailable","המיקום אינו זמין");return}
+  button.disabled=true;status.textContent=t("Finding your location…","המיקום בבדיקה…");
+  navigator.geolocation.getCurrentPosition(({coords})=>{
+   if(!button.isConnected)return;
+   moonObserver=window.SG_MOON.observerAt(coords.latitude,coords.longitude);renderHome();
+  },error=>{button.disabled=false;status.textContent=error.code===1?t("Allow location access in browser settings to see local times.","כדי לראות זמנים מקומיים, אפשרי גישה למיקום בהגדרות הדפדפן."):t("Location unavailable. Try again.","המיקום אינו זמין כרגע. נסי שוב.")},{timeout:15000,maximumAge:60000});
+ };
+ const forget=document.getElementById("moon-forget");if(forget)forget.onclick=()=>{moonObserver=null;renderHome()};
+}
 function renderHome(){
  const he = window.SG_LANG === "he";
  const t = (en, hebrew) => he ? hebrew : en;
@@ -136,7 +160,9 @@ function renderHome(){
  const [placement,prompt] = reflections[(Number(day)-1)%reflections.length];
  main.innerHTML = `<section class="hero-panel hero"><div class="hero-copy"><p class="eyebrow">${t("A research notebook","מחברת מחקר")}</p><h1>${t("The Silver Grove","חורשת הכסף")}</h1><p>${t("Gather notes, sources and discoveries for your Book of Shadows.","כאן תוכלי לאסוף מקורות, לתעד תגליות ולפתח טיוטות לספר הצללים שלך.")}</p><button class="button primary" data-create="general">${t("New research note","פתק מחקר חדש")}</button> <a class="button secondary" href="https://the-silver-grove.neocities.org/" target="_blank" rel="noopener noreferrer">${t("Visit the published archive ↗","לספר הצללים ב־Neocities ↗")}</a></div><img class="hero-art" src="assets/emblem.png" alt="" style="max-width:35%;pointer-events:none"></section>
  <section class="paper-card"><p class="eyebrow">${t("My astrology","האסטרולוגיה שלי")} · ${date.toLocaleDateString(he?"he-IL":"en-GB",{timeZone:"Asia/Jerusalem",day:"numeric",month:"long"})}</p><h2>${placement}</h2><p>${prompt}</p><small>${t("A writing prompt inspired by my natal chart","הזמנה לכתיבה בהשראת מפת הלידה שלי")}</small></section>
+ ${seasonalCards(t,he)}
  <section><h2>${t("My research notes","פתקי המחקר שלי")}</h2>${notes.length ? '<div class="note-list">'+notes.map(noteRow).join("")+'</div>' : '<p class="muted">'+t("Your research notes will appear here.","כאן יופיעו הפתקים שתאספי.")+'</p>'}</section>`;
+ bindMoonLocation(t);
 }
 function renderLibrary(){
  main.innerHTML=head("Browse the archive","The Library","Explore the starter collection, then add your own research, notes, and interpretations.")+
