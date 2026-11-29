@@ -40,6 +40,27 @@ function toast(msg){$(".toast")?.remove();const n=document.createElement("div");
 function safeUrl(v){try{const u=new URL(v);return ["http:","https:"].includes(u.protocol)?u.href:"#"}catch{return "#"}}
 function sourceLabel(s){const value=String(s),i=value.indexOf(": https://");if(i<0)return window.SG_TRANSLATE_TEXT?window.SG_TRANSLATE_TEXT(value):value;const label=value.slice(0,i),url=value.slice(i+2);return (window.SG_TRANSLATE_TEXT?window.SG_TRANSLATE_TEXT(label):label)+": "+url.replace(/^https?:\/\//,"")}
 function download(blob,name){const u=URL.createObjectURL(blob),a=document.createElement("a");a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),1200)}
+const formerArchiveIds = new Set(["yule","imbolc","ostara","beltane","litha","lughnasadh","mabon","samhain","moon-new","moon-waxing-crescent","moon-first-quarter","moon-waxing-gibbous","moon-full","moon-waning-gibbous","moon-last-quarter","moon-waning-crescent","fehu","uruz","thurisaz","ansuz","raidho","kenaz","gebo","wunjo","hagalaz","nauthiz","isa","jera","eihwaz","perthro","algiz","sowilo","tiwaz","berkano","ehwaz","mannaz","laguz","ingwaz","dagaz","othala","rune-introduction","ogham-script","tarot-major-00","tarot-major-01","tarot-major-02","tarot-major-03","tarot-major-04","tarot-major-05","tarot-major-06","tarot-major-07","tarot-major-08","tarot-major-09","tarot-major-10","tarot-major-11","tarot-major-12","tarot-major-13","tarot-major-14","tarot-major-15","tarot-major-16","tarot-major-17","tarot-major-18","tarot-major-19","tarot-major-20","tarot-major-21","tarot-wands-ace","tarot-wands-two","tarot-wands-three","tarot-wands-four","tarot-wands-five","tarot-wands-six","tarot-wands-seven","tarot-wands-eight","tarot-wands-nine","tarot-wands-ten","tarot-wands-page","tarot-wands-knight","tarot-wands-queen","tarot-wands-king","tarot-cups-ace","tarot-cups-two","tarot-cups-three","tarot-cups-four","tarot-cups-five","tarot-cups-six","tarot-cups-seven","tarot-cups-eight","tarot-cups-nine","tarot-cups-ten","tarot-cups-page","tarot-cups-knight","tarot-cups-queen","tarot-cups-king","tarot-swords-ace","tarot-swords-two","tarot-swords-three","tarot-swords-four","tarot-swords-five","tarot-swords-six","tarot-swords-seven","tarot-swords-eight","tarot-swords-nine","tarot-swords-ten","tarot-swords-page","tarot-swords-knight","tarot-swords-queen","tarot-swords-king","tarot-pentacles-ace","tarot-pentacles-two","tarot-pentacles-three","tarot-pentacles-four","tarot-pentacles-five","tarot-pentacles-six","tarot-pentacles-seven","tarot-pentacles-eight","tarot-pentacles-nine","tarot-pentacles-ten","tarot-pentacles-page","tarot-pentacles-knight","tarot-pentacles-queen","tarot-pentacles-king","tarot-reading","tarot-spreads","tarot-history","lavender","rosemary","sage","mint","chamomile","rose","bay-laurel","basil","thyme","cinnamon","mugwort","olive","hazel","yew","rowan","elder","willow","birch","holly","ash","oak","hawthorn","clear-quartz","amethyst","rose-quartz","citrine","moonstone","labradorite","obsidian","black-tourmaline","hematite","tiger-eye","carnelian","green-aventurine","red-jasper","fluorite","malachite","selenite","local-stone","new-moon-intention","release-note","led-candle-intention","home-protection-bottle","red-thread-charm","nine-knots","space-reset","grounding-practice","seasonal-gratitude","manannan","lugh","rhiannon","brigid","dagda","morrigan","irish-mythology","mabinogion","mag-tuired","ancient-celtic-religion","wicca","modern-druidry","contemporary-paganism","eightfold-wheel","my-path","history-method","canaan-ugarit","yahweh-israel","asherah","transition-monotheism","jewish-festivals-land","moon-rosh-chodesh","jewish-magic-amulets","hebrew-calendar-wheel","local-seasons","daily-ritual","nature-meditation","offerings-reciprocity","digital-altar","critical-sources","dream-journal-guide","book-triumph-moon","book-ancient-jewish-magic","book-wicca-solitary","book-drawing-down-moon","book-paganism-intro","book-green-witch","book-modern-witchcraft","book-magical-herbs","book-crystal-magic","book-spell-book","plant-safety","book-library-guide","tarot-suit-wands","tarot-suit-cups","tarot-suit-swords","tarot-suit-pentacles","rune-reading-methods","self-kindness-charm","coin-abundance-reflection","seasonal-observation-ritual","confidence-through-craft","healing-symbolism"]);
+
+function migrateArchive() {
+  return new Promise((resolve, reject) => {
+    const entries = store("records", "readwrite");
+    const cursor = entries.openCursor();
+    cursor.onsuccess = () => {
+      const row = cursor.result;
+      if (!row) return;
+      const entry = row.value;
+      if (entry.isPersonal === false && formerArchiveIds.has(entry.id)) {
+        if (entry.createdAt && entry.createdAt === entry.updatedAt && !entry.attachments?.length && !entry.favorite) row.delete();
+        else row.update({...entry, isPersonal:true});
+      }
+      row.continue();
+    };
+    entries.transaction.oncomplete = resolve;
+    entries.transaction.onabort = () => reject(entries.transaction.error);
+  });
+}
+
 async function refresh(){records=await getAll();records.sort((a,b)=>(a.title||"").localeCompare(b.title||""))}
 function findTitle(title){const q=norm(title);return records.find(r=>norm(r.title)===q||norm(localized(r).title)===q)||records.find(r=>norm(r.title).replace(/^[^\s]+\s+/,"")===q||norm(localized(r).title).replace(/^[^\s]+\s+/,"")===q)||records.find(r=>norm(r.title).includes(q)||norm(localized(r).title).includes(q))}
 function count(cat){return records.filter(r=>r.category===cat).length}
@@ -107,6 +128,7 @@ function renderHome(){
  main.innerHTML = head(he?"חורשת הכסף":"The Silver Grove", he?"מחברת מחקר":"Research notebook",
    he?"אספי מקורות וכתבי טיוטות לקראת הפרסום ב־Neocities.":"Collect sources and draft entries for publication on Neocities.",
    '<button class="button primary" data-create="general">'+(he?"פתק מחקר חדש":"New research note")+'</button>') +
+   '<p><a class="button secondary" href="https://the-silver-grove.neocities.org/" target="_blank" rel="noopener noreferrer">'+(he?"לספר הצללים ב־Neocities ↗":"Book of Shadows on Neocities ↗")+'</a></p>' +
    (notes.length ? '<div class="note-list">'+notes.map(noteRow).join("")+'</div>' : '<p class="muted">'+(he?"כאן יופיעו הפתקים שתאספי.":"Your research notes will appear here.")+'</p>');
 }
 function renderLibrary(){
@@ -368,7 +390,7 @@ window.addEventListener("hashchange",()=>{
 });
 let translationRefreshTimer;window.addEventListener("sg:languagechange",()=>{if(db)renderRoute()});window.addEventListener("sg:recordtranslated",()=>{if(window.SG_LANG!=="he"||!db)return;clearTimeout(translationRefreshTimer);translationRefreshTimer=setTimeout(renderRoute,500)});window.addEventListener("sg:translationerror",()=>{if(window.SG_LANG==="he")toast("לא הצלחתי לטעון את התרגום. בדקי את חיבור האינטרנט ונסי שוב.")});
 async function init(){
- try{db=await openDB();await refresh();$("#storage-status").textContent=records.length+" entries · this browser";$("#footer-date").textContent=new Intl.DateTimeFormat(window.SG_LANG==="he"?"he-IL":"en-US",{dateStyle:"medium",timeZone:"Asia/Jerusalem"}).format(new Date());fillEditorOptions();setupTheme();renderRoute();if("serviceWorker"in navigator&&location.protocol!=="file:")navigator.serviceWorker.register("./sw.js").catch(()=>{})}
+ try{db=await openDB();await migrateArchive();await refresh();$("#storage-status").textContent=records.length+" entries · this browser";$("#footer-date").textContent=new Intl.DateTimeFormat(window.SG_LANG==="he"?"he-IL":"en-US",{dateStyle:"medium",timeZone:"Asia/Jerusalem"}).format(new Date());fillEditorOptions();setupTheme();renderRoute();if("serviceWorker"in navigator&&location.protocol!=="file:")navigator.serviceWorker.register("./sw.js").catch(()=>{})}
  catch(err){$("#storage-status").textContent="Storage unavailable";main.innerHTML=`<div class="empty-state"><h3>Local storage is unavailable</h3><p>${esc(err.message||"Your browser could not open IndexedDB.")} Try a modern browser or allow site storage.</p></div>`}
 }
 init();
