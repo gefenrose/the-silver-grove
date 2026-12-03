@@ -1,11 +1,11 @@
 const SCOPE = self.registration.scope;
 const CACHE_PREFIX = `silver-grove-neocities:${SCOPE}:`;
-const CACHE_NAME = `${CACHE_PREFIX}v30`;
+const CACHE_NAME = `${CACHE_PREFIX}v31`;
 const INDEX = new URL("index.html", SCOPE).href;
 const CORE = [
   "index.html",
-  "style.css?v=10",
-  "assets/moon-engine.js","app.js?v=12",
+  "style.css?v=11",
+  "assets/moon-engine.js","app.js?v=13",
   "i18n.js?v=17",
   "site.webmanifest",
   "assets/emblem.png",
