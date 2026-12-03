@@ -233,3 +233,13 @@
   outline: 3px solid #336a51;
   outline-offset: 3px;
 }
+
+.book-actions { display:flex; flex-wrap:wrap; gap:8px; margin-block:14px; }
+.book-actions .button { min-height:44px; }
+.book-shelf { margin-block:24px; }
+.book-shelf .button[aria-pressed=true] { color:#183328; background:#d4e2d8; border-color:#8fa99a; }
+#book-query { width:100%; padding:12px; font:inherit; color:inherit; background:transparent; border:1px solid #758d80; border-radius:9px; margin-bottom:14px; }
+#book-query::placeholder { color:inherit; opacity:.8; }
+#entry-body { font-family:inherit; font-size:17px; line-height:1.9; padding:16px; min-height:40vh; background:#faf7ed; color:#223b2e; caret-color:#224834; }
+.editor-grid .field:has(#entry-summary) { order:1; }
+.editor-grid .field:has(#entry-body) ~ .field { order:2; }
