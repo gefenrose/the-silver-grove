@@ -149,7 +149,6 @@ function bindMoonLocation(t){
 function renderHome(){
  const he = window.SG_LANG === "he";
  const t = (en, hebrew) => he ? hebrew : en;
- const notes = records.filter(personal).sort((a,b)=>new Date(b.updatedAt)-new Date(a.updatedAt));
  const date = new Date();
  const day = new Intl.DateTimeFormat("en-US",{timeZone:"Asia/Jerusalem",day:"numeric"}).format(date);
  const reflections = [
@@ -158,10 +157,12 @@ function renderHome(){
   [t("Cancer rising","אופק בסרטן"),t("Imagine welcoming someone into your grove. What would you show them first, and why?","דמייני שאת מזמינה מישהי לביקור בחורשה שלך. מה תראי לה קודם, ולמה דווקא אותו?")]
  ];
  const [placement,prompt] = reflections[(Number(day)-1)%reflections.length];
- main.innerHTML = `<section class="hero-panel hero"><div class="hero-copy"><p class="eyebrow">${t("A research notebook","מחברת מחקר")}</p><h1>${t("The Silver Grove","חורשת הכסף")}</h1><p>${t("Gather notes, sources and discoveries for your Book of Shadows.","כאן תוכלי לאסוף מקורות, לתעד תגליות ולפתח טיוטות לספר הצללים שלך.")}</p><button class="button primary" data-create="general">${t("New research note","פתק מחקר חדש")}</button> <a class="button secondary" href="https://the-silver-grove.neocities.org/" target="_blank" rel="noopener noreferrer">${t("Visit the published archive ↗","לספר הצללים ב־Neocities ↗")}</a></div><img class="hero-art" src="assets/emblem.png" alt="" style="max-width:35%;pointer-events:none"></section>
+ main.innerHTML = `<section class="hero-panel hero"><div class="hero-copy"><p class="eyebrow">${t("My notebook","המחברת שלי")}</p><h1>${t("The Silver Grove","חורשת הכסף")}</h1><p>${t("Write freely, gather findings and record your rituals.","מקום לכתיבה חופשית, לממצאים ולטקסים שלך.")}</p>${notebookActions()} <a class="button secondary" href="https://the-silver-grove.neocities.org/" target="_blank" rel="noopener noreferrer">${t("Visit the published archive ↗","לספר הצללים ב־Neocities ↗")}</a></div><img class="hero-art" src="assets/emblem.png" alt="" style="max-width:35%;pointer-events:none"></section>
+ ${notebookShelf()}
  <section class="paper-card"><p class="eyebrow">${t("My astrology","האסטרולוגיה שלי")} · ${date.toLocaleDateString(he?"he-IL":"en-GB",{timeZone:"Asia/Jerusalem",day:"numeric",month:"long"})}</p><h2>${placement}</h2><p>${prompt}</p><small>${t("A writing prompt inspired by my natal chart","הזמנה לכתיבה בהשראת מפת הלידה שלי")}</small></section>
  ${seasonalCards(t,he)}
- <section><h2>${t("My research notes","פתקי המחקר שלי")}</h2>${notes.length ? '<div class="note-list">'+notes.map(noteRow).join("")+'</div>' : '<p class="muted">'+t("Your research notes will appear here.","כאן יופיעו הפתקים שתאספי.")+'</p>'}</section>`;
+ `;
+ bindNotebook();
  bindMoonLocation(t);
 }
 function renderLibrary(){
@@ -213,7 +214,46 @@ function renderEntry(r){
 function renderMissing(){main.innerHTML=`<div class="empty-state"><h3>Page not found</h3><p>This entry may have been deleted or moved.</p><button class="button primary" data-route="#/library">Return to the library</button></div>`}
 function personal(r){return !!r.isPersonal||r.category==="journal"}
 function noteRow(r){return `<div class="note-row"><div data-entry="${esc(r.id)}"><h3>${esc(r.title)}</h3><p>${esc(catName(r.category))} · ${fmtDate(r.updatedAt)} · ${(r.tags||[]).slice(0,3).map(esc).join(" · ")}</p></div><div class="row-actions"><button class="button secondary" data-edit="${esc(r.id)}">Edit</button><button class="button secondary" data-entry="${esc(r.id)}">Open</button></div></div>`}
-function renderMyNotes(){const list=records.filter(personal).sort((a,b)=>new Date(b.updatedAt)-new Date(a.updatedAt));main.innerHTML=head("Your space","My Notes","Your own entries, imported research, and personal interpretations.",`<button class="button primary" data-create="general">＋ New note</button>`)+(list.length?`<div class="note-list">${list.map(noteRow).join("")}</div>`:`<div class="empty-state"><h3>Your personal pages start here</h3><p>Create a note or import an Obsidian vault.</p><button class="button primary" data-create="general">Create your first note</button></div>`)}
+function notebookActions(){
+ const he=window.SG_LANG==="he";
+ return `<div class="book-actions">
+ <button class="button primary" data-create="general">${he?"דף חדש":"Blank page"}</button>
+ <button class="button secondary" data-create="general" data-page="finding">${he?"ממצא חדש":"New finding"}</button>
+ <button class="button secondary" data-create="spells" data-page="ritual">${he?"תיעוד טקס":"Record a ritual"}</button></div>`;
+}
+function notebookShelf(){
+ const he=window.SG_LANG==="he";
+ const labels=he?["כל הדפים","ממצאים","טקסים","יומן"]:["All pages","Findings","Rituals","Journal"];
+ return `<section class="book-shelf"><h2>${he?"המחברת שלי":"My notebook"}</h2>
+ <div class="book-actions">${labels.map((name,i)=>`<button class="button secondary" data-section="${i}" aria-pressed="${i===0}">${name}</button>`).join("")}</div>
+ <input type="search" id="book-query" aria-label="${he?"חיפוש במחברת":"Search notebook"}" placeholder="${he?"חפשי לפי כותרת, תוכן, תגית או מקור":"Search titles, text, tags or sources"}">
+ <div id="book-pages" class="note-list"></div></section>`;
+}
+function bindNotebook(){
+ const pages=records.filter(personal).sort((a,b)=>new Date(b.updatedAt)-new Date(a.updatedAt));
+ const buttons=main.querySelectorAll("[data-section]");
+ const query=$("#book-query");
+ let section=0;
+ function showPages(){
+  const term=norm(query.value);
+  const matches=pages.filter(r=>{
+   const group=r.category==="spells"||r.meta?.page==="ritual"?2:r.category==="journal"?3:r.meta?.page==="finding"||r.category!=="general"?1:0;
+   return (!section||section===group)&&norm([r.title,r.body,r.summary,...(r.tags||[]),...(r.sources||[])].join(" ")).includes(term);
+  });
+  $("#book-pages").innerHTML=matches.map(noteRow).join("")||`<p class="muted">${window.SG_LANG==="he"?(term?"אין דפים מתאימים":"כאן יופיעו הדפים שתכתבי."):(term?"No matching pages":"Your pages will appear here.")}</p>`;
+ }
+ buttons.forEach(button=>button.onclick=()=>{
+  section=Number(button.dataset.section);
+  buttons.forEach(item=>item.setAttribute("aria-pressed",String(item===button)));
+  showPages();
+ });
+ query.oninput=showPages;
+ showPages();
+}
+function renderMyNotes(){
+ main.innerHTML=notebookActions()+notebookShelf();
+ bindNotebook();
+}
 function renderJournal(){const list=records.filter(r=>r.category==="journal").sort((a,b)=>new Date(b.updatedAt)-new Date(a.updatedAt));main.innerHTML=head("Your space","Personal Journal","Daily entries, dreams, reflections, and seasonal observations stored locally in this browser.",`<button class="button primary" data-create="journal">＋ New journal entry</button>`)+`<div class="note-callout">Journal entries are not uploaded to Vercel. They remain in this browser’s IndexedDB unless you export them. Do not add private writing to public site files.</div>`+(list.length?`<div class="note-list">${list.map(noteRow).join("")}</div>`:`<div class="empty-state"><h3>A quiet page to begin</h3><p>Use a daily reflection or write freely.</p><button class="button primary" data-create="journal">Write an entry</button></div>`)}
 function renderFavorites(){const list=records.filter(r=>r.favorite);main.innerHTML=head("Your space","Bookmarks","A quiet shelf for the entries you want to return to.")+(list.length?`<div class="entry-grid">${list.map(card).join("")}</div>`:`<div class="empty-state"><h3>No bookmarks yet</h3><p>Use the star on any entry to save it here.</p><button class="button primary" data-route="#/library">Browse the library</button></div>`)}
 function renderGraph(){
@@ -242,7 +282,7 @@ function setupTheme(){
  $("#theme-toggle").onclick=()=>setTheme(document.documentElement.dataset.theme==="dark"?"light":"dark");
 }
 function templateText(t){
- const date=new Date().toISOString().slice(0,10),templates={
+ const date=new Date().toLocaleDateString("sv-SE"),templates={
  "Seasonal festival":"# Historical background\n\n# Seasonal symbolism\n\n# Traditions and sources\n\n# Contemporary practice\n\n# Plants and associations\n\n# Personal observance\n\n# Journal prompts\n",
  "Lunar phase":"# Phase and date\n\n# Astronomical observation\n\n# Traditional or contemporary associations\n\n# Reflection\n\n# Journal prompt\n",
  "Rune":"# Rune and pronunciation\n\n# Historical linguistic evidence\n\n# Reconstructed name and meaning\n\n# Modern divination interpretation\n\n# Personal notes\n",
@@ -276,9 +316,21 @@ function templateText(t){
 function fillEditorOptions(){
  $("#entry-category").innerHTML=Object.entries(CATS).map(([k,v])=>`<option value="${k}">${esc(v[0])}</option>`).join("");
  const t=["None","Seasonal festival","Lunar phase","Rune","Tarot card","Spell / ritual","Plant / herb","Stone / crystal","Book / research note","Daily journal","Dream journal","Ritual record"];
- $("#entry-template").innerHTML=t.map(x=>`<option>${esc(x)}</option>`).join("");
+ $("#entry-template").innerHTML=t.map(x=>`<option value="${esc(x)}">${esc(x)}</option>`).join("");
 }
-async function openEditor(category="general",r=null){
+let draftKey, pageType, pendingDraft;
+function flushNotebookDraft(){
+ if(!pendingDraft)return;
+ clearTimeout(draftTimer);
+ const {key,draft}=pendingDraft;
+ pendingDraft=null;
+ return putKV(key,draft);
+}
+editor.addEventListener("close",flushNotebookDraft);
+window.addEventListener("pagehide",flushNotebookDraft);
+async function openEditor(category="general",r=null,page=""){
+ pageType=r?.meta?.page||page;
+ draftKey="draft:"+(r?"edit:"+r.id:"new:"+(page||category));
  pendingAttachments=r?.attachments?[...r.attachments]:[];$("#editor-title").textContent=r?"Edit entry":"Create an entry";
  $("#entry-title").value=r?.title||"";$("#entry-category").value=r?.category||category;$("#entry-summary").value=r?.summary||"";$("#entry-body").value=r?.body||"";
  $("#entry-tags").value=(r?.tags||[]).join(", ");$("#entry-links").value=(r?.links||[]).map(id=>records.find(x=>x.id===id)?.title).filter(Boolean).join(", ");
@@ -286,18 +338,36 @@ async function openEditor(category="general",r=null){
  $("#entry-files").value="";$("#entry-template").value="None";
  $("#draft-status").textContent="A local draft is saved while you edit.";
  $("#save-entry").dataset.editId=r?.id||"";renderAttachments();editor.showModal();
- if(!r){const d=await getKV("draft");if(d&&d.category===category&&Date.now()-d.savedAt<86400000&&!$("#entry-body").value){$("#entry-title").value=d.title||"";$("#entry-summary").value=d.summary||"";$("#entry-body").value=d.body||"";$("#entry-tags").value=d.tags||"";$("#entry-links").value=d.links||"";$("#entry-sources").value=d.sources||"";$("#draft-status").textContent="Recovered a recent local draft."}}
+ const key=draftKey;
+ const draft=await getKV(key);
+ const legacy=!draft&&!r&&!page?await getKV("draft"):null;
+ if(key!==draftKey||!editor.open)return;
+ const saved=draft||(legacy?.category===category?legacy:null);
+ if(saved){
+  for(const field of ["title","category","body","summary","tags","links","sources","mood","season"]){
+   if(saved[field]!=null)$("#entry-"+field).value=saved[field];
+  }
+  pendingAttachments=saved.attachments||pendingAttachments;
+  renderAttachments();
+  $("#draft-status").textContent=window.SG_LANG==="he"?"הטיוטה שוחזרה":"Draft restored";
+  if(legacy){await putKV(key,legacy);await putKV("draft",null)}
+ }else if(!r&&page){
+  const headings=window.SG_LANG==="he"?["מה גיליתי","מקורות ועדויות","הפרשנות שלי","מה עוד לבדוק"]:["What I found","Sources and evidence","My interpretation","Open questions"];
+  $("#entry-body").value=page==="ritual"?templateText("Ritual record"):headings.map(h=>"## "+h+"\n\n").join("");
+ }
 }
 function renderAttachments(){$("#attachment-list").innerHTML=pendingAttachments.map((a,i)=>`<span class="attachment-chip">${esc(a.name||"Attachment")} <button type="button" data-remove-attachment="${i}">×</button></span>`).join("")}
 function fileData(file){return new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(r.result);r.onerror=()=>rej(r.error);r.readAsDataURL(file)})}
-$("#entry-files").addEventListener("change",async e=>{for(const f of Array.from(e.target.files||[])){if(f.size>8*1024*1024){toast("Files larger than 8 MB are skipped.");continue}pendingAttachments.push({name:f.name,type:f.type,dataUrl:await fileData(f)})}renderAttachments();e.target.value=""});
-function draftData(){return {category:$("#entry-category").value,title:$("#entry-title").value,summary:$("#entry-summary").value,body:$("#entry-body").value,tags:$("#entry-tags").value,links:$("#entry-links").value,sources:$("#entry-sources").value,savedAt:Date.now()}}
+$("#entry-files").addEventListener("change",async e=>{for(const f of Array.from(e.target.files||[])){if(f.size>8*1024*1024){toast("Files larger than 8 MB are skipped.");continue}pendingAttachments.push({name:f.name,type:f.type,dataUrl:await fileData(f)})}renderAttachments();scheduleDraft();e.target.value=""});
+function draftData(){return {attachments:[...pendingAttachments],mood:$("#entry-mood").value,season:$("#entry-season").value,category:$("#entry-category").value,title:$("#entry-title").value,summary:$("#entry-summary").value,body:$("#entry-body").value,tags:$("#entry-tags").value,links:$("#entry-links").value,sources:$("#entry-sources").value,savedAt:Date.now()}}
 function scheduleDraft(){
  clearTimeout(draftTimer);
- const draft=draftData();
+ const draft=draftData(),key=draftKey;
+ pendingDraft={draft,key};
  $("#draft-status").textContent="Saving draft…";
  draftTimer=setTimeout(async()=>{
-  await putKV("draft",draft);
+  await flushNotebookDraft();
+  if(key!==draftKey)return;
   $("#draft-status").textContent="Draft saved locally.";
  },650);
 }
@@ -305,6 +375,7 @@ $("#editor-form").addEventListener("input",scheduleDraft);
 async function saveEditor(){
  const title=$("#entry-title").value.trim();if(!title){toast("Please give this entry a title.");$("#entry-title").focus();return}
  clearTimeout(draftTimer);
+ pendingDraft=null;
  const id=$("#save-entry").dataset.editId||slug(title)+"-"+Date.now().toString(36),old=records.find(r=>r.id===id),cat=$("#entry-category").value;
  const names=$("#entry-links").value.split(",").map(s=>s.trim()).filter(Boolean),links=names.map(n=>findTitle(n)?.id).filter(Boolean);
  const tags=$("#entry-tags").value.split(",").map(s=>s.trim()).filter(Boolean);
@@ -312,7 +383,7 @@ async function saveEditor(){
  sources:$("#entry-sources").value.split("\n").map(s=>s.trim()).filter(Boolean),attachments:pendingAttachments,
  updatedAt:new Date().toISOString(),createdAt:old?.createdAt||new Date().toISOString(),favorite:old?.favorite||false,isPersonal:old?.isPersonal??true,
  kind:old?.kind||"note",meta:{...(old?.meta||{}),mood:$("#entry-mood").value,season:$("#entry-season").value}};
- await putRecord(r);await putKV("draft",null);await refresh();editor.close();toast("Entry saved in this browser.");go("#/entry/"+encodeURIComponent(id));
+ r.meta.page=pageType;await putRecord(r);await putKV(draftKey,null);await refresh();editor.close();toast("Entry saved in this browser.");go("#/entry/"+encodeURIComponent(id));
 }
 $("#save-entry").onclick=saveEditor;$("#close-editor").onclick=()=>editor.close();$("#cancel-editor").onclick=()=>editor.close();
 function askConfirm(title,copy,action){$("#confirm-title").textContent=title;$("#confirm-copy").textContent=copy;confirmAction=action;$("#confirm-dialog").showModal()}
@@ -394,8 +465,8 @@ document.addEventListener("click",async e=>{
  const edit=e.target.closest("[data-edit]");if(edit){const r=records.find(x=>x.id===edit.dataset.edit);if(r)await openEditor(r.category,r);return}
  const del=e.target.closest("[data-delete]");if(del){await removeEntry(del.dataset.delete);return}
  const md=e.target.closest("[data-export-md]");if(md){await exportOne(md.dataset.exportMd);return}
- const att=e.target.closest("[data-remove-attachment]");if(att){pendingAttachments.splice(Number(att.dataset.removeAttachment),1);renderAttachments();return}
- const create=e.target.closest("[data-create]");if(create){await openEditor(create.dataset.create);return}
+ const att=e.target.closest("[data-remove-attachment]");if(att){pendingAttachments.splice(Number(att.dataset.removeAttachment),1);renderAttachments();scheduleDraft();return}
+ const create=e.target.closest("[data-create]");if(create){await openEditor(create.dataset.create,null,create.dataset.page);return}
  const route=e.target.closest("[data-route]");if(route){go(route.dataset.route);return}
  const cat=e.target.closest("[data-category]");if(cat){go("#/category/"+cat.dataset.category);return}
  const wiki=e.target.closest("[data-wiki]");if(wiki){const r=findTitle(wiki.dataset.wiki);if(r)go("#/entry/"+encodeURIComponent(r.id));else toast("No entry found for “"+wiki.dataset.wiki+"”.");return}
